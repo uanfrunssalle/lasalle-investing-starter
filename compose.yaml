@@ -11,3 +11,20 @@ services:
       - .:/workspace
     entrypoint: ["/opt/spark/bin/spark-submit"]
     command: ["--master", "local[2]", "/workspace/etl_spark.py"]
+  # Tests de Spark dentro de la misma imagen que el ETL (Linux: sin winutils).
+  # Uso: docker compose run --rm tests  (solo tests marcados "spark"; el resto se ejecuta con uv)
+  tests:
+    image: apache/spark:3.5.6
+    user: "0:0"
+    working_dir: /workspace
+    environment:
+      SPARK_LOCAL_IP: 127.0.0.1
+      PYTHONPATH: /workspace:/opt/spark/python:/opt/spark/python/lib/py4j-0.10.9.7-src.zip
+      PYTHONDONTWRITEBYTECODE: "1"
+    volumes:
+      - .:/workspace
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - >-
+        python3 -m pip install --quiet --disable-pip-version-check --target /tmp/pydeps "pytest>=8,<9"
+        && PYTHONPATH=/tmp/pydeps:$$PYTHONPATH python3 -m pytest -q -rs -p no:cacheprovider -m spark tests/test_spark_smoke.py

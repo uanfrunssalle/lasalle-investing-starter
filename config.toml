@@ -1,3 +1,9 @@
-student = "Alumno de ejemplo"
-# Son ejemplos. Puedes sustituirlos por otras acciones con datos disponibles.
-tickers = ["AAPL", "MSFT", "NVDA", "META", "GOOGL", "AMZN", "TSLA", "JPM", "V", "NFLX"]
+student = "Umbert Anfruns"
+# Universo: acciones de EE. UU. y Europa con volatilidad suficiente para alcanzar +10%, más ETF sectoriales.
+# Símbolos de Yahoo Finance compatibles con el contrato de la plataforma. Justificación en docs/fuentes.md.
+tickers = [
+  # EE. UU. (USD)
+  "NVDA", "AMD", "TSLA", "PLTR", "AAPL", "SMH", "QQQ",
+  # Europa (EUR / DKK)
+  "SAP.DE", "ASML.AS", "RHM.DE", "SAN.MC", "ITX.MC", "NOVO-B.CO",
+]
