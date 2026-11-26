@@ -12,7 +12,7 @@ services:
     entrypoint: ["/opt/spark/bin/spark-submit"]
     command: ["--master", "local[2]", "/workspace/etl_spark.py"]
   # Tests de Spark dentro de la misma imagen que el ETL (Linux: sin winutils).
-  # Uso: docker compose run --rm tests  (solo tests marcados "spark"; el resto se ejecuta con uv)
+  # Uso: docker compose run --rm tests  (todos los tests tests/test_spark_*.py, marcados "spark"; el resto se ejecuta con uv)
   tests:
     image: apache/spark:3.5.6
     user: "0:0"
@@ -27,4 +27,4 @@ services:
     command:
       - >-
         python3 -m pip install --quiet --disable-pip-version-check --target /tmp/pydeps "pytest>=8,<9"
-        && PYTHONPATH=/tmp/pydeps:$$PYTHONPATH python3 -m pytest -q -rs -p no:cacheprovider -m spark tests/test_spark_smoke.py
+        && PYTHONPATH=/tmp/pydeps:$$PYTHONPATH python3 -m pytest -q -rs -p no:cacheprovider -m spark tests/test_spark_*.py

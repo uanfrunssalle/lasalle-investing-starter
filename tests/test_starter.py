@@ -1,3 +1,4 @@
+import csv
 import hashlib
 import json
 from pathlib import Path
@@ -39,8 +40,14 @@ def test_invalid_inputs_keep_last_published_artifact(tmp_path):
     artifact.write_text('{"previous": true}')
     config = tmp_path / "config.toml"
     config.write_text('student = "Laura"\ntickers = ["ORCL", "KO", "ADBE"]\n')
+    # Calidad apta y coherente con las features: el bloqueo viene de los datos, no del control C26.
+    features_csv = ROOT / "lake/curated/features.csv"
+    with features_csv.open(encoding="utf-8", newline="") as stream:
+        snapshot = next(csv.DictReader(stream))["snapshot_date"]
+    quality = tmp_path / "quality.json"
+    quality.write_text(json.dumps({"result": "ok", "snapshot_date": snapshot}))
     with pytest.raises(ValueError, match="Faltan datos"):
-        publish(config, ROOT / "lake/curated/features.csv", tmp_path)
+        publish(config, features_csv, tmp_path, quality)
     assert artifact.read_text() == '{"previous": true}'
 
 

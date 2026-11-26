@@ -1,0 +1,270 @@
+"""Tests del ETL PySpark con un raw sintético pequeño en tmp_path (nunca se toca lake/raw).
+
+Los tests de extracción y transformación no escriben a disco con Spark y se ejecutan en local
+con Java. Los que escriben Parquet necesitan Linux o winutils: docker compose run --rm tests.
+Compatible con Python 3.8 (imagen apache/spark:3.5.6).
+"""
+import csv
+import hashlib
+import json
+from datetime import date, datetime, time, timedelta, timezone
+
+import pytest
+
+pytestmark = pytest.mark.spark
+
+etl = pytest.importorskip("etl_spark", reason="pyspark no instalado (uv sync --group dev)")
+
+NY = ("America/New_York", "USD", "NMS", time(14, 30))
+MADRID = ("Europe/Madrid", "EUR", "MCE", time(8, 0))
+INICIO = date(2026, 1, 5)
+
+
+def sesiones(n, inicio=INICIO):
+    """n días laborables consecutivos desde ``inicio``."""
+    dias, dia = [], inicio
+    while len(dias) < n:
+        if dia.weekday() < 5:
+            dias.append(dia)
+        dia += timedelta(days=1)
+    return dias
+
+
+def epoch(dia, hora):
+    return int(datetime.combine(dia, hora, tzinfo=timezone.utc).timestamp())
+
+
+def serie(fechas, cierres=None, mercado=NY, adj=True, timestamps=None, simbolo=None):
+    """Descripción de un fichero raw sintético: precios 100, 101, 102... por defecto."""
+    cierres = list(cierres) if cierres is not None else [100.0 + i for i in range(len(fechas))]
+    return {"fechas": list(fechas), "cierres": cierres, "mercado": mercado, "adj": adj,
+            "timestamps": timestamps, "simbolo": simbolo}
+
+
+def escribir_descarga(raw_root, download_id, ficheros, downloaded_at):
+    """Escribe lake/raw/yahoo/<download_id>/ con un JSON por ticker y su manifest.json."""
+    carpeta = raw_root / "yahoo" / download_id
+    carpeta.mkdir(parents=True)
+    entradas = []
+    for ticker, s in ficheros.items():
+        zona, moneda, bolsa, hora = s["mercado"]
+        cierres = s["cierres"]
+        indicadores = {"quote": [{
+            "open": cierres, "high": [None if c is None else c + 1 for c in cierres],
+            "low": [None if c is None else c - 1 for c in cierres], "close": cierres,
+            "volume": [1000 + i for i in range(len(cierres))]}]}
+        if s["adj"]:
+            # adj_close distinto de close para poder comprobar qué precio usan las señales.
+            indicadores["adjclose"] = [{"adjclose": [None if c is None else c * 0.5 for c in cierres]}]
+        cuerpo = {"chart": {"error": None, "result": [{
+            "meta": {"symbol": s["simbolo"] or ticker, "currency": moneda, "exchangeName": bolsa,
+                     "instrumentType": "EQUITY", "exchangeTimezoneName": zona, "gmtoffset": 0},
+            "timestamp": s["timestamps"] or [epoch(d, hora) for d in s["fechas"]],
+            "indicators": indicadores}]}}
+        datos = json.dumps(cuerpo).encode("utf-8")
+        (carpeta / f"{ticker}.json").write_bytes(datos)
+        entradas.append({"ticker": ticker, "file": f"{ticker}.json", "provider": "Yahoo Finance chart",
+                         "downloaded_at": downloaded_at, "sha256": hashlib.sha256(datos).hexdigest()})
+    (carpeta / "manifest.json").write_text(json.dumps({"source": "Yahoo Finance chart", "files": entradas}))
+    return carpeta
+
+
+def procesar(spark, raw_root, universo, max_retraso=etl.MAX_RETRASO_DIAS):
+    informe = {}
+    prices, features, filas = etl.procesar(spark, raw_root, universo, datetime.now(timezone.utc),
+                                           informe, base=raw_root.parent, max_retraso=max_retraso)
+    return prices, {r.ticker: r for r in filas}, informe
+
+
+@pytest.fixture
+def raw(tmp_path):
+    return tmp_path / "lake" / "raw"
+
+
+def test_sha_alterado_detiene_antes_de_leer(spark, raw):
+    carpeta = escribir_descarga(raw, "20260101T000000Z", {"AAA": serie(sesiones(70))}, "2026-01-01T00:00:00+00:00")
+    fichero = carpeta / "AAA.json"
+    fichero.write_bytes(fichero.read_bytes() + b" ")
+    with pytest.raises(etl.EtlBloqueado, match="raw ha cambiado"):
+        procesar(spark, raw, ["AAA"])
+
+
+def test_fichero_sin_adjclose_no_se_pierde(spark, raw):
+    dias = sesiones(70)
+    escribir_descarga(raw, "20260101T000000Z", {"AAA": serie(dias), "BBB": serie(dias, adj=False)},
+                      "2026-01-01T00:00:00+00:00")
+    prices, features, informe = procesar(spark, raw, ["AAA", "BBB"])
+    bbb = prices.filter("ticker = 'BBB'")
+    assert bbb.count() == 70
+    assert bbb.filter("adj_close IS NOT NULL").count() == 0
+    assert informe["read"] == informe["clean_expected"] == 140
+    # Sin adj_close se usa close en toda la serie; con adj_close, el precio ajustado.
+    assert features["BBB"].price_basis == "close"
+    assert features["AAA"].price_basis == "adj_close"
+    assert features["BBB"].return_5 == pytest.approx(169.0 / 164.0 - 1)
+    assert features["AAA"].return_5 == pytest.approx((169.0 * 0.5) / (164.0 * 0.5) - 1)
+    assert features["AAA"].last_close == 169.0
+
+
+def test_fecha_de_sesion_en_zona_del_mercado_europa(spark, raw):
+    # 23:30 UTC en invierno (CET, +1) y 22:30 UTC en verano (CEST, +2) ya son el día siguiente en Madrid.
+    instantes = [datetime(2026, 2, 2, 23, 30, tzinfo=timezone.utc), datetime(2026, 7, 1, 22, 30, tzinfo=timezone.utc),
+                 datetime(2026, 7, 2, 7, 0, tzinfo=timezone.utc)]
+    s = serie([i.date() for i in instantes], mercado=MADRID, timestamps=[int(i.timestamp()) for i in instantes])
+    escribir_descarga(raw, "20260101T000000Z", {"SAN.MC": s}, "2026-07-03T00:00:00+00:00")
+    manifiestos, _ = etl.buscar_manifiestos(raw)
+    entradas, _ = etl.verificar_manifiestos(manifiestos, {"SAN.MC"}, raw.parent)
+    filas = etl.extraer(spark, entradas).orderBy("ts_utc").collect()
+    assert [f.date for f in filas] == [date(2026, 2, 3), date(2026, 7, 2), date(2026, 7, 2)]
+    assert {f.date_source for f in filas} == {"exchange_tz"}
+    assert {f.currency for f in filas} == {"EUR"}
+    assert {f.exchange for f in filas} == {"MCE"}
+
+
+def test_dedupe_entre_descargas_gana_la_mas_reciente(spark, raw):
+    dias = sesiones(80)
+    antiguos = [100.0 + i for i in range(70)]
+    nuevos = [100.0 + i for i in range(10, 80)]
+    nuevos[50 - 10] = 999.0      # valor revisado en la descarga nueva
+    nuevos[30 - 10] = None       # cierre nulo en la nueva: se conserva el válido de la antigua
+    escribir_descarga(raw, "20260301T000000Z", {"AAA": serie(dias[:70], antiguos)}, "2026-03-01T00:00:00+00:00")
+    escribir_descarga(raw, "20260401T000000Z", {"AAA": serie(dias[10:], nuevos)}, "2026-04-01T00:00:00+00:00")
+    prices, _, informe = procesar(spark, raw, ["AAA"])
+    filas = {r.date: r for r in prices.collect()}
+    assert len(filas) == 80 and prices.count() == 80
+    assert filas[dias[50]].close == 999.0 and filas[dias[50]].download_id == "20260401T000000Z"
+    assert filas[dias[30]].close == 130.0 and filas[dias[30]].download_id == "20260301T000000Z"
+    assert filas[dias[5]].download_id == "20260301T000000Z"
+    d = informe["deduplication"]
+    assert informe["read"] == 140 and informe["rejected_null_close"] == 1
+    assert d["superseded_rows"] == 59 and d["superseded_by_download"] == {"20260301T000000Z": 59}
+    assert d["revised_values"] == 1 and d["superseded_rescaled"] == 0
+    assert informe["checks"]["counts_balance"]
+
+
+def test_descarga_antigua_reescalada_no_se_mezcla(spark, raw):
+    dias = sesiones(80)
+    # La descarga antigua tiene precios x10 (p. ej. antes de un split): sus fechas exclusivas se descartan.
+    escribir_descarga(raw, "20260301T000000Z", {"AAA": serie(dias[:20], [1000.0 + 10 * i for i in range(20)])},
+                      "2026-03-01T00:00:00+00:00")
+    escribir_descarga(raw, "20260401T000000Z", {"AAA": serie(dias[10:], [110.0 + i for i in range(70)])},
+                      "2026-04-01T00:00:00+00:00")
+    prices, _, informe = procesar(spark, raw, ["AAA"])
+    assert prices.count() == 70
+    assert {r.download_id for r in prices.collect()} == {"20260401T000000Z"}
+    assert informe["deduplication"]["superseded_rescaled"] == 10
+    assert informe["deduplication"]["rescaled_series"] == ["AAA@20260301T000000Z"]
+    assert informe["checks"]["counts_balance"]
+
+
+def test_corte_comun_para_mercados_con_ultima_sesion_distinta(spark, raw):
+    dias = sesiones(80)
+    a_dias = [d for d in dias if d != dias[-2]]     # AAA cerrado el penúltimo día (festivo local)
+    b_dias = dias[:-1]                              # BBB todavía no tiene el último día
+    escribir_descarga(raw, "20260401T000000Z", {"AAA": serie(a_dias), "BBB": serie(b_dias, mercado=MADRID),
+                                                "CCC": serie(dias)}, "2026-04-01T00:00:00+00:00")
+    _, features, informe = procesar(spark, raw, ["AAA", "BBB", "CCC"])
+    corte = dias[-2]
+    assert informe["snapshot_date"] == corte.isoformat()
+    assert {f.snapshot_date for f in features.values()} == {corte}
+    assert features["AAA"].last_session_date == dias[-3]
+    assert features["BBB"].last_session_date == corte
+    assert features["CCC"].last_session_date == corte
+    assert features["CCC"].observations == 79       # la última sesión de CCC queda fuera del corte
+    assert features["AAA"].observations == 78
+    assert informe["last_available_by_ticker"]["CCC"] == dias[-1].isoformat()
+
+
+def test_ticker_retrasado_bloquea(spark, raw):
+    dias = sesiones(80)
+    escribir_descarga(raw, "20260401T000000Z", {"AAA": serie(dias), "BBB": serie(dias[:-8])},
+                      "2026-04-01T00:00:00+00:00")
+    with pytest.raises(etl.EtlBloqueado, match="retrasados.*BBB"):
+        procesar(spark, raw, ["AAA", "BBB"])
+
+
+def test_universo_filtra_tickers_y_carpetas_no_validas(spark, raw):
+    dias = sesiones(70)
+    escribir_descarga(raw, "20260401T000000Z", {"AAA": serie(dias), "ZZZ": serie(dias)}, "2026-04-01T00:00:00+00:00")
+    (raw / "yahoo" / "_fallidas" / "20260402T000000Z").mkdir(parents=True)
+    (raw / "yahoo" / ".tmp-20260403T000000Z").mkdir()
+    (raw / "yahoo" / ".tmp-20260403T000000Z" / "manifest.json").write_text("{}")
+    prices, features, informe = procesar(spark, raw, ["AAA"])
+    assert set(features) == {"AAA"}
+    assert informe["files_excluded_by_universe"] == 1
+    assert informe["raw_dirs_ignored"] == [".tmp-20260403T000000Z", "_fallidas"]
+    assert informe["manifests_read"] == 1
+
+
+def test_ticker_sin_datos_bloquea(spark, raw):
+    escribir_descarga(raw, "20260401T000000Z", {"AAA": serie(sesiones(70))}, "2026-04-01T00:00:00+00:00")
+    with pytest.raises(etl.EtlBloqueado, match="Faltan datos de BBB"):
+        procesar(spark, raw, ["AAA", "BBB"])
+
+
+def test_tickers_de_toml_sin_tomllib():
+    texto = ('student = "Ana # B"\n# comentario ["XX"]\ntickers = [\n  # EE. UU.\n  "nvda", "SAP.DE",  # Europa\n'
+             "  'NOVO-B.CO',\n]\n")
+    assert etl.tickers_de_toml(texto) == ["NVDA", "SAP.DE", "NOVO-B.CO"]
+    with pytest.raises(ValueError, match="formato"):
+        etl.tickers_de_toml('tickers = ["AAA", "BBB", "^GSPC"]')
+
+
+# --------------------------- Escritura (Docker o winutils) ---------------------------
+
+def leer_csv(path):
+    with path.open(encoding="utf-8", newline="") as stream:
+        return list(csv.DictReader(stream))
+
+
+def test_run_escribe_relee_y_conserva_historial(spark, requiere_escritura_spark, tmp_path, raw):
+    from publish import build
+
+    dias = sesiones(81)
+    escribir_descarga(raw, "20260401T000000Z", {t: serie(dias[:80]) for t in ("AAA", "BBB", "CCC")},
+                      "2026-04-01T00:00:00+00:00")
+    salida = tmp_path / "salida"
+    informe = etl.run(raw_root=raw, output_root=salida, universo=["AAA", "BBB", "CCC"], spark=spark)
+    assert informe["result"] == "ok"
+    assert informe["clean"] == informe["parquet_reread"] == 240 and informe["features_reread"] == 3
+    assert (salida / "lake/clean/prices/year=2026/month=1").is_dir()
+    assert spark.read.parquet(str(salida / "lake/clean/prices")).columns[:len(etl.COLUMNAS_CLEAN)] == list(etl.COLUMNAS_CLEAN)
+    csv_path = salida / "lake/curated/features.csv"
+    with csv_path.open(encoding="utf-8") as stream:
+        assert stream.readline().strip().split(",") == list(etl.COLUMNAS_CSV)
+    payload, report = build("Test", ["AAA", "BBB", "CCC"], leer_csv(csv_path))
+    assert len(payload["predictions"]) == 9 and report["snapshot_date"] == dias[79].isoformat()
+    calidad = json.loads((salida / "reports/quality.json").read_text(encoding="utf-8"))
+    for campo in ("engine", "generated_at", "read", "rejected_null_close", "clean", "companies",
+                  "snapshot_date", "source_manifest", "parquet_reread"):
+        assert campo in calidad
+
+    # Reproceso idempotente: mismos recuentos y una sola fotografía.
+    primero = csv_path.read_text(encoding="utf-8")
+    informe = etl.run(raw_root=raw, output_root=salida, universo=["AAA", "BBB", "CCC"], spark=spark)
+    assert informe["clean"] == 240 and informe["features_history_snapshots"] == [dias[79].isoformat()]
+    assert csv_path.read_text(encoding="utf-8") == primero
+
+    # Una descarga nueva con un día más añade una fotografía sin borrar la anterior.
+    escribir_descarga(raw, "20260501T000000Z", {t: serie(dias[1:], [101.0 + i for i in range(80)])
+                                                for t in ("AAA", "BBB", "CCC")},
+                      "2026-05-01T00:00:00+00:00")
+    informe = etl.run(raw_root=raw, output_root=salida, universo=["AAA", "BBB", "CCC"], spark=spark)
+    assert informe["features_history_snapshots"] == [dias[79].isoformat(), dias[80].isoformat()]
+    assert informe["clean"] == 243 and informe["superseded_rows"] == 237
+    assert informe["deduplication"]["revised_values"] == 0 and informe["deduplication"]["superseded_rescaled"] == 0
+    historial = spark.read.parquet(str(salida / "lake/curated/features"))
+    assert historial.count() == 6
+    assert {r["snapshot_date"] for r in leer_csv(csv_path)} == {dias[80].isoformat()}
+
+
+def test_bloqueo_escribe_quality_y_no_publica(spark, requiere_escritura_spark, tmp_path, raw):
+    carpeta = escribir_descarga(raw, "20260401T000000Z", {"AAA": serie(sesiones(70))}, "2026-04-01T00:00:00+00:00")
+    (carpeta / "AAA.json").write_bytes(b"{}")
+    salida = tmp_path / "salida"
+    with pytest.raises(etl.EtlBloqueado):
+        etl.run(raw_root=raw, output_root=salida, universo=["AAA"], spark=spark)
+    calidad = json.loads((salida / "reports/quality.json").read_text(encoding="utf-8"))
+    assert calidad["result"] == "blocked" and "raw ha cambiado" in calidad["stop_reasons"][0]
+    assert not (salida / "lake/curated/features.csv").exists()
+    assert not (salida / "lake/clean/prices").exists()
