@@ -1,0 +1,29 @@
+{
+  "schema_version": 2,
+  "engine": "pyspark",
+  "run_started_at": "2026-11-26T16:10:38.447419+00:00",
+  "max_lag_days": 5,
+  "min_sessions": 61,
+  "universe": [
+    "FIXA",
+    "FIXB",
+    "FIXE"
+  ],
+  "raw_dirs_ignored": [],
+  "source_manifests": [
+    "/workspace/.work/prueba_calidad/raw_sha_alterado/yahoo/20260303T200000000000Z/manifest.json"
+  ],
+  "source_manifest": "/workspace/.work/prueba_calidad/raw_sha_alterado/yahoo/20260303T200000000000Z/manifest.json",
+  "manifests_read": 1,
+  "checks": {},
+  "warnings": [],
+  "stop_reasons": [
+    {
+      "code": "raw_sha_mismatch",
+      "detail": "El raw ha cambiado: /workspace/.work/prueba_calidad/raw_sha_alterado/yahoo/20260303T200000000000Z/FIXB.json no coincide con el SHA-256 del manifiesto.",
+      "action": "DETENER"
+    }
+  ],
+  "result": "blocked",
+  "generated_at": "2026-11-26T16:10:40.794674+00:00"
+}

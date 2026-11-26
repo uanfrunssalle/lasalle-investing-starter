@@ -7,15 +7,20 @@ Se ejecuta dentro del servicio etl de Docker (imagen apache/spark:3.5.6, Python 
 Fases:
 1. Extracción: se buscan TODOS los manifiestos lake/raw/yahoo/*/manifest.json (se ignoran
    _fallidas y .tmp-*), se verifica el SHA-256 de cada fichero ANTES de leerlo y Spark lee
-   los JSON con un esquema explícito. Las series se despliegan con arrays_zip + explode.
-2. Transformación: fecha de sesión en la zona horaria de la bolsa, controles de fila,
+   los JSON con un esquema explícito. Las series se despliegan con arrays_zip + posexplode
+   (row_index = posición de la barra en el fichero raw).
+2. Transformación: fecha de sesión en la zona horaria de la bolsa, controles de calidad
+   (quality.apply_checks: rechazar, marcar, deduplicar dentro de una descarga o detener),
    deduplicación entre descargas (gana la más reciente), corte común para todos los
    mercados y cálculo de las señales.
-3. Escritura: clean/prices en Parquet particionado por (year, month), curated/features en
-   Parquet particionado por snapshot_date con sobrescritura dinámica (historial de
-   fotografías) y features.csv para el publicador. Todo se relee y se comprueba.
+3. Escritura (solo si nada pide detener): cuarentena en lake/quarantine/prices, clean/prices
+   en Parquet particionado por (year, month), curated/features en Parquet particionado por
+   snapshot_date con sobrescritura dinámica (historial de fotografías) y features.csv para
+   el publicador. Todo se relee y se comprueba.
 
-reports/quality.json se escribe siempre, también si la ejecución se bloquea o falla.
+reports/quality.json (quality.build_quality_report) se escribe siempre, también si la
+ejecución se bloquea o falla: result = ok / warning / blocked / error.
+Códigos de salida de la CLI: 0 = ok o warning, 1 = error inesperado, 2 = bloqueado.
 Este fichero debe seguir siendo compatible con Python 3.8 (sin "X | Y", match ni list[int]).
 """
 import argparse
@@ -32,7 +37,8 @@ from pyspark.sql import SparkSession, Window, functions as F
 from pyspark.sql.types import (ArrayType, DoubleType, LongType, StringType, StructField,
                                StructType)
 
-from common import ROOT, save_json, utc_now
+import quality
+from common import ROOT
 from prepare import write_csv
 
 MAX_RETRASO_DIAS = 5          # días naturales que un ticker puede ir por detrás del resto
@@ -44,8 +50,9 @@ COLUMNAS_CONTRATO = ("ticker", "snapshot_date", "observations",
 COLUMNAS_CSV = COLUMNAS_CONTRATO + ("last_session_date", "last_close", "currency")
 COLUMNAS_CLEAN = ("ticker", "date", "open", "high", "low", "close", "adj_close", "volume",
                   "currency", "exchange", "exchange_timezone", "instrument_type", "date_source",
-                  "ts_utc", "source", "download_id", "source_manifest", "source_file",
-                  "raw_sha256", "downloaded_at", "requested_start", "requested_end", "ingested_at")
+                  "ts_utc", "source", "download_id", "source_manifest", "source_file", "row_index",
+                  "raw_sha256", "downloaded_at", "requested_start", "requested_end", "ingested_at",
+                  "quality_flags")
 TICKER_VALIDO = r"[A-Z][A-Z0-9.\-]{0,9}"   # mismo formato que common.settings
 
 SCHEMA_YAHOO = StructType([StructField("chart", StructType([
@@ -81,7 +88,15 @@ LINAJE_SCHEMA = StructType([StructField(nombre, StringType()) for nombre in (
 
 
 class EtlBloqueado(ValueError):
-    """Los datos no permiten publicar (raw alterado, ticker sin datos o retrasado...)."""
+    """Los datos no permiten publicar (raw alterado, ticker sin datos o retrasado...).
+
+    ``codigo`` es el código del motivo en quality.json. ``registrado`` = True si el motivo ya
+    está en el resumen de calidad (apply_checks) y no hay que añadirlo otra vez."""
+
+    def __init__(self, mensaje, codigo="etl_blocked", registrado=False):
+        super().__init__(mensaje)
+        self.codigo = codigo
+        self.registrado = registrado
 
 
 # ---------------------------------------------------------------------------
@@ -152,9 +167,11 @@ def verificar_manifiestos(manifiestos, universo, base):
                 continue
             path = manifiesto.parent / entry["file"]
             if not path.is_file():
-                raise EtlBloqueado(f"Falta el fichero raw {_relativa(path, base)} declarado en el manifiesto.")
+                raise EtlBloqueado(f"Falta el fichero raw {_relativa(path, base)} declarado en el manifiesto.",
+                                   "raw_missing")
             if hashlib.sha256(path.read_bytes()).hexdigest() != entry.get("sha256"):
-                raise EtlBloqueado(f"El raw ha cambiado: {_relativa(path, base)} no coincide con el SHA-256 del manifiesto.")
+                raise EtlBloqueado(f"El raw ha cambiado: {_relativa(path, base)} no coincide con el SHA-256 "
+                                   "del manifiesto.", "raw_sha_mismatch")
             entradas.append({
                 "ticker": ticker,
                 "download_id": manifiesto.parent.name,
@@ -218,9 +235,12 @@ def extraer(spark, entradas):
         elif f.n <= 0 or any(f[c] != f.n for c in ("a_open", "a_high", "a_low", "a_close", "a_volume", "a_adj")):
             errores.append(f"{nombre}: las series no tienen la misma longitud que timestamp")
     if errores:
-        raise EtlBloqueado("Estructura raw inválida: " + "; ".join(errores))
+        raise EtlBloqueado("Estructura raw inválida: " + "; ".join(errores), "raw_structure")
 
-    z = F.explode(F.arrays_zip("a_ts", "a_open", "a_high", "a_low", "a_close", "a_volume", "a_adj")).alias("z")
+    # posexplode conserva la posición en el array (row_index): linaje exacto de cada barra y
+    # desempate determinista de duplicados dentro de una descarga (quality.apply_checks).
+    z = F.posexplode(F.arrays_zip("a_ts", "a_open", "a_high", "a_low", "a_close", "a_volume", "a_adj")
+                     ).alias("row_index", "z")
     filas = plano.select("ticker", "currency", "exchange", "instrument_type", "exchange_timezone",
                          "gmtoffset", "source", "download_id", "source_manifest", "source_file",
                          "raw_sha256", "downloaded_at", "requested_start", "requested_end", z)
@@ -237,29 +257,14 @@ def extraer(spark, entradas):
         F.col("z.a_volume").alias("volume"),
         "currency", "exchange", "exchange_timezone", "instrument_type",
         F.when(F.col("exchange_timezone").isNotNull(), F.lit("exchange_tz")).otherwise(F.lit("gmtoffset")).alias("date_source"),
-        ts_utc.alias("ts_utc"), "source", "download_id", "source_manifest", "source_file", "raw_sha256",
+        ts_utc.alias("ts_utc"), "source", "download_id", "source_manifest", "source_file",
+        F.col("row_index").cast("int").alias("row_index"), "raw_sha256",
         F.to_timestamp("downloaded_at").alias("downloaded_at"), "requested_start", "requested_end")
 
 
 # ---------------------------------------------------------------------------
 # Transformación
 # ---------------------------------------------------------------------------
-
-def aplicar_controles(filas, universo):
-    """Punto de integración del módulo de calidad (T4.2 lo sustituirá por quality.apply_checks,
-    con la misma forma de entrada y salida). Ahora solo replica los controles de la base:
-    close nulo => fila rechazada; close no finito o <= 0 => bloqueo."""
-    malos = filas.filter(F.col("close").isNotNull() & (F.isnan("close") | (F.col("close") <= 0))).count()
-    if malos:
-        raise EtlBloqueado(f"Hay {malos} precios de cierre no finitos o no positivos.")
-    ok = filas.filter(F.col("close").isNotNull())
-    rechazadas = filas.filter(F.col("close").isNull()).withColumn("reason", F.lit("null_close"))
-    total, nulos = filas.agg(F.count(F.lit(1)), F.sum(F.col("close").isNull().cast("int"))).first()
-    nulos = int(nulos or 0)
-    resumen = {"rows_in": int(total), "rows_ok": int(total) - nulos, "rows_rejected": nulos,
-               "rejected_by_reason": {"null_close": nulos}, "stop": False, "stop_reasons": []}
-    return ok, rechazadas, resumen
-
 
 def deduplicar(ok):
     """Una fila por (ticker, date): gana la descarga más reciente (downloaded_at y, a igualdad,
@@ -313,12 +318,13 @@ def corte_comun(prices, universo, max_retraso=MAX_RETRASO_DIAS):
     ultimas = {r.ticker: r.ultima for r in prices.groupBy("ticker").agg(F.max("date").alias("ultima")).collect()}
     faltan = sorted(set(universo) - set(ultimas))
     if faltan:
-        raise EtlBloqueado(f"Faltan datos de {', '.join(faltan)}.")
+        raise EtlBloqueado(f"Faltan datos de {', '.join(faltan)}.", "ticker_missing")
     mas_reciente = max(ultimas.values())
     retrasados = {t: (mas_reciente - d).days for t, d in ultimas.items() if (mas_reciente - d).days > max_retraso}
     if retrasados:
         detalle = ", ".join(f"{t} ({n} días)" for t, n in sorted(retrasados.items()))
-        raise EtlBloqueado(f"Tickers retrasados más de {max_retraso} días respecto a {mas_reciente.isoformat()}: {detalle}.")
+        raise EtlBloqueado(f"Tickers retrasados más de {max_retraso} días respecto a {mas_reciente.isoformat()}: "
+                           f"{detalle}.", "stale_ticker")
     return min(ultimas.values()), ultimas
 
 
@@ -347,13 +353,17 @@ def calcular_features(prices, snapshot_date, run_started_at):
                     F.lit(run_started_at).cast("timestamp").alias("etl_run_at")))
 
 
-def procesar(spark, raw_root, universo, run_started_at, informe, base=ROOT, max_retraso=MAX_RETRASO_DIAS):
+def procesar(spark, raw_root, universo, run_started_at, informe, base=ROOT, max_retraso=MAX_RETRASO_DIAS,
+             estado=None):
     """Extracción + transformación sin escribir nada. Rellena ``informe`` paso a paso para
-    que quality.json tenga los recuentos aunque la ejecución se detenga a medias."""
+    que quality.json tenga los recuentos aunque la ejecución se detenga a medias, y deja en
+    ``estado`` el resumen de calidad ("resumen") y las filas rechazadas ("rechazadas")."""
+    estado = {} if estado is None else estado
     manifiestos, ignoradas = buscar_manifiestos(raw_root)
     informe["raw_dirs_ignored"] = ignoradas
     if not manifiestos:
-        raise EtlBloqueado("No hay ningún manifiesto raw en " + _relativa(Path(raw_root) / "yahoo", base))
+        raise EtlBloqueado("No hay ningún manifiesto raw en " + _relativa(Path(raw_root) / "yahoo", base),
+                           "raw_missing")
     informe["source_manifests"] = [_relativa(m, base) for m in manifiestos]
     informe["source_manifest"] = informe["source_manifests"][-1]
     informe["manifests_read"] = len(manifiestos)
@@ -361,28 +371,37 @@ def procesar(spark, raw_root, universo, run_started_at, informe, base=ROOT, max_
     informe["files_read"] = len(entradas)
     informe["files_excluded_by_universe"] = excluidos
     if not entradas:
-        raise EtlBloqueado("Ningún fichero raw corresponde a los tickers de config.toml.")
+        raise EtlBloqueado("Ningún fichero raw corresponde a los tickers de config.toml.", "raw_missing")
 
     filas = extraer(spark, entradas).withColumn("ingested_at", F.lit(run_started_at).cast("timestamp")).cache()
-    ok, _rechazadas, calidad = aplicar_controles(filas, universo)
-    informe["read"] = calidad["rows_in"]
-    informe["rejected_null_close"] = calidad["rejected_by_reason"].get("null_close", 0)
-    informe["rejected_by_reason"] = calidad["rejected_by_reason"]
-    if calidad["stop"]:
-        raise EtlBloqueado("; ".join(calidad["stop_reasons"]))
+    # Controles de calidad (quality.py): una acción por control. Las rechazadas irán a la
+    # cuarentena; si algo pide DETENER, no se escribe nada (ni clean, ni curated, ni features.csv).
+    contexto = {"tickers": list(universo), "run_date": run_started_at.date(),
+                "thresholds": {"max_lag_days": max_retraso, "min_sessions": MIN_SESIONES}}
+    ok, rechazadas, resumen = quality.apply_checks(filas, contexto)
+    estado["resumen"], estado["rechazadas"] = resumen, rechazadas
+    informe["read"] = resumen["read"]
+    informe["rejected"] = resumen["rejected"]
+    informe["rejected_null_close"] = resumen["rejected_null_close"]
+    if resumen["stop_reasons"]:
+        raise EtlBloqueado("; ".join(m["detail"] for m in resumen["stop_reasons"]), "quality_stop", registrado=True)
 
     prices, dedupe = deduplicar(ok)
     prices = prices.select(*COLUMNAS_CLEAN).cache()
     informe["deduplication"] = dedupe
     informe["superseded_rows"] = dedupe["superseded_rows"]
     informe["clean_expected"] = prices.count()
-    informe["checks"] = {"counts_balance": informe["read"] == informe["clean_expected"] + informe["rejected_null_close"]
+    # Mismo balance que quality.build_quality_report (counts_balance_final), pero comprobado
+    # ANTES de escribir: leídas = limpias + rechazadas + sustituidas entre descargas.
+    informe["checks"] = {"counts_balance_etl": informe["read"] == informe["clean_expected"] + resumen["rejected"]
                          + dedupe["superseded_rows"] + dedupe["duplicates_within_download"] + dedupe["superseded_rescaled"]}
-    if not informe["checks"]["counts_balance"]:
+    if not informe["checks"]["counts_balance_etl"]:
         raise ValueError("Los recuentos no cuadran: leídas != limpias + rechazadas + sustituidas.")
 
     snapshot, ultimas = corte_comun(prices, universo, max_retraso)
     informe["snapshot_date"] = snapshot.isoformat()
+    # El corte del ETL (tras sustituir entre descargas) y el de la calidad deben coincidir.
+    informe["checks"]["cut_date_matches_quality"] = informe["snapshot_date"] == resumen["cut_date"]
     informe["cutoff_policy"] = (f"corte común: última fecha que tienen todos los tickers; "
                                 f"bloqueo si alguno va más de {max_retraso} días naturales por detrás")
     informe["last_available_by_ticker"] = {t: d.isoformat() for t, d in sorted(ultimas.items())}
@@ -391,11 +410,12 @@ def procesar(spark, raw_root, universo, run_started_at, informe, base=ROOT, max_
     filas_f = features.orderBy("ticker").collect()
     cortos = [r.ticker for r in filas_f if r.observations < MIN_SESIONES or r.return_60 is None]
     if cortos:
-        raise EtlBloqueado(f"Faltan al menos {MIN_SESIONES} sesiones para {', '.join(cortos)}.")
+        raise EtlBloqueado(f"Faltan al menos {MIN_SESIONES} sesiones para {', '.join(cortos)}.",
+                           "insufficient_history")
     no_finitos = [r.ticker for r in filas_f
                   if any(not math.isfinite(r[c]) for c in ("return_5", "return_20", "return_60", "volatility_20"))]
     if no_finitos:
-        raise EtlBloqueado(f"Señales no finitas para {', '.join(no_finitos)}.")
+        raise EtlBloqueado(f"Señales no finitas para {', '.join(no_finitos)}.", "features_not_finite")
     informe["last_session_by_ticker"] = {r.ticker: r.last_session_date.isoformat() for r in filas_f}
     informe["price_basis_by_ticker"] = {r.ticker: r.price_basis for r in filas_f}
     informe["currencies"] = sorted({r.currency for r in filas_f if r.currency})
@@ -407,9 +427,16 @@ def procesar(spark, raw_root, universo, run_started_at, informe, base=ROOT, max_
 # Escritura
 # ---------------------------------------------------------------------------
 
-def escribir(spark, prices, features, filas_f, lake, informe):
+def escribir(spark, prices, features, filas_f, rechazadas, lake, informe):
     clean_path = str(Path(lake) / "clean/prices")
     features_path = str(Path(lake) / "curated/features")
+    # Cuarentena: filas rechazadas con su motivo. Sobrescritura completa, como clean: el
+    # reproceso de todo el raw no duplica nada. quality.write_quarantine la relee.
+    informe["quarantine_reread"] = quality.write_quarantine(rechazadas, lake)
+    informe["checks"]["quarantine_reread_matches"] = informe["quarantine_reread"] == informe["rejected"]
+    if not informe["checks"]["quarantine_reread_matches"]:
+        raise ValueError(f"La cuarentena releída tiene {informe['quarantine_reread']} filas; "
+                         f"se esperaban {informe['rejected']}.")
     # clean se reconstruye entero desde todo el raw: sobrescritura completa (idempotente).
     (prices.withColumn("year", F.year("date")).withColumn("month", F.month("date"))
      .repartition("year", "month")
@@ -443,8 +470,8 @@ def escribir(spark, prices, features, filas_f, lake, informe):
         salida.append(fila)
     csv_path = Path(lake) / "curated/features.csv"
     write_csv(csv_path, salida)
-    informe["outputs"] = {"clean_path": "lake/clean/prices", "features_path": "lake/curated/features",
-                          "features_csv": "lake/curated/features.csv",
+    informe["outputs"] = {"clean_path": "lake/clean/prices", "quarantine_path": "lake/quarantine/prices",
+                          "features_path": "lake/curated/features", "features_csv": "lake/curated/features.csv",
                           "features_csv_sha256": hashlib.sha256(csv_path.read_bytes()).hexdigest()}
 
 
@@ -459,13 +486,17 @@ def crear_sesion():
 
 
 def run(raw_root=None, output_root=None, config=None, universo=None, spark=None, max_retraso=MAX_RETRASO_DIAS):
-    """Ejecuta el ETL completo. Devuelve el informe escrito en reports/quality.json."""
+    """Ejecuta el ETL completo y devuelve el informe escrito en reports/quality.json.
+
+    reports/quality.json se escribe SIEMPRE con quality.build_quality_report, también si la
+    ejecución se bloquea (EtlBloqueado, result=blocked) o falla (se relanza, result=error)."""
     raw_root = Path(raw_root) if raw_root else ROOT / "lake/raw"
     output_root = Path(output_root) if output_root else ROOT
     run_started_at = datetime.now(timezone.utc)  # con zona: PySpark lo convierte sin depender de la hora local
-    informe = {"engine": "pyspark", "result": "error", "stop_reasons": [],
-               "run_started_at": run_started_at.isoformat(), "max_lag_days": max_retraso,
-               "min_sessions": MIN_SESIONES}
+    informe = {"engine": "pyspark", "stop_reasons": [], "run_started_at": run_started_at.isoformat(),
+               "max_lag_days": max_retraso, "min_sessions": MIN_SESIONES}
+    estado = {}           # resumen de calidad y filas rechazadas (None si se para antes, p. ej. SHA-256)
+    error_inesperado = None
     propia = spark is None
     try:
         if universo is None:
@@ -476,23 +507,24 @@ def run(raw_root=None, output_root=None, config=None, universo=None, spark=None,
             spark.sparkContext.setLogLevel("ERROR")
         spark.conf.set("spark.sql.session.timeZone", "UTC")
         prices, features, filas_f = procesar(spark, raw_root, universo, run_started_at, informe,
-                                             base=output_root, max_retraso=max_retraso)
-        escribir(spark, prices, features, filas_f, output_root / "lake", informe)
-        informe["result"] = "ok"
-        return informe
+                                             base=output_root, max_retraso=max_retraso, estado=estado)
+        escribir(spark, prices, features, filas_f, estado["rechazadas"], output_root / "lake", informe)
     except EtlBloqueado as error:
-        informe["result"] = "blocked"
-        informe["stop_reasons"].append(str(error))
+        if not error.registrado:
+            informe["stop_reasons"].append({"code": error.codigo, "detail": str(error)})
         raise
     except Exception as error:
-        informe["result"] = "error"
-        informe["stop_reasons"].append(f"{type(error).__name__}: {error}")
+        error_inesperado = error
         raise
     finally:
-        informe["generated_at"] = utc_now()
-        save_json(output_root / "reports/quality.json", informe)
+        final = quality.build_quality_report(estado.get("resumen"), etl=informe, error=error_inesperado)
+        quality.write_quality_report(final, output_root / "reports/quality.json")
         if propia and spark is not None:
             spark.stop()
+    if final["result"] not in ("ok", "warning"):
+        # Solo si falla el balance final tras escribir (el ETL ya lo comprueba antes de escribir).
+        raise EtlBloqueado("; ".join(m["detail"] for m in final["stop_reasons"]), "quality_stop", registrado=True)
+    return final
 
 
 def main(argv=None):
@@ -503,13 +535,19 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         informe = run(args.raw_root, args.output_root, args.config)
+    except EtlBloqueado as error:
+        print(f"ETL bloqueado (result=blocked; no se escribe clean, curated ni features.csv): {error}",
+              file=sys.stderr)
+        return 2
     except Exception as error:
         print(f"ETL detenido ({type(error).__name__}): {error}", file=sys.stderr)
         return 1
-    print(json.dumps({k: informe.get(k) for k in (
-        "result", "read", "rejected_null_close", "superseded_rows", "clean", "parquet_reread",
-        "companies", "snapshot_date", "last_session_by_ticker", "features_reread",
-        "features_history_snapshots")}, ensure_ascii=False, indent=2))
+    resumen = {k: informe.get(k) for k in (
+        "result", "read", "passed", "rejected", "rejected_by_reason", "flagged_by_reason", "superseded_rows",
+        "clean", "parquet_reread", "quarantine_reread", "companies", "snapshot_date", "features_reread",
+        "features_history_snapshots")}
+    resumen["warnings"] = [w["code"] for w in informe.get("warnings", [])]
+    print(json.dumps(resumen, ensure_ascii=False, indent=2))
     return 0
 
 

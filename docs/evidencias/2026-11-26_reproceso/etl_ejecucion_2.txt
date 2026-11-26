@@ -1,0 +1,38 @@
+$ docker compose run --rm -T etl --master local[2] /workspace/etl_spark.py
+{
+  "result": "warning",
+  "read": 19821,
+  "passed": 19820,
+  "rejected": 1,
+  "rejected_by_reason": {
+    "null_close": 1,
+    "invalid_type": 0,
+    "non_positive_price": 0,
+    "future_date": 0,
+    "non_session_date": 0,
+    "out_of_range": 0,
+    "incomplete_session": 0,
+    "duplicate_key": 0
+  },
+  "flagged_by_reason": {
+    "ohlc_inconsistent": 0,
+    "partial_ohlc": 0,
+    "no_volume": 1,
+    "extreme_move": 4
+  },
+  "superseded_rows": 426,
+  "clean": 19394,
+  "parquet_reread": 19394,
+  "quarantine_reread": 1,
+  "companies": 13,
+  "snapshot_date": "2026-11-25",
+  "features_reread": 13,
+  "features_history_snapshots": [
+    "2026-11-25"
+  ],
+  "warnings": [
+    "extreme_move",
+    "gaps"
+  ]
+}
+[código de salida: 0]

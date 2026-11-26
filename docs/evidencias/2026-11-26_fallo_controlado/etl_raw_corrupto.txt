@@ -1,0 +1,6 @@
+$ docker compose run --rm -T etl --master local[2] /workspace/etl_spark.py --raw-root /workspace/.work/prueba_calidad/raw_corrupto --output-root /workspace/.work/prueba_calidad/salida_raw_corrupto --config /workspace/.work/prueba_calidad/config_raw_corrupto.toml
+ETL bloqueado (result=blocked; no se escribe clean, curated ni features.csv): FIXD: monedas distintas en el mismo ticker (EUR, USD); FIXC: 40 sesiones hasta el corte 2026-03-02; se necesitan 61
+[código de salida: 2]
+
+Ficheros escritos en la salida:
+  reports/quality.json

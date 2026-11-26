@@ -1,0 +1,44 @@
+{
+  "raw_ficheros": 25,
+  "result": [
+    "warning",
+    "warning"
+  ],
+  "read": 19821,
+  "rejected": 1,
+  "superseded_total": 426,
+  "clean_filas": [
+    19394,
+    19394
+  ],
+  "clean_claves_distintas": [
+    19394,
+    19394
+  ],
+  "cuarentena_filas": [
+    1,
+    1
+  ],
+  "features_csv_sha256": [
+    "67abc4d088089bdfbd781fe9c33ec9b91a7378f03fed0065a29a3f3e01148ad3",
+    "67abc4d088089bdfbd781fe9c33ec9b91a7378f03fed0065a29a3f3e01148ad3"
+  ],
+  "clean_contenido_sha256": [
+    "359a879334b0370f114d46f8c8a24a8deca8a0e191bb40314670dc2bcf0240ff",
+    "359a879334b0370f114d46f8c8a24a8deca8a0e191bb40314670dc2bcf0240ff"
+  ],
+  "diferencias_entre_huellas": [],
+  "comprobaciones": {
+    "etl_salida_0_las_dos_veces": true,
+    "raw_intacto_sha256_antes_igual_despues": true,
+    "raw_coincide_con_manifiestos": true,
+    "huellas_identicas": true,
+    "recuentos_quality_iguales": true,
+    "features_csv_identico": true,
+    "features_csv_sha256_igual_al_de_quality": true,
+    "clean_sin_duplicados": true,
+    "cuarentena_sin_duplicados": true,
+    "una_sola_fotografia_por_fecha": true
+  },
+  "superada": true
+}

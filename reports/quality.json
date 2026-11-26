@@ -1,8 +1,7 @@
 {
+  "schema_version": 2,
   "engine": "pyspark",
-  "result": "ok",
-  "stop_reasons": [],
-  "run_started_at": "2026-11-26T15:38:27.616541+00:00",
+  "run_started_at": "2026-11-26T16:08:28.628338+00:00",
   "max_lag_days": 5,
   "min_sessions": 61,
   "universe": [
@@ -30,10 +29,8 @@
   "files_read": 16,
   "files_excluded_by_universe": 7,
   "read": 19821,
+  "rejected": 1,
   "rejected_null_close": 1,
-  "rejected_by_reason": {
-    "null_close": 1
-  },
   "deduplication": {
     "rule": "por (ticker, date) se conserva la descarga más reciente (downloaded_at, después download_id)",
     "superseded_rows": 426,
@@ -47,12 +44,6 @@
   },
   "superseded_rows": 426,
   "clean_expected": 19394,
-  "checks": {
-    "counts_balance": true,
-    "parquet_reread_matches": true,
-    "unique_keys": true,
-    "features_reread_matches": true
-  },
   "snapshot_date": "2026-11-25",
   "cutoff_policy": "corte común: última fecha que tienen todos los tickers; bloqueo si alguno va más de 5 días naturales por detrás",
   "last_available_by_ticker": {
@@ -106,6 +97,7 @@
     "USD"
   ],
   "companies": 13,
+  "quarantine_reread": 1,
   "clean": 19394,
   "parquet_reread": 19394,
   "features_reread": 13,
@@ -114,9 +106,453 @@
   ],
   "outputs": {
     "clean_path": "lake/clean/prices",
+    "quarantine_path": "lake/quarantine/prices",
     "features_path": "lake/curated/features",
     "features_csv": "lake/curated/features.csv",
     "features_csv_sha256": "67abc4d088089bdfbd781fe9c33ec9b91a7378f03fed0065a29a3f3e01148ad3"
   },
-  "generated_at": "2026-11-26T15:39:02.637905+00:00"
+  "quality_engine": "pyspark",
+  "checked_at": "2026-11-26T16:08:46.150034+00:00",
+  "run_date": "2026-11-26",
+  "thresholds": {
+    "extreme_move": 0.25,
+    "min_sessions": 61,
+    "gap_window": 61,
+    "max_gaps_window": 3,
+    "max_lag_sessions": 2,
+    "max_lag_days": 5,
+    "snapshot_stale_sessions": 5,
+    "ohlc_tolerance": 1e-06,
+    "session_close_local_hour": 18,
+    "max_closure_weekdays": 4,
+    "revised_tolerance": 1e-09
+  },
+  "policy": {
+    "row_reasons_in_order": [
+      "null_close",
+      "invalid_type",
+      "non_positive_price",
+      "future_date",
+      "non_session_date",
+      "out_of_range",
+      "incomplete_session",
+      "duplicate_key"
+    ],
+    "flags": [
+      "ohlc_inconsistent",
+      "partial_ohlc",
+      "no_volume",
+      "extreme_move"
+    ],
+    "actions": {
+      "raw_missing": "DETENER",
+      "raw_sha_mismatch": "DETENER",
+      "raw_structure": "DETENER",
+      "null_close": "RECHAZAR",
+      "invalid_type": "RECHAZAR",
+      "non_positive_price": "RECHAZAR",
+      "future_date": "RECHAZAR",
+      "non_session_date": "RECHAZAR",
+      "out_of_range": "RECHAZAR",
+      "incomplete_session": "RECHAZAR",
+      "duplicate_key": "DEDUPLICAR",
+      "ohlc_inconsistent": "MARCAR",
+      "partial_ohlc": "MARCAR",
+      "no_volume": "MARCAR",
+      "extreme_move": "MARCAR",
+      "gaps": "MARCAR",
+      "market_closure_long": "MARCAR",
+      "ticker_lagging": "MARCAR",
+      "snapshot_stale": "MARCAR (DETENER con strict_freshness)",
+      "currency_subunit": "MARCAR",
+      "timezone_mismatch": "MARCAR",
+      "control_disabled": "MARCAR",
+      "ticker_missing": "DETENER",
+      "insufficient_history": "DETENER",
+      "too_many_gaps": "DETENER",
+      "stale_ticker": "DETENER",
+      "currency_missing": "DETENER",
+      "currency_mismatch": "DETENER",
+      "counts_unbalanced": "DETENER"
+    }
+  },
+  "passed": 19820,
+  "rejected_by_reason": {
+    "null_close": 1,
+    "invalid_type": 0,
+    "non_positive_price": 0,
+    "future_date": 0,
+    "non_session_date": 0,
+    "out_of_range": 0,
+    "incomplete_session": 0,
+    "duplicate_key": 0
+  },
+  "deduplicated": 0,
+  "duplicate_conflicts": 0,
+  "flagged_rows": 5,
+  "flagged_by_reason": {
+    "ohlc_inconsistent": 0,
+    "partial_ohlc": 0,
+    "no_volume": 1,
+    "extreme_move": 4
+  },
+  "cut_date": "2026-11-25",
+  "newest_date": "2026-11-25",
+  "snapshot_age_sessions": 0,
+  "calendars": {
+    "America/New_York": {
+      "tickers": [
+        "AAPL",
+        "AMD",
+        "NVDA",
+        "PLTR",
+        "QQQ",
+        "SMH",
+        "TSLA"
+      ],
+      "sessions": 1482,
+      "first": "2021-01-04",
+      "last": "2026-11-25",
+      "longest_closure_weekdays": 1,
+      "source": "mercado (7 tickers)"
+    },
+    "Europe/Amsterdam": {
+      "tickers": [
+        "ASML.AS"
+      ],
+      "sessions": 1512,
+      "first": "2021-01-04",
+      "last": "2026-11-25",
+      "longest_closure_weekdays": 2,
+      "source": "propio (único ticker del mercado: huecos solo por barras rechazadas)"
+    },
+    "Europe/Berlin": {
+      "tickers": [
+        "RHM.DE",
+        "SAP.DE"
+      ],
+      "sessions": 1505,
+      "first": "2021-01-04",
+      "last": "2026-11-25",
+      "longest_closure_weekdays": 3,
+      "source": "mercado (2 tickers)"
+    },
+    "Europe/Copenhagen": {
+      "tickers": [
+        "NOVO-B.CO"
+      ],
+      "sessions": 1479,
+      "first": "2021-01-04",
+      "last": "2026-11-25",
+      "longest_closure_weekdays": 3,
+      "source": "propio (único ticker del mercado: huecos solo por barras rechazadas)"
+    },
+    "Europe/Madrid": {
+      "tickers": [
+        "ITX.MC",
+        "SAN.MC"
+      ],
+      "sessions": 1510,
+      "first": "2021-01-04",
+      "last": "2026-11-25",
+      "longest_closure_weekdays": 2,
+      "source": "mercado (2 tickers)"
+    }
+  },
+  "tickers": [
+    {
+      "ticker": "AAPL",
+      "in_universe": true,
+      "currency": "USD",
+      "calendar": "America/New_York",
+      "first_date": "2021-01-04",
+      "last_date": "2026-11-25",
+      "sessions_clean": 1482,
+      "sessions_expected": 1482,
+      "sessions_to_cut": 1482,
+      "missing_sessions": [],
+      "gaps_last61": 0,
+      "lag_sessions": 0,
+      "lag_days": 0,
+      "rejected": 0,
+      "flagged": 0,
+      "status": "ok"
+    },
+    {
+      "ticker": "AMD",
+      "in_universe": true,
+      "currency": "USD",
+      "calendar": "America/New_York",
+      "first_date": "2021-01-04",
+      "last_date": "2026-11-25",
+      "sessions_clean": 1482,
+      "sessions_expected": 1482,
+      "sessions_to_cut": 1482,
+      "missing_sessions": [],
+      "gaps_last61": 0,
+      "lag_sessions": 0,
+      "lag_days": 0,
+      "rejected": 0,
+      "flagged": 0,
+      "status": "ok"
+    },
+    {
+      "ticker": "ASML.AS",
+      "in_universe": true,
+      "currency": "EUR",
+      "calendar": "Europe/Amsterdam",
+      "first_date": "2021-01-04",
+      "last_date": "2026-11-25",
+      "sessions_clean": 1512,
+      "sessions_expected": 1512,
+      "sessions_to_cut": 1512,
+      "missing_sessions": [],
+      "gaps_last61": 0,
+      "lag_sessions": 0,
+      "lag_days": 0,
+      "rejected": 0,
+      "flagged": 0,
+      "status": "ok"
+    },
+    {
+      "ticker": "ITX.MC",
+      "in_universe": true,
+      "currency": "EUR",
+      "calendar": "Europe/Madrid",
+      "first_date": "2021-01-04",
+      "last_date": "2026-11-25",
+      "sessions_clean": 1510,
+      "sessions_expected": 1510,
+      "sessions_to_cut": 1510,
+      "missing_sessions": [],
+      "gaps_last61": 0,
+      "lag_sessions": 0,
+      "lag_days": 0,
+      "rejected": 0,
+      "flagged": 0,
+      "status": "ok"
+    },
+    {
+      "ticker": "NOVO-B.CO",
+      "in_universe": true,
+      "currency": "DKK",
+      "calendar": "Europe/Copenhagen",
+      "first_date": "2021-01-04",
+      "last_date": "2026-11-25",
+      "sessions_clean": 1478,
+      "sessions_expected": 1479,
+      "sessions_to_cut": 1478,
+      "missing_sessions": [
+        "2026-03-23"
+      ],
+      "gaps_last61": 0,
+      "lag_sessions": 0,
+      "lag_days": 0,
+      "rejected": 1,
+      "flagged": 0,
+      "status": "warning"
+    },
+    {
+      "ticker": "NVDA",
+      "in_universe": true,
+      "currency": "USD",
+      "calendar": "America/New_York",
+      "first_date": "2021-01-04",
+      "last_date": "2026-11-25",
+      "sessions_clean": 1482,
+      "sessions_expected": 1482,
+      "sessions_to_cut": 1482,
+      "missing_sessions": [],
+      "gaps_last61": 0,
+      "lag_sessions": 0,
+      "lag_days": 0,
+      "rejected": 0,
+      "flagged": 1,
+      "status": "ok"
+    },
+    {
+      "ticker": "PLTR",
+      "in_universe": true,
+      "currency": "USD",
+      "calendar": "America/New_York",
+      "first_date": "2021-01-04",
+      "last_date": "2026-11-25",
+      "sessions_clean": 1482,
+      "sessions_expected": 1482,
+      "sessions_to_cut": 1482,
+      "missing_sessions": [],
+      "gaps_last61": 0,
+      "lag_sessions": 0,
+      "lag_days": 0,
+      "rejected": 0,
+      "flagged": 3,
+      "status": "ok"
+    },
+    {
+      "ticker": "QQQ",
+      "in_universe": true,
+      "currency": "USD",
+      "calendar": "America/New_York",
+      "first_date": "2021-01-04",
+      "last_date": "2026-11-25",
+      "sessions_clean": 1482,
+      "sessions_expected": 1482,
+      "sessions_to_cut": 1482,
+      "missing_sessions": [],
+      "gaps_last61": 0,
+      "lag_sessions": 0,
+      "lag_days": 0,
+      "rejected": 0,
+      "flagged": 0,
+      "status": "ok"
+    },
+    {
+      "ticker": "RHM.DE",
+      "in_universe": true,
+      "currency": "EUR",
+      "calendar": "Europe/Berlin",
+      "first_date": "2021-01-04",
+      "last_date": "2026-11-25",
+      "sessions_clean": 1505,
+      "sessions_expected": 1505,
+      "sessions_to_cut": 1505,
+      "missing_sessions": [],
+      "gaps_last61": 0,
+      "lag_sessions": 0,
+      "lag_days": 0,
+      "rejected": 0,
+      "flagged": 1,
+      "status": "ok"
+    },
+    {
+      "ticker": "SAN.MC",
+      "in_universe": true,
+      "currency": "EUR",
+      "calendar": "Europe/Madrid",
+      "first_date": "2021-01-04",
+      "last_date": "2026-11-25",
+      "sessions_clean": 1510,
+      "sessions_expected": 1510,
+      "sessions_to_cut": 1510,
+      "missing_sessions": [],
+      "gaps_last61": 0,
+      "lag_sessions": 0,
+      "lag_days": 0,
+      "rejected": 0,
+      "flagged": 0,
+      "status": "ok"
+    },
+    {
+      "ticker": "SAP.DE",
+      "in_universe": true,
+      "currency": "EUR",
+      "calendar": "Europe/Berlin",
+      "first_date": "2021-01-04",
+      "last_date": "2026-11-25",
+      "sessions_clean": 1505,
+      "sessions_expected": 1505,
+      "sessions_to_cut": 1505,
+      "missing_sessions": [],
+      "gaps_last61": 0,
+      "lag_sessions": 0,
+      "lag_days": 0,
+      "rejected": 0,
+      "flagged": 0,
+      "status": "ok"
+    },
+    {
+      "ticker": "SMH",
+      "in_universe": true,
+      "currency": "USD",
+      "calendar": "America/New_York",
+      "first_date": "2021-01-04",
+      "last_date": "2026-11-25",
+      "sessions_clean": 1482,
+      "sessions_expected": 1482,
+      "sessions_to_cut": 1482,
+      "missing_sessions": [],
+      "gaps_last61": 0,
+      "lag_sessions": 0,
+      "lag_days": 0,
+      "rejected": 0,
+      "flagged": 0,
+      "status": "ok"
+    },
+    {
+      "ticker": "TSLA",
+      "in_universe": true,
+      "currency": "USD",
+      "calendar": "America/New_York",
+      "first_date": "2021-01-04",
+      "last_date": "2026-11-25",
+      "sessions_clean": 1482,
+      "sessions_expected": 1482,
+      "sessions_to_cut": 1482,
+      "missing_sessions": [],
+      "gaps_last61": 0,
+      "lag_sessions": 0,
+      "lag_days": 0,
+      "rejected": 0,
+      "flagged": 0,
+      "status": "ok"
+    }
+  ],
+  "extreme_moves": [
+    {
+      "ticker": "NVDA",
+      "date": "2026-11-23",
+      "move": 0.314825
+    },
+    {
+      "ticker": "PLTR",
+      "date": "2021-01-22",
+      "move": 0.254042
+    },
+    {
+      "ticker": "PLTR",
+      "date": "2024-02-06",
+      "move": 0.308014
+    },
+    {
+      "ticker": "PLTR",
+      "date": "2026-08-04",
+      "move": 0.294548
+    }
+  ],
+  "rejected_sample": [
+    {
+      "ticker": "NOVO-B.CO",
+      "date": "2026-03-23",
+      "reason": "null_close",
+      "download_id": "20261126T150351205100Z",
+      "close": null
+    }
+  ],
+  "superseded_total": 426,
+  "checks": {
+    "counts_balance_etl": true,
+    "cut_date_matches_quality": true,
+    "quarantine_reread_matches": true,
+    "parquet_reread_matches": true,
+    "unique_keys": true,
+    "features_reread_matches": true,
+    "counts_balance": true,
+    "counts_balance_final": true
+  },
+  "warnings": [
+    {
+      "code": "extreme_move",
+      "detail": "4 saltos diarios mayores del 25% (se conservan marcados; ver extreme_moves)",
+      "action": "MARCAR"
+    },
+    {
+      "code": "gaps",
+      "ticker": "NOVO-B.CO",
+      "detail": "NOVO-B.CO: 1 sesiones del mercado sin fila válida (2026-03-23)",
+      "action": "MARCAR"
+    }
+  ],
+  "stop_reasons": [],
+  "result": "warning",
+  "generated_at": "2026-11-26T16:09:23.342190+00:00"
 }

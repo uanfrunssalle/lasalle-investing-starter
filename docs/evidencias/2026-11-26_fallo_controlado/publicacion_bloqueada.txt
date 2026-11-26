@@ -1,0 +1,12 @@
+$ python publish.py --output .work/prueba_calidad/publicacion
+Publicadas 9 selecciones para Umbert Anfruns; 13 acciones candidatas.
+Aviso: se publica con calidad 'warning' (2 avisos); queda registrado en reports/selection.json.
+[código de salida: 0]
+
+$ python publish.py --output .work/prueba_calidad/publicacion --quality .work/prueba_calidad/salida_raw_corrupto/reports/quality.json
+Publicación bloqueada: La calidad del último ETL es 'blocked' ({'code': 'currency_mismatch', 'ticker': 'FIXD', 'detail': 'FIXD: monedas distintas en el mismo ticker (EUR, USD)', 'action': 'DETENER'}; {'code': 'insufficient_history', 'ticker': 'FIXC', 'detail': 'FIXC: 40 sesiones hasta el corte 2026-03-02; se necesitan 61', 'action': 'DETENER'}). Se conserva el último artifacts/predictions.json.
+[código de salida: 2]
+
+$ python publish.py --output .work/prueba_calidad/publicacion --quality .work/prueba_calidad/salida_raw_sha_alterado/reports/quality.json
+Publicación bloqueada: La calidad del último ETL es 'blocked' ({'code': 'raw_sha_mismatch', 'detail': 'El raw ha cambiado: /workspace/.work/prueba_calidad/raw_sha_alterado/yahoo/20260303T200000000000Z/FIXB.json no coincide con el SHA-256 del manifiesto.', 'action': 'DETENER'}). Se conserva el último artifacts/predictions.json.
+[código de salida: 2]

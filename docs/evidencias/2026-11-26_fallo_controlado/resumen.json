@@ -1,0 +1,59 @@
+{
+  "resultados": {
+    "raw_corrupto": {
+      "etl_codigo_salida": 2,
+      "result": "blocked",
+      "stop_reasons": [
+        "currency_mismatch",
+        "insufficient_history"
+      ],
+      "read": 493,
+      "rejected_by_reason": {
+        "null_close": 1,
+        "invalid_type": 1,
+        "non_positive_price": 1,
+        "future_date": 1,
+        "non_session_date": 1,
+        "out_of_range": 1,
+        "incomplete_session": 1,
+        "duplicate_key": 1
+      },
+      "ficheros_escritos": [
+        "reports/quality.json"
+      ],
+      "publish_codigo_salida": 2
+    },
+    "raw_sha_alterado": {
+      "etl_codigo_salida": 2,
+      "result": "blocked",
+      "stop_reasons": [
+        "raw_sha_mismatch"
+      ],
+      "read": null,
+      "rejected_by_reason": null,
+      "ficheros_escritos": [
+        "reports/quality.json"
+      ],
+      "publish_codigo_salida": 2
+    }
+  },
+  "predictions_temporal_sha256": {
+    "antes": "d776617418293ed20b0cd130dadc028d01c9423b1c16002dbab9f160abd70cf3",
+    "despues": "d776617418293ed20b0cd130dadc028d01c9423b1c16002dbab9f160abd70cf3"
+  },
+  "predictions_repo_sha256": {
+    "antes": "ac6264835e54a01480b6c39c872b1faba3bf3a5e795d37c93ebfc73747d4ce96",
+    "despues": "ac6264835e54a01480b6c39c872b1faba3bf3a5e795d37c93ebfc73747d4ce96"
+  },
+  "comprobaciones": {
+    "corrupto_blocked_y_salida_2": true,
+    "corrupto_solo_escribe_quality_json": true,
+    "sha_alterado_blocked_antes_de_leer": true,
+    "sha_alterado_solo_escribe_quality_json": true,
+    "publish_bloqueado_codigo_distinto_de_0": true,
+    "predictions_temporal_sin_cambios": true,
+    "predictions_repo_sin_cambios": true,
+    "fixtures_originales_intactos": true
+  },
+  "superada": true
+}

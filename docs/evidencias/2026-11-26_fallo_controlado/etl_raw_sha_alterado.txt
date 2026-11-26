@@ -1,0 +1,6 @@
+$ docker compose run --rm -T etl --master local[2] /workspace/etl_spark.py --raw-root /workspace/.work/prueba_calidad/raw_sha_alterado --output-root /workspace/.work/prueba_calidad/salida_raw_sha_alterado --config /workspace/.work/prueba_calidad/config_raw_sha_alterado.toml
+ETL bloqueado (result=blocked; no se escribe clean, curated ni features.csv): El raw ha cambiado: /workspace/.work/prueba_calidad/raw_sha_alterado/yahoo/20260303T200000000000Z/FIXB.json no coincide con el SHA-256 del manifiesto.
+[código de salida: 2]
+
+Ficheros escritos en la salida:
+  reports/quality.json

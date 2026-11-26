@@ -7,5 +7,6 @@ __pycache__/
 .DS_Store
 lake/clean/prices/
 lake/curated/features/
+lake/quarantine/
 *.log
 .work/
