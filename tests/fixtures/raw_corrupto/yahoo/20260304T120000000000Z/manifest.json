@@ -1,0 +1,23 @@
+{
+  "source": "fixture sintético",
+  "run": "20260304T120000000000Z",
+  "requested_start": "2026-01-05",
+  "requested_end": "2026-03-02",
+  "tickers": [
+    "FIXD"
+  ],
+  "files": [
+    {
+      "ticker": "FIXD",
+      "file": "FIXD.json",
+      "provider": "fixture sintético",
+      "downloaded_at": "2026-03-04T12:00:00+00:00",
+      "sha256": "d8c23e7593218b3992bd18a7dafde1a5b5269195adb0970c27cdd79dbb9eff2f",
+      "requested_start": "2026-01-05",
+      "requested_end": "2026-03-02",
+      "currency": "EUR",
+      "exchangeTimezoneName": "America/New_York"
+    }
+  ],
+  "status": "completo"
+}

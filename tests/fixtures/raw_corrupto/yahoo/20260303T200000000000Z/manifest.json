@@ -1,0 +1,83 @@
+{
+  "source": "fixture sintético",
+  "run": "20260303T200000000000Z",
+  "requested_start": "2025-11-03",
+  "requested_end": "2026-03-03",
+  "tickers": [
+    "FIXA",
+    "FIXB",
+    "FIXC",
+    "FIXD",
+    "FIXE",
+    "FIXF"
+  ],
+  "files": [
+    {
+      "ticker": "FIXA",
+      "file": "FIXA.json",
+      "provider": "fixture sintético",
+      "downloaded_at": "2026-03-03T20:00:00+00:00",
+      "sha256": "6fb696a21000b693bb647814ae68af728ca437ab392d6c2aab5a273bac716ee3",
+      "requested_start": "2025-11-03",
+      "requested_end": "2026-03-03",
+      "currency": "USD",
+      "exchangeTimezoneName": "America/New_York"
+    },
+    {
+      "ticker": "FIXB",
+      "file": "FIXB.json",
+      "provider": "fixture sintético",
+      "downloaded_at": "2026-03-03T20:00:00+00:00",
+      "sha256": "0c9c07212db05c6180f146fde7e701241fd93581881f19af93dd37cfd7e0b904",
+      "requested_start": "2025-11-03",
+      "requested_end": "2026-03-03",
+      "currency": "USD",
+      "exchangeTimezoneName": "America/New_York"
+    },
+    {
+      "ticker": "FIXC",
+      "file": "FIXC.json",
+      "provider": "fixture sintético",
+      "downloaded_at": "2026-03-03T20:00:00+00:00",
+      "sha256": "add711949b418e80935530ab9ff356328d3aaaeec2bca4abcf0f9dd3fe73b443",
+      "requested_start": "2025-11-03",
+      "requested_end": "2026-03-03",
+      "currency": "USD",
+      "exchangeTimezoneName": "America/New_York"
+    },
+    {
+      "ticker": "FIXD",
+      "file": "FIXD.json",
+      "provider": "fixture sintético",
+      "downloaded_at": "2026-03-03T20:00:00+00:00",
+      "sha256": "d3fd13e4af193e01e34b2b20f93625e7d448d0ffaae1fe3cc488980f96080f69",
+      "requested_start": "2025-11-03",
+      "requested_end": "2026-03-03",
+      "currency": "USD",
+      "exchangeTimezoneName": "America/New_York"
+    },
+    {
+      "ticker": "FIXE",
+      "file": "FIXE.json",
+      "provider": "fixture sintético",
+      "downloaded_at": "2026-03-03T20:00:00+00:00",
+      "sha256": "8946b91b9d44bf9585d7ded2d67ec943c8cd2bcf7f6a11b2d46b0bee67f43fba",
+      "requested_start": "2025-11-03",
+      "requested_end": "2026-03-03",
+      "currency": "EUR",
+      "exchangeTimezoneName": "Europe/Madrid"
+    },
+    {
+      "ticker": "FIXF",
+      "file": "FIXF.json",
+      "provider": "fixture sintético",
+      "downloaded_at": "2026-03-03T20:00:00+00:00",
+      "sha256": "b1cbfb3bbc0aea13ad724e67d4cb3cc3af74b10a332f053a8e0398a606843758",
+      "requested_start": "2025-11-03",
+      "requested_end": "2026-03-03",
+      "currency": "EUR",
+      "exchangeTimezoneName": "Europe/Madrid"
+    }
+  ],
+  "status": "completo"
+}
