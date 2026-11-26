@@ -1,0 +1,186 @@
+{
+  "generated_at": "2026-11-26T16:40:23.739585+00:00",
+  "umbral_pct": 1.0,
+  "precio_comparado": "close no ajustado",
+  "fuente_principal": "Yahoo Finance chart",
+  "fuente_validacion": "Alpha Vantage TIME_SERIES_DAILY",
+  "accion_propuesta": "MARCAR (no rechazar): una discrepancia indica split, corrección o error de una fuente",
+  "resumen": {
+    "tickers_validados": 10,
+    "sesiones_comparadas": 1000,
+    "discrepancias": 0,
+    "tickers_con_discrepancia": [],
+    "sin_cobertura": [
+      "ITX.MC",
+      "NOVO-B.CO",
+      "SAN.MC"
+    ]
+  },
+  "por_ticker": {
+    "AAPL": {
+      "simbolo_alphavantage": "AAPL",
+      "currency_yahoo": "USD",
+      "sesiones_comparadas": 100,
+      "primera": "2026-07-08",
+      "ultima": "2026-11-25",
+      "max_diff_pct": 0.0014,
+      "media_diff_pct": 0.0,
+      "discrepancias": 0,
+      "solo_en_alphavantage": [],
+      "solo_en_yahoo": [],
+      "estado": "ok",
+      "yahoo_manifest": "lake/raw/yahoo/20261126T150351205100Z/manifest.json",
+      "alphavantage_manifest": "lake/raw/alphavantage/20261126T163546377453Z/manifest.json"
+    },
+    "AMD": {
+      "simbolo_alphavantage": "AMD",
+      "currency_yahoo": "USD",
+      "sesiones_comparadas": 100,
+      "primera": "2026-07-08",
+      "ultima": "2026-11-25",
+      "max_diff_pct": 0.0011,
+      "media_diff_pct": 0.0,
+      "discrepancias": 0,
+      "solo_en_alphavantage": [],
+      "solo_en_yahoo": [],
+      "estado": "ok",
+      "yahoo_manifest": "lake/raw/yahoo/20261126T150351205100Z/manifest.json",
+      "alphavantage_manifest": "lake/raw/alphavantage/20261126T163546377453Z/manifest.json"
+    },
+    "ASML.AS": {
+      "simbolo_alphavantage": "ASML.AMS",
+      "currency_yahoo": "EUR",
+      "sesiones_comparadas": 100,
+      "primera": "2026-07-09",
+      "ultima": "2026-11-25",
+      "max_diff_pct": 0.0,
+      "media_diff_pct": 0.0,
+      "discrepancias": 0,
+      "solo_en_alphavantage": [],
+      "solo_en_yahoo": [],
+      "estado": "ok",
+      "yahoo_manifest": "lake/raw/yahoo/20261126T150351205100Z/manifest.json",
+      "alphavantage_manifest": "lake/raw/alphavantage/20261126T163546377453Z/manifest.json"
+    },
+    "NVDA": {
+      "simbolo_alphavantage": "NVDA",
+      "currency_yahoo": "USD",
+      "sesiones_comparadas": 100,
+      "primera": "2026-07-08",
+      "ultima": "2026-11-25",
+      "max_diff_pct": 0.0,
+      "media_diff_pct": 0.0,
+      "discrepancias": 0,
+      "solo_en_alphavantage": [],
+      "solo_en_yahoo": [],
+      "estado": "ok",
+      "yahoo_manifest": "lake/raw/yahoo/20261126T150351205100Z/manifest.json",
+      "alphavantage_manifest": "lake/raw/alphavantage/20261126T163546377453Z/manifest.json"
+    },
+    "PLTR": {
+      "simbolo_alphavantage": "PLTR",
+      "currency_yahoo": "USD",
+      "sesiones_comparadas": 100,
+      "primera": "2026-07-08",
+      "ultima": "2026-11-25",
+      "max_diff_pct": 0.0,
+      "media_diff_pct": 0.0,
+      "discrepancias": 0,
+      "solo_en_alphavantage": [],
+      "solo_en_yahoo": [],
+      "estado": "ok",
+      "yahoo_manifest": "lake/raw/yahoo/20261126T150351205100Z/manifest.json",
+      "alphavantage_manifest": "lake/raw/alphavantage/20261126T163546377453Z/manifest.json"
+    },
+    "QQQ": {
+      "simbolo_alphavantage": "QQQ",
+      "currency_yahoo": "USD",
+      "sesiones_comparadas": 100,
+      "primera": "2026-07-08",
+      "ultima": "2026-11-25",
+      "max_diff_pct": 0.0,
+      "media_diff_pct": 0.0,
+      "discrepancias": 0,
+      "solo_en_alphavantage": [],
+      "solo_en_yahoo": [],
+      "estado": "ok",
+      "yahoo_manifest": "lake/raw/yahoo/20261126T150351205100Z/manifest.json",
+      "alphavantage_manifest": "lake/raw/alphavantage/20261126T163546377453Z/manifest.json"
+    },
+    "RHM.DE": {
+      "simbolo_alphavantage": "RHM.DEX",
+      "currency_yahoo": "EUR",
+      "sesiones_comparadas": 100,
+      "primera": "2026-07-09",
+      "ultima": "2026-11-25",
+      "max_diff_pct": 0.0,
+      "media_diff_pct": 0.0,
+      "discrepancias": 0,
+      "solo_en_alphavantage": [],
+      "solo_en_yahoo": [],
+      "estado": "ok",
+      "yahoo_manifest": "lake/raw/yahoo/20261126T150351205100Z/manifest.json",
+      "alphavantage_manifest": "lake/raw/alphavantage/20261126T163546377453Z/manifest.json"
+    },
+    "SAP.DE": {
+      "simbolo_alphavantage": "SAP.DEX",
+      "currency_yahoo": "EUR",
+      "sesiones_comparadas": 100,
+      "primera": "2026-07-09",
+      "ultima": "2026-11-25",
+      "max_diff_pct": 0.0,
+      "media_diff_pct": 0.0,
+      "discrepancias": 0,
+      "solo_en_alphavantage": [],
+      "solo_en_yahoo": [],
+      "estado": "ok",
+      "yahoo_manifest": "lake/raw/yahoo/20261126T150351205100Z/manifest.json",
+      "alphavantage_manifest": "lake/raw/alphavantage/20261126T163546377453Z/manifest.json"
+    },
+    "SMH": {
+      "simbolo_alphavantage": "SMH",
+      "currency_yahoo": "USD",
+      "sesiones_comparadas": 100,
+      "primera": "2026-07-08",
+      "ultima": "2026-11-25",
+      "max_diff_pct": 0.0,
+      "media_diff_pct": 0.0,
+      "discrepancias": 0,
+      "solo_en_alphavantage": [],
+      "solo_en_yahoo": [],
+      "estado": "ok",
+      "yahoo_manifest": "lake/raw/yahoo/20261126T150351205100Z/manifest.json",
+      "alphavantage_manifest": "lake/raw/alphavantage/20261126T163546377453Z/manifest.json"
+    },
+    "TSLA": {
+      "simbolo_alphavantage": "TSLA",
+      "currency_yahoo": "USD",
+      "sesiones_comparadas": 100,
+      "primera": "2026-07-08",
+      "ultima": "2026-11-25",
+      "max_diff_pct": 0.0013,
+      "media_diff_pct": 0.0,
+      "discrepancias": 0,
+      "solo_en_alphavantage": [],
+      "solo_en_yahoo": [],
+      "estado": "ok",
+      "yahoo_manifest": "lake/raw/yahoo/20261126T150351205100Z/manifest.json",
+      "alphavantage_manifest": "lake/raw/alphavantage/20261126T163546377453Z/manifest.json"
+    }
+  },
+  "discrepancias": [],
+  "sin_cobertura": [
+    {
+      "ticker": "ITX.MC",
+      "motivo": "Sin cotización de BME (Madrid); solo IXD1.DEX / IXD1.FRK / 0QWI.LON y ADR."
+    },
+    {
+      "ticker": "NOVO-B.CO",
+      "motivo": "Sin cotización de Nasdaq Copenhague; solo 0QIU.LON (Londres, DKK), NOVA.FRK y ADR NVO."
+    },
+    {
+      "ticker": "SAN.MC",
+      "motivo": "Sin cotización de BME (Madrid); solo 0HLE.LON (Londres)."
+    }
+  ]
+}

@@ -1,0 +1,255 @@
+{
+  "source": "Alpha Vantage",
+  "fuente": "alphavantage",
+  "dataset": "TIME_SERIES_DAILY",
+  "run": "20261126T163546377453Z",
+  "created_at": "2026-11-26T16:36:05.428107+00:00",
+  "parametros": {
+    "function": "TIME_SERIES_DAILY",
+    "tickers": [
+      "NVDA",
+      "AMD",
+      "TSLA",
+      "PLTR",
+      "AAPL",
+      "SMH",
+      "QQQ",
+      "SAP.DE",
+      "RHM.DE",
+      "ASML.AS",
+      "SAN.MC",
+      "ITX.MC",
+      "NOVO-B.CO"
+    ],
+    "outputsize": "compact"
+  },
+  "files": [
+    {
+      "file": "NVDA.json",
+      "url": "https://www.alphavantage.co/query?function=TIME_SERIES_DAILY&symbol=NVDA&apikey=***&outputsize=compact",
+      "provider": "Alpha Vantage",
+      "downloaded_at": "2026-11-26T16:35:46.804837+00:00",
+      "sha256": "ed9e53d1aee9e8d8530b32aaf5b9c24fd5155ed3141ac41eeacc61926f7859c7",
+      "bytes": 21458,
+      "ticker": "NVDA",
+      "simbolo_proveedor": "NVDA",
+      "parametros": {
+        "function": "TIME_SERIES_DAILY",
+        "symbol": "NVDA",
+        "outputsize": "compact"
+      },
+      "attempts": 1,
+      "first_session": "2026-07-08",
+      "last_session": "2026-11-25",
+      "sessions": 100,
+      "time_zone": "US/Eastern",
+      "last_refreshed": "2026-11-25"
+    },
+    {
+      "file": "AMD.json",
+      "url": "https://www.alphavantage.co/query?function=TIME_SERIES_DAILY&symbol=AMD&apikey=***&outputsize=compact",
+      "provider": "Alpha Vantage",
+      "downloaded_at": "2026-11-26T16:35:48.741590+00:00",
+      "sha256": "7386897e271073e6aabddd9c06771110037c6865c08047d871e56936194ad9e4",
+      "bytes": 21387,
+      "ticker": "AMD",
+      "simbolo_proveedor": "AMD",
+      "parametros": {
+        "function": "TIME_SERIES_DAILY",
+        "symbol": "AMD",
+        "outputsize": "compact"
+      },
+      "attempts": 1,
+      "first_session": "2026-07-08",
+      "last_session": "2026-11-25",
+      "sessions": 100,
+      "time_zone": "US/Eastern",
+      "last_refreshed": "2026-11-25"
+    },
+    {
+      "file": "TSLA.json",
+      "url": "https://www.alphavantage.co/query?function=TIME_SERIES_DAILY&symbol=TSLA&apikey=***&outputsize=compact",
+      "provider": "Alpha Vantage",
+      "downloaded_at": "2026-11-26T16:35:50.689639+00:00",
+      "sha256": "0f3ddb4d88a9927e13e9039c8fdd37ff1e7d61820fe452ee5f883f3acde53b88",
+      "bytes": 21389,
+      "ticker": "TSLA",
+      "simbolo_proveedor": "TSLA",
+      "parametros": {
+        "function": "TIME_SERIES_DAILY",
+        "symbol": "TSLA",
+        "outputsize": "compact"
+      },
+      "attempts": 1,
+      "first_session": "2026-07-08",
+      "last_session": "2026-11-25",
+      "sessions": 100,
+      "time_zone": "US/Eastern",
+      "last_refreshed": "2026-11-25"
+    },
+    {
+      "file": "PLTR.json",
+      "url": "https://www.alphavantage.co/query?function=TIME_SERIES_DAILY&symbol=PLTR&apikey=***&outputsize=compact",
+      "provider": "Alpha Vantage",
+      "downloaded_at": "2026-11-26T16:35:52.564224+00:00",
+      "sha256": "be4a372760622e7109b1f7f2f3f7d008e3fae714d6eff21b7855db97ab770f67",
+      "bytes": 21389,
+      "ticker": "PLTR",
+      "simbolo_proveedor": "PLTR",
+      "parametros": {
+        "function": "TIME_SERIES_DAILY",
+        "symbol": "PLTR",
+        "outputsize": "compact"
+      },
+      "attempts": 1,
+      "first_session": "2026-07-08",
+      "last_session": "2026-11-25",
+      "sessions": 100,
+      "time_zone": "US/Eastern",
+      "last_refreshed": "2026-11-25"
+    },
+    {
+      "file": "AAPL.json",
+      "url": "https://www.alphavantage.co/query?function=TIME_SERIES_DAILY&symbol=AAPL&apikey=***&outputsize=compact",
+      "provider": "Alpha Vantage",
+      "downloaded_at": "2026-11-26T16:35:54.502680+00:00",
+      "sha256": "9f0ea2e4b6d5be7b9354ecc571176628903a76c3b6a09b872ecc23de63b824b8",
+      "bytes": 21389,
+      "ticker": "AAPL",
+      "simbolo_proveedor": "AAPL",
+      "parametros": {
+        "function": "TIME_SERIES_DAILY",
+        "symbol": "AAPL",
+        "outputsize": "compact"
+      },
+      "attempts": 1,
+      "first_session": "2026-07-08",
+      "last_session": "2026-11-25",
+      "sessions": 100,
+      "time_zone": "US/Eastern",
+      "last_refreshed": "2026-11-25"
+    },
+    {
+      "file": "SMH.json",
+      "url": "https://www.alphavantage.co/query?function=TIME_SERIES_DAILY&symbol=SMH&apikey=***&outputsize=compact",
+      "provider": "Alpha Vantage",
+      "downloaded_at": "2026-11-26T16:35:56.406956+00:00",
+      "sha256": "dcca750d7e76966dc6d535593a341dbda5e7176bb821218a0e218605d5927089",
+      "bytes": 21320,
+      "ticker": "SMH",
+      "simbolo_proveedor": "SMH",
+      "parametros": {
+        "function": "TIME_SERIES_DAILY",
+        "symbol": "SMH",
+        "outputsize": "compact"
+      },
+      "attempts": 1,
+      "first_session": "2026-07-08",
+      "last_session": "2026-11-25",
+      "sessions": 100,
+      "time_zone": "US/Eastern",
+      "last_refreshed": "2026-11-25"
+    },
+    {
+      "file": "QQQ.json",
+      "url": "https://www.alphavantage.co/query?function=TIME_SERIES_DAILY&symbol=QQQ&apikey=***&outputsize=compact",
+      "provider": "Alpha Vantage",
+      "downloaded_at": "2026-11-26T16:35:58.352128+00:00",
+      "sha256": "9b1e95bd340a8ebecff47b3be6a2f48e5c7837cc5320516aa92ba74d3e6ebed3",
+      "bytes": 21389,
+      "ticker": "QQQ",
+      "simbolo_proveedor": "QQQ",
+      "parametros": {
+        "function": "TIME_SERIES_DAILY",
+        "symbol": "QQQ",
+        "outputsize": "compact"
+      },
+      "attempts": 1,
+      "first_session": "2026-07-08",
+      "last_session": "2026-11-25",
+      "sessions": 100,
+      "time_zone": "US/Eastern",
+      "last_refreshed": "2026-11-25"
+    },
+    {
+      "file": "SAP.DE.json",
+      "url": "https://www.alphavantage.co/query?function=TIME_SERIES_DAILY&symbol=SAP.DEX&apikey=***&outputsize=compact",
+      "provider": "Alpha Vantage",
+      "downloaded_at": "2026-11-26T16:36:00.242835+00:00",
+      "sha256": "988706e0338b15fa45c90e29af0e0972f1e180216ea9865c633bf21c39f243ed",
+      "bytes": 21291,
+      "ticker": "SAP.DE",
+      "simbolo_proveedor": "SAP.DEX",
+      "parametros": {
+        "function": "TIME_SERIES_DAILY",
+        "symbol": "SAP.DEX",
+        "outputsize": "compact"
+      },
+      "attempts": 1,
+      "first_session": "2026-07-09",
+      "last_session": "2026-11-25",
+      "sessions": 100,
+      "time_zone": "US/Eastern",
+      "last_refreshed": "2026-11-25"
+    },
+    {
+      "file": "RHM.DE.json",
+      "url": "https://www.alphavantage.co/query?function=TIME_SERIES_DAILY&symbol=RHM.DEX&apikey=***&outputsize=compact",
+      "provider": "Alpha Vantage",
+      "downloaded_at": "2026-11-26T16:36:02.132795+00:00",
+      "sha256": "1e266088a65dac20afd5e0c2c915a8e64723a22af2484a15d07f1088141c5ab9",
+      "bytes": 21422,
+      "ticker": "RHM.DE",
+      "simbolo_proveedor": "RHM.DEX",
+      "parametros": {
+        "function": "TIME_SERIES_DAILY",
+        "symbol": "RHM.DEX",
+        "outputsize": "compact"
+      },
+      "attempts": 1,
+      "first_session": "2026-07-09",
+      "last_session": "2026-11-25",
+      "sessions": 100,
+      "time_zone": "US/Eastern",
+      "last_refreshed": "2026-11-25"
+    },
+    {
+      "file": "ASML.AS.json",
+      "url": "https://www.alphavantage.co/query?function=TIME_SERIES_DAILY&symbol=ASML.AMS&apikey=***&outputsize=compact",
+      "provider": "Alpha Vantage",
+      "downloaded_at": "2026-11-26T16:36:03.927217+00:00",
+      "sha256": "0e466f27a17af76d777b059a6ec04e0b1e41b14cc92eada8ee46b883052332dd",
+      "bytes": 21600,
+      "ticker": "ASML.AS",
+      "simbolo_proveedor": "ASML.AMS",
+      "parametros": {
+        "function": "TIME_SERIES_DAILY",
+        "symbol": "ASML.AMS",
+        "outputsize": "compact"
+      },
+      "attempts": 1,
+      "first_session": "2026-07-09",
+      "last_session": "2026-11-25",
+      "sessions": 100,
+      "time_zone": "US/Eastern",
+      "last_refreshed": "2026-11-25"
+    }
+  ],
+  "omitidos": [
+    {
+      "ticker": "SAN.MC",
+      "motivo": "Sin cotización de BME (Madrid); solo 0HLE.LON (Londres)."
+    },
+    {
+      "ticker": "ITX.MC",
+      "motivo": "Sin cotización de BME (Madrid); solo IXD1.DEX / IXD1.FRK / 0QWI.LON y ADR."
+    },
+    {
+      "ticker": "NOVO-B.CO",
+      "motivo": "Sin cotización de Nasdaq Copenhague; solo 0QIU.LON (Londres, DKK), NOVA.FRK y ADR NVO."
+    }
+  ],
+  "avisos": [],
+  "total_bytes": 214034,
+  "status": "completo"
+}

@@ -1,0 +1,127 @@
+{
+  "generated_at": "2026-11-26T16:58:31.317936+00:00",
+  "result": "ok",
+  "snapshot_date": "2026-11-25",
+  "universo": [
+    "NVDA",
+    "AMD",
+    "TSLA",
+    "PLTR",
+    "AAPL",
+    "SMH",
+    "QQQ",
+    "SAP.DE",
+    "ASML.AS",
+    "RHM.DE",
+    "SAN.MC",
+    "ITX.MC",
+    "NOVO-B.CO"
+  ],
+  "entradas": {
+    "manifiestos": [
+      {
+        "manifest": "lake/raw/finnhub/20261126T163735417596Z/manifest.json",
+        "dataset": "noticias",
+        "ficheros": 210
+      },
+      {
+        "manifest": "lake/raw/marketaux/20261126T163735442987Z/manifest.json",
+        "dataset": "noticias",
+        "ficheros": 10
+      },
+      {
+        "manifest": "lake/raw/marketaux/20261126T163817873234Z/manifest.json",
+        "dataset": "noticias",
+        "ficheros": 17
+      },
+      {
+        "manifest": "lake/raw/finnhub/20261126T163709945993Z/manifest.json",
+        "dataset": "resultados",
+        "ficheros": 11
+      },
+      {
+        "manifest": "lake/raw/gdelt/20261126T163923541656Z/manifest.json",
+        "dataset": "events_v1_diario",
+        "ficheros": 8
+      }
+    ],
+    "ficheros_verificados": {
+      "finnhub_noticias": 210,
+      "marketaux_noticias": 27,
+      "finnhub_resultados": 11,
+      "alphavantage_earnings": 0,
+      "gdelt_events": 7
+    }
+  },
+  "news": {
+    "leidas": 13743,
+    "rechazadas": {},
+    "duplicadas_url": 23,
+    "escritas": 13720,
+    "por_fuente": {
+      "finnhub": 13675,
+      "marketaux": 45
+    },
+    "path": "lake/clean/news",
+    "releidas": 13720,
+    "duplicados_en_salida": 0
+  },
+  "earnings": {
+    "leidas": 28,
+    "rechazadas": {},
+    "duplicadas": 0,
+    "escritas": 28,
+    "por_fuente": {
+      "finnhub": 28
+    },
+    "path": "lake/clean/earnings",
+    "releidas": 28,
+    "duplicados_en_salida": 0
+  },
+  "geo_events": {
+    "leidas": 713859,
+    "rechazadas": {},
+    "no_relevantes": 706627,
+    "duplicadas_id": 0,
+    "escritas": 7232,
+    "dias_con_fichero": [
+      "2026-11-19",
+      "2026-11-20",
+      "2026-11-21",
+      "2026-11-22",
+      "2026-11-23",
+      "2026-11-24",
+      "2026-11-25"
+    ],
+    "path": "lake/clean/geo_events",
+    "releidas": 7232,
+    "duplicados_en_salida": 0
+  },
+  "event_features": {
+    "path": "lake/curated/event_features",
+    "releidas": 390,
+    "duplicados_en_salida": 0,
+    "filas": 390,
+    "tickers": 13,
+    "desde": "2026-10-27",
+    "hasta": "2026-11-25",
+    "uso": "solo análisis; pendiente de validar en backtest"
+  },
+  "filtro_geo": {
+    "paises": [
+      "IRN",
+      "ISR",
+      "USA",
+      "RUS",
+      "UKR",
+      "CHN"
+    ],
+    "codigos_raiz_cameo": [
+      "18",
+      "19",
+      "20"
+    ],
+    "regla": "EventRootCode en 18-20, actores de países distintos y al menos uno de la lista"
+  },
+  "finished_at": "2026-11-26T17:01:09.795850+00:00"
+}

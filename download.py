@@ -14,6 +14,7 @@ Garantías:
 import argparse
 import hashlib
 import json
+import re
 import shutil
 import sys
 import time as time_module
@@ -148,11 +149,29 @@ def download(start, end, tickers=None, output=ROOT / "lake/raw/yahoo", retries=R
     return destination / "manifest.json"
 
 
+def parse_tickers(text):
+    """'lmt, GLD' -> ['LMT', 'GLD']. Mismo formato de símbolo que common.settings; sin vacíos ni repetidos."""
+    tickers = [item.strip().upper() for item in text.split(",") if item.strip()]
+    if not tickers:
+        raise argparse.ArgumentTypeError("--tickers no puede estar vacío.")
+    if len(set(tickers)) != len(tickers):
+        raise argparse.ArgumentTypeError("--tickers contiene símbolos repetidos.")
+    invalid = [t for t in tickers if not re.fullmatch(r"[A-Z][A-Z0-9.-]{0,9}", t)]
+    if invalid:
+        raise argparse.ArgumentTypeError(f"símbolos no válidos en --tickers: {', '.join(invalid)}")
+    return tickers
+
+
 def parse_args(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--start", type=date.fromisoformat, help="Primer día (AAAA-MM-DD).")
     parser.add_argument("--years", type=int, help="Alternativa a --start: años de histórico hasta --end.")
     parser.add_argument("--end", type=date.fromisoformat, default=None, help="Último día incluido (por defecto, ayer UTC).")
+    parser.add_argument("--tickers", type=parse_tickers, default=None,
+                        help="Lista separada por comas que sustituye a los tickers de config.toml (p. ej. LMT,GLD). "
+                             "Útil para estudios puntuales sin cambiar el universo.")
+    parser.add_argument("--output", type=Path, default=ROOT / "lake/raw/yahoo",
+                        help="Carpeta raw de destino (por defecto lake/raw/yahoo, la que lee el ETL).")
     args = parser.parse_args(argv)
     args.end = args.end or default_end()
     if (args.start is None) == (args.years is None):
@@ -171,7 +190,7 @@ def parse_args(argv=None):
 if __name__ == "__main__":
     arguments = parse_args()
     try:
-        download(arguments.start, arguments.end)
+        download(arguments.start, arguments.end, tickers=arguments.tickers, output=arguments.output)
     except DownloadError as error:
         print(f"ERROR: {error}", file=sys.stderr)
         sys.exit(1)

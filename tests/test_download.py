@@ -134,3 +134,22 @@ def test_years_option_builds_long_range():
     assert args.start == date(2021, 11, 25)
     with pytest.raises(SystemExit):
         download.parse_args(["--years", "5", "--start", "2021-01-01"])
+
+
+def test_tickers_option_replaces_config_and_reaches_download(monkeypatch, tmp_path):
+    args = download.parse_args(["--start", "2026-07-01", "--end", "2026-07-02", "--tickers", " lmt, GLD ,xle",
+                                "--output", str(tmp_path)])
+    assert args.tickers == ["LMT", "GLD", "XLE"] and args.output == tmp_path
+    assert download.parse_args(["--start", "2021-01-01"]).tickers is None  # sin la opción: config.toml
+    for bad in ("", " , ", "LMT,LMT", "lmt;gld", "$$$"):
+        with pytest.raises(SystemExit):
+            download.parse_args(["--start", "2021-01-01", "--tickers", bad])
+    # La lista llega a download() y solo se piden esos símbolos (sin red).
+    responses = {t: [chart(t, STAMPS)] for t in args.tickers}
+    calls = []
+    monkeypatch.setattr(download.urllib.request, "urlopen", fake_urlopen(responses, calls))
+    monkeypatch.setattr(download, "settings", lambda: pytest.fail("no debe leer config.toml"))
+    manifest = download.download(args.start, args.end, tickers=args.tickers, output=args.output,
+                                 sleep=lambda s: None)
+    doc = json.loads(manifest.read_text(encoding="utf-8"))
+    assert calls == ["LMT", "GLD", "XLE"] and doc["tickers"] == ["LMT", "GLD", "XLE"]

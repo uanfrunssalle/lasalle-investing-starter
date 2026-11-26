@@ -1,0 +1,110 @@
+{
+  "source": "Alpha Vantage",
+  "fuente": "alphavantage",
+  "dataset": "EARNINGS",
+  "run": "20261126T163615782199Z",
+  "created_at": "2026-11-26T16:36:23.871639+00:00",
+  "parametros": {
+    "function": "EARNINGS",
+    "tickers": [
+      "SAP.DE",
+      "ASML.AS",
+      "SAN.MC",
+      "NOVO-B.CO",
+      "RHM.DE",
+      "ITX.MC"
+    ]
+  },
+  "files": [
+    {
+      "file": "SAP.DE.json",
+      "url": "https://www.alphavantage.co/query?function=EARNINGS&symbol=SAP&apikey=***",
+      "provider": "Alpha Vantage",
+      "downloaded_at": "2026-11-26T16:36:16.253831+00:00",
+      "sha256": "129fa188af0738d4321dea87ea3729c16e2961b78e59c8733b31c8f6b6f0b72f",
+      "bytes": 37655,
+      "ticker": "SAP.DE",
+      "simbolo_proveedor": "SAP",
+      "parametros": {
+        "function": "EARNINGS",
+        "symbol": "SAP"
+      },
+      "attempts": 1,
+      "quarters": 117,
+      "first_report": "1997-08-15",
+      "last_report": "2026-10-21"
+    },
+    {
+      "file": "ASML.AS.json",
+      "url": "https://www.alphavantage.co/query?function=EARNINGS&symbol=ASML&apikey=***",
+      "provider": "Alpha Vantage",
+      "downloaded_at": "2026-11-26T16:36:18.156476+00:00",
+      "sha256": "b127dff3dde63e453bbc492ec1395c3dac5b129c35a077c22a692303ebecee46",
+      "bytes": 35327,
+      "ticker": "ASML.AS",
+      "simbolo_proveedor": "ASML",
+      "parametros": {
+        "function": "EARNINGS",
+        "symbol": "ASML"
+      },
+      "attempts": 1,
+      "quarters": 109,
+      "first_report": "1996-08-14",
+      "last_report": "2026-10-14"
+    },
+    {
+      "file": "SAN.MC.json",
+      "url": "https://www.alphavantage.co/query?function=EARNINGS&symbol=SAN&apikey=***",
+      "provider": "Alpha Vantage",
+      "downloaded_at": "2026-11-26T16:36:19.971780+00:00",
+      "sha256": "d0eaf483526eb568c121c7bc85a2d1cce9d3c6c856d162c84386b0c279f523ce",
+      "bytes": 27345,
+      "ticker": "SAN.MC",
+      "simbolo_proveedor": "SAN",
+      "parametros": {
+        "function": "EARNINGS",
+        "symbol": "SAN"
+      },
+      "attempts": 1,
+      "quarters": 85,
+      "first_report": "1997-01-27",
+      "last_report": "2026-10-28"
+    },
+    {
+      "file": "NOVO-B.CO.json",
+      "url": "https://www.alphavantage.co/query?function=EARNINGS&symbol=NVO&apikey=***",
+      "provider": "Alpha Vantage",
+      "downloaded_at": "2026-11-26T16:36:21.743028+00:00",
+      "sha256": "beec4ddc8f60ec0029e1018f395c5b7c4f3de0122699189538d142868111d857",
+      "bytes": 30033,
+      "ticker": "NOVO-B.CO",
+      "simbolo_proveedor": "NVO",
+      "parametros": {
+        "function": "EARNINGS",
+        "symbol": "NVO"
+      },
+      "attempts": 1,
+      "quarters": 92,
+      "first_report": "2000-02-17",
+      "last_report": "2026-11-04"
+    }
+  ],
+  "omitidos": [],
+  "avisos": [],
+  "total_bytes": 130360,
+  "status": "fallido",
+  "failures": [
+    {
+      "url": "https://www.alphavantage.co/query?function=EARNINGS&symbol=RNMBY&apikey=***",
+      "error": "NoReintentable: respuesta sin 'quarterlyEarnings' (símbolo sin datos)",
+      "ticker": "RHM.DE",
+      "simbolo_proveedor": "RNMBY"
+    },
+    {
+      "url": "https://www.alphavantage.co/query?function=EARNINGS&symbol=IDEXY&apikey=***",
+      "error": "CuotaAgotada: Thank you for using Alpha Vantage! Please consider spreading out your free API requests more sparingly (1 request per second). You may subscribe to any of the premium plans at https://www.alphavantage.co/premium/ to lift the free key rate limit (25 requests per day), raise the per-second burst limit, and instantly unlock all premium endpoints",
+      "ticker": "ITX.MC",
+      "simbolo_proveedor": "IDEXY"
+    }
+  ]
+}

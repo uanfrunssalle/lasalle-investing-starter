@@ -1,0 +1,80 @@
+# Fuentes complementarias (segunda fuente de precios y eventos). Lo leen fuentes.py y
+# validar_fuentes.py. El universo sigue en config.toml; aquí solo se traducen sus tickers
+# (formato Yahoo) a los símbolos de cada proveedor. Justificación y límites en docs/fuentes.md.
+# Las claves van en .env (ALPHAVANTAGE_API_KEY, FINNHUB_API_KEY, MARKETAUX_API_TOKEN), nunca aquí.
+
+# Ticker Yahoo -> ADR o acción equivalente en EE. UU. (misma empresa y misma fecha de resultados).
+# Lo usan Finnhub (el plan gratuito devuelve 403 con símbolos europeos) y Alpha Vantage EARNINGS.
+[adr]
+"SAP.DE" = "SAP"
+"ASML.AS" = "ASML"
+"SAN.MC" = "SAN"
+"NOVO-B.CO" = "NVO"
+"RHM.DE" = "RNMBY"
+"ITX.MC" = "IDEXY"
+
+[alphavantage]
+# Plan gratuito: 25 llamadas/día, máx. ~1 por segundo; outputsize=full es premium (compact = 100 sesiones).
+pausa_segundos = 1.5
+outputsize = "compact"
+
+# Ticker Yahoo -> símbolo Alpha Vantage en la MISMA bolsa (si no, los precios no serían comparables).
+# Cobertura verificada con SYMBOL_SEARCH el 2026-11-26.
+[alphavantage.simbolos]
+"NVDA" = "NVDA"
+"AMD" = "AMD"
+"TSLA" = "TSLA"
+"PLTR" = "PLTR"
+"AAPL" = "AAPL"
+"SMH" = "SMH"
+"QQQ" = "QQQ"
+"SAP.DE" = "SAP.DEX"
+"RHM.DE" = "RHM.DEX"
+"ASML.AS" = "ASML.AMS"
+
+# Sin la misma bolsa en Alpha Vantage: no se validan (solo existen otras líneas o ADR en otra moneda).
+[alphavantage.sin_cobertura]
+"SAN.MC" = "Sin cotización de BME (Madrid); solo 0HLE.LON (Londres)."
+"ITX.MC" = "Sin cotización de BME (Madrid); solo IXD1.DEX / IXD1.FRK / 0QWI.LON y ADR."
+"NOVO-B.CO" = "Sin cotización de Nasdaq Copenhague; solo 0QIU.LON (Londres, DKK), NOVA.FRK y ADR NVO."
+
+# EARNINGS (histórico de fechas de resultados con el ADR): verificado el 2026-11-26.
+[alphavantage.earnings_sin_cobertura]
+"RHM.DE" = "EARNINGS de RNMBY (ADR OTC) devuelve una respuesta vacía."
+
+[finnhub]
+# Plan gratuito: 60 llamadas/minuto. company-news devuelve como máximo ~250 noticias por
+# petición, por eso se pide día a día. El calendario de resultados solo da futuro + último mes.
+pausa_segundos = 1.1
+dias_noticias = 30
+tickers_noticias = ["NVDA", "AMD", "TSLA", "PLTR", "AAPL", "SMH", "QQQ"]
+# Los ETF no presentan resultados.
+tickers_resultados = ["NVDA", "AMD", "TSLA", "PLTR", "AAPL",
+                      "SAP.DE", "ASML.AS", "RHM.DE", "SAN.MC", "ITX.MC", "NOVO-B.CO"]
+resultados_dias_atras = 365
+resultados_dias_adelante = 180
+
+[marketaux]
+# Plan gratuito: 100 llamadas/día y 3 artículos por llamada (verificado: meta.limit = 3).
+pausa_segundos = 1.0
+dias = 30
+idioma = "en"
+tickers = ["SAP.DE", "ASML.AS", "RHM.DE", "SAN.MC", "ITX.MC", "NOVO-B.CO"]
+max_paginas_por_ticker = 12
+reserva_llamadas = 10   # se dejan sin gastar para otras pruebas del día
+
+# Marketaux etiqueta cada artículo con el símbolo de UNA cotización. Las noticias en inglés de
+# Inditex y Novo Nordisk se etiquetan con el ADR (ITX.MC y NOVO-B.CO devolvían 0 el 2026-11-26),
+# así que se pide la acción local y su ADR a la vez (parámetro symbols separado por comas).
+[marketaux.simbolos]
+"SAP.DE" = ["SAP.DE", "SAP"]
+"ASML.AS" = ["ASML.AS", "ASML"]
+"RHM.DE" = ["RHM.DE", "RNMBY"]
+"SAN.MC" = ["SAN.MC", "SAN"]
+"ITX.MC" = ["ITX.MC", "IDEXY"]
+"NOVO-B.CO" = ["NOVO-B.CO", "NVO"]
+
+[gdelt]
+# Ficheros diarios v1 de eventos (sin clave). Se descargan los N últimos días completos.
+base_url = "https://data.gdeltproject.org/events/"
+dias = 7

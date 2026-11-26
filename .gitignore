@@ -10,3 +10,23 @@ lake/curated/features/
 lake/quarantine/
 *.log
 .work/
+# Fuentes complementarias: los Parquet se regeneran con etl_eventos.py.
+lake/clean/news/
+lake/clean/earnings/
+lake/clean/geo_events/
+lake/curated/event_features/
+# Raw de terceros: se versiona el manifest (URL, fecha, SHA-256) pero no el contenido, por
+# tamaño (GDELT ~44 MB por semana) y porque las condiciones de Finnhub, Marketaux y Alpha
+# Vantage no permiten redistribuir sus datos. Se regeneran con fuentes.py.
+lake/raw/alphavantage/**
+!lake/raw/alphavantage/**/
+!lake/raw/alphavantage/**/manifest*.json
+lake/raw/finnhub/**
+!lake/raw/finnhub/**/
+!lake/raw/finnhub/**/manifest*.json
+lake/raw/marketaux/**
+!lake/raw/marketaux/**/
+!lake/raw/marketaux/**/manifest*.json
+lake/raw/gdelt/**
+!lake/raw/gdelt/**/
+!lake/raw/gdelt/**/manifest*.json

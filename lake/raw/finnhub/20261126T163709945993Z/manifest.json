@@ -1,0 +1,277 @@
+{
+  "source": "Finnhub",
+  "fuente": "finnhub",
+  "dataset": "resultados",
+  "run": "20261126T163709945993Z",
+  "created_at": "2026-11-26T16:37:24.896886+00:00",
+  "parametros": {
+    "endpoint": "calendar/earnings",
+    "from": "2025-11-26",
+    "to": "2027-05-25",
+    "tickers": [
+      "NVDA",
+      "AMD",
+      "TSLA",
+      "PLTR",
+      "AAPL",
+      "SAP.DE",
+      "ASML.AS",
+      "RHM.DE",
+      "SAN.MC",
+      "ITX.MC",
+      "NOVO-B.CO"
+    ],
+    "adr": {
+      "SAP.DE": "SAP",
+      "ASML.AS": "ASML",
+      "RHM.DE": "RNMBY",
+      "SAN.MC": "SAN",
+      "ITX.MC": "IDEXY",
+      "NOVO-B.CO": "NVO"
+    }
+  },
+  "files": [
+    {
+      "file": "NVDA.json",
+      "url": "https://finnhub.io/api/v1/calendar/earnings?symbol=NVDA&from=2025-11-26&to=2027-05-25",
+      "provider": "Finnhub",
+      "downloaded_at": "2026-11-26T16:37:10.305292+00:00",
+      "sha256": "6c86629c3459fbba2f1b1b463f52a698744da53c4fe2d27ecfc15a0ce027cb68",
+      "bytes": 522,
+      "ticker": "NVDA",
+      "simbolo_proveedor": "NVDA",
+      "parametros": {
+        "symbol": "NVDA",
+        "from": "2025-11-26",
+        "to": "2027-05-25"
+      },
+      "attempts": 1,
+      "n_registros": 3,
+      "fechas": [
+        "2026-11-17",
+        "2027-02-23",
+        "2027-05-18"
+      ]
+    },
+    {
+      "file": "AMD.json",
+      "url": "https://finnhub.io/api/v1/calendar/earnings?symbol=AMD&from=2025-11-26&to=2027-05-25",
+      "provider": "Finnhub",
+      "downloaded_at": "2026-11-26T16:37:11.730989+00:00",
+      "sha256": "030a86770d73ae3f69e0c77835bb947ce53c6d9d21ae803424868055cfdd9ba4",
+      "bytes": 515,
+      "ticker": "AMD",
+      "simbolo_proveedor": "AMD",
+      "parametros": {
+        "symbol": "AMD",
+        "from": "2025-11-26",
+        "to": "2027-05-25"
+      },
+      "attempts": 1,
+      "n_registros": 3,
+      "fechas": [
+        "2026-11-03",
+        "2027-02-01",
+        "2027-05-03"
+      ]
+    },
+    {
+      "file": "TSLA.json",
+      "url": "https://finnhub.io/api/v1/calendar/earnings?symbol=TSLA&from=2025-11-26&to=2027-05-25",
+      "provider": "Finnhub",
+      "downloaded_at": "2026-11-26T16:37:13.170097+00:00",
+      "sha256": "cc8d7561a6d2a871606ff7de0e5f182ee9e08f13ee4e803a078abc9a35261c08",
+      "bytes": 347,
+      "ticker": "TSLA",
+      "simbolo_proveedor": "TSLA",
+      "parametros": {
+        "symbol": "TSLA",
+        "from": "2025-11-26",
+        "to": "2027-05-25"
+      },
+      "attempts": 1,
+      "n_registros": 2,
+      "fechas": [
+        "2027-01-26",
+        "2027-04-20"
+      ]
+    },
+    {
+      "file": "PLTR.json",
+      "url": "https://finnhub.io/api/v1/calendar/earnings?symbol=PLTR&from=2025-11-26&to=2027-05-25",
+      "provider": "Finnhub",
+      "downloaded_at": "2026-11-26T16:37:14.641961+00:00",
+      "sha256": "ca235c68df994915e5262450b75572f47106e29c47b0b48cd411e66f6c6bb99a",
+      "bytes": 514,
+      "ticker": "PLTR",
+      "simbolo_proveedor": "PLTR",
+      "parametros": {
+        "symbol": "PLTR",
+        "from": "2025-11-26",
+        "to": "2027-05-25"
+      },
+      "attempts": 1,
+      "n_registros": 3,
+      "fechas": [
+        "2026-11-02",
+        "2027-02-01",
+        "2027-05-03"
+      ]
+    },
+    {
+      "file": "AAPL.json",
+      "url": "https://finnhub.io/api/v1/calendar/earnings?symbol=AAPL&from=2025-11-26&to=2027-05-25",
+      "provider": "Finnhub",
+      "downloaded_at": "2026-11-26T16:37:16.083702+00:00",
+      "sha256": "8ae316c0c6fc9c1ce8dc0a77dfd5f4a8acaf0a2ef75605948bc2dd2fb71b2f3c",
+      "bytes": 518,
+      "ticker": "AAPL",
+      "simbolo_proveedor": "AAPL",
+      "parametros": {
+        "symbol": "AAPL",
+        "from": "2025-11-26",
+        "to": "2027-05-25"
+      },
+      "attempts": 1,
+      "n_registros": 3,
+      "fechas": [
+        "2026-11-02",
+        "2027-01-27",
+        "2027-04-28"
+      ]
+    },
+    {
+      "file": "SAP.DE.json",
+      "url": "https://finnhub.io/api/v1/calendar/earnings?symbol=SAP&from=2025-11-26&to=2027-05-25",
+      "provider": "Finnhub",
+      "downloaded_at": "2026-11-26T16:37:17.510149+00:00",
+      "sha256": "6b2ecd9e13ab226efd039780c39765b68f38dfdcd99b6997eeb8b726292745aa",
+      "bytes": 350,
+      "ticker": "SAP.DE",
+      "simbolo_proveedor": "SAP",
+      "parametros": {
+        "symbol": "SAP",
+        "from": "2025-11-26",
+        "to": "2027-05-25"
+      },
+      "attempts": 1,
+      "n_registros": 2,
+      "fechas": [
+        "2027-01-28",
+        "2027-04-22"
+      ]
+    },
+    {
+      "file": "ASML.AS.json",
+      "url": "https://finnhub.io/api/v1/calendar/earnings?symbol=ASML&from=2025-11-26&to=2027-05-25",
+      "provider": "Finnhub",
+      "downloaded_at": "2026-11-26T16:37:18.949301+00:00",
+      "sha256": "afb5fa2a4c7ec6ca45145c819242825892d072d79236f80548a8095e5668e1ea",
+      "bytes": 355,
+      "ticker": "ASML.AS",
+      "simbolo_proveedor": "ASML",
+      "parametros": {
+        "symbol": "ASML",
+        "from": "2025-11-26",
+        "to": "2027-05-25"
+      },
+      "attempts": 1,
+      "n_registros": 2,
+      "fechas": [
+        "2027-01-27",
+        "2027-04-28"
+      ]
+    },
+    {
+      "file": "RHM.DE.json",
+      "url": "https://finnhub.io/api/v1/calendar/earnings?symbol=RNMBY&from=2025-11-26&to=2027-05-25",
+      "provider": "Finnhub",
+      "downloaded_at": "2026-11-26T16:37:20.395631+00:00",
+      "sha256": "38fac4fb5bb7906f39f45ef5239b37fa340c2b2f874d1aa6fd63981f2ea004a2",
+      "bytes": 512,
+      "ticker": "RHM.DE",
+      "simbolo_proveedor": "RNMBY",
+      "parametros": {
+        "symbol": "RNMBY",
+        "from": "2025-11-26",
+        "to": "2027-05-25"
+      },
+      "attempts": 1,
+      "n_registros": 3,
+      "fechas": [
+        "2026-11-05",
+        "2027-03-09",
+        "2027-05-05"
+      ]
+    },
+    {
+      "file": "SAN.MC.json",
+      "url": "https://finnhub.io/api/v1/calendar/earnings?symbol=SAN&from=2025-11-26&to=2027-05-25",
+      "provider": "Finnhub",
+      "downloaded_at": "2026-11-26T16:37:21.825364+00:00",
+      "sha256": "20247ec7ad8f33686d66129e1cbf2028a668dbf18dad78b5a32ef91ede4d6607",
+      "bytes": 524,
+      "ticker": "SAN.MC",
+      "simbolo_proveedor": "SAN",
+      "parametros": {
+        "symbol": "SAN",
+        "from": "2025-11-26",
+        "to": "2027-05-25"
+      },
+      "attempts": 1,
+      "n_registros": 3,
+      "fechas": [
+        "2026-10-28",
+        "2027-02-03",
+        "2027-04-28"
+      ]
+    },
+    {
+      "file": "ITX.MC.json",
+      "url": "https://finnhub.io/api/v1/calendar/earnings?symbol=IDEXY&from=2025-11-26&to=2027-05-25",
+      "provider": "Finnhub",
+      "downloaded_at": "2026-11-26T16:37:23.270392+00:00",
+      "sha256": "fa6188f7e6d7d4df601467352d93c26fa328888fbfeb61da5a4ff1e066396967",
+      "bytes": 187,
+      "ticker": "ITX.MC",
+      "simbolo_proveedor": "IDEXY",
+      "parametros": {
+        "symbol": "IDEXY",
+        "from": "2025-11-26",
+        "to": "2027-05-25"
+      },
+      "attempts": 1,
+      "n_registros": 1,
+      "fechas": [
+        "2027-03-09"
+      ]
+    },
+    {
+      "file": "NOVO-B.CO.json",
+      "url": "https://finnhub.io/api/v1/calendar/earnings?symbol=NVO&from=2025-11-26&to=2027-05-25",
+      "provider": "Finnhub",
+      "downloaded_at": "2026-11-26T16:37:24.896886+00:00",
+      "sha256": "d01e693f45adda2df22a0343a0d7e8428b0377e50ed3f8121c3b8b58eb82a743",
+      "bytes": 533,
+      "ticker": "NOVO-B.CO",
+      "simbolo_proveedor": "NVO",
+      "parametros": {
+        "symbol": "NVO",
+        "from": "2025-11-26",
+        "to": "2027-05-25"
+      },
+      "attempts": 1,
+      "n_registros": 3,
+      "fechas": [
+        "2026-11-04",
+        "2027-02-03",
+        "2027-05-05"
+      ]
+    }
+  ],
+  "omitidos": [],
+  "avisos": [],
+  "total_bytes": 4877,
+  "n_registros": 28,
+  "status": "completo"
+}
