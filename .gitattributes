@@ -1,0 +1,2 @@
+# Los originales raw se conservan byte a byte (sus SHA-256 están en el manifiesto).
+lake/raw/** -text
