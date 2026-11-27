@@ -1,0 +1,1146 @@
+{
+  "generado": "2026-11-27T14:16:56+00:00",
+  "entorno": {
+    "spark": "3.5.6",
+    "master": "local[2]",
+    "nucleos": 2,
+    "python": "3.8.10",
+    "so": "Linux-6.18.54.1-microsoft-standard-WSL2-x86_64-with-glibc2.29",
+    "cpus_contenedor": 16
+  },
+  "parametros": {
+    "repeticiones": 5,
+    "calentamiento": 1,
+    "aqe": false,
+    "mes": "2025-06",
+    "ticker": "NVDA",
+    "dia_gdelt": "2026-11-22",
+    "pais_gdelt": "IRN"
+  },
+  "escenarios": {
+    "montaje_windows": "variantes en .work/benchmark, dentro de la carpeta del repo montada en el contenedor (Windows -> Docker Desktop/WSL2): es donde trabaja el ETL; cada operación sobre un fichero o carpeta cruza el montaje",
+    "disco_contenedor": "variantes en /tmp/benchmark_particiones (disco interno del contenedor, ext4 de WSL2): mismo código, sin la latencia del montaje; se borra al terminar"
+  },
+  "metodo": "Cada medición = spark.read.parquet (listado y poda) + consulta + collect(). Rondas intercaladas con orden de variantes rotado; la primera ronda es de calentamiento y no cuenta. ficheros_leidos/bytes_leidos = métricas numFiles/filesSize del scan.",
+  "precios": {
+    "origen": {
+      "origen": "lake/clean/prices (Delta, versión actual)"
+    },
+    "filas": 19394,
+    "consultas": [
+      "a_mes_todos_tickers",
+      "b_ticker_historico",
+      "c_ultimas_60_sesiones",
+      "d_recuento_total"
+    ],
+    "escenarios": {
+      "montaje_windows": {
+        "variantes": {
+          "sin_particion": {
+            "particion": [],
+            "path": ".work/benchmark/precios/sin_particion",
+            "filas": 19394,
+            "ficheros_parquet": 1,
+            "bytes_total": 804547,
+            "bytes_fichero_mediana": 804547,
+            "bytes_fichero_min": 804547,
+            "particiones": 0,
+            "segundos_escritura": 1.459
+          },
+          "year_month": {
+            "particion": [
+              "year",
+              "month"
+            ],
+            "path": ".work/benchmark/precios/year_month",
+            "filas": 19394,
+            "ficheros_parquet": 71,
+            "bytes_total": 1466710,
+            "bytes_fichero_mediana": 20675,
+            "bytes_fichero_min": 19444,
+            "particiones": 71,
+            "segundos_escritura": 9.946
+          },
+          "ticker": {
+            "particion": [
+              "ticker"
+            ],
+            "path": ".work/benchmark/precios/ticker",
+            "filas": 19394,
+            "ficheros_parquet": 13,
+            "bytes_total": 1037189,
+            "bytes_fichero_mediana": 80280,
+            "bytes_fichero_min": 76334,
+            "particiones": 13,
+            "segundos_escritura": 2.282
+          },
+          "year": {
+            "particion": [
+              "year"
+            ],
+            "path": ".work/benchmark/precios/year",
+            "filas": 19394,
+            "ficheros_parquet": 6,
+            "bytes_total": 839290,
+            "bytes_fichero_mediana": 141558,
+            "bytes_fichero_min": 128927,
+            "particiones": 6,
+            "segundos_escritura": 1.975
+          }
+        },
+        "mediciones": {
+          "a_mes_todos_tickers": {
+            "descripcion": "Un mes concreto (2025-06) de todos los tickers: filas y cierre medio por ticker",
+            "filas_resultado": 13,
+            "variantes": {
+              "sin_particion": {
+                "ficheros_leidos": 1,
+                "bytes_leidos": 804547,
+                "mediana_ms": 331.0,
+                "min_ms": 308.7,
+                "max_ms": 350.3,
+                "tiempos_ms": [
+                  350.3,
+                  343.1,
+                  328.9,
+                  331.0,
+                  308.7
+                ]
+              },
+              "year_month": {
+                "ficheros_leidos": 1,
+                "bytes_leidos": 20255,
+                "mediana_ms": 4223.4,
+                "min_ms": 4179.3,
+                "max_ms": 4414.8,
+                "tiempos_ms": [
+                  4414.8,
+                  4194.0,
+                  4223.4,
+                  4277.0,
+                  4179.3
+                ]
+              },
+              "ticker": {
+                "ficheros_leidos": 13,
+                "bytes_leidos": 1037189,
+                "mediana_ms": 1255.0,
+                "min_ms": 1238.3,
+                "max_ms": 1274.5,
+                "tiempos_ms": [
+                  1249.1,
+                  1271.2,
+                  1274.5,
+                  1238.3,
+                  1255.0
+                ]
+              },
+              "year": {
+                "ficheros_leidos": 1,
+                "bytes_leidos": 141189,
+                "mediana_ms": 572.6,
+                "min_ms": 546.5,
+                "max_ms": 650.0,
+                "tiempos_ms": [
+                  606.4,
+                  650.0,
+                  572.6,
+                  564.9,
+                  546.5
+                ]
+              }
+            }
+          },
+          "b_ticker_historico": {
+            "descripcion": "Todo el histórico de un ticker (NVDA): fecha, cierre y cierre ajustado",
+            "filas_resultado": 1482,
+            "variantes": {
+              "sin_particion": {
+                "ficheros_leidos": 1,
+                "bytes_leidos": 804547,
+                "mediana_ms": 271.9,
+                "min_ms": 264.7,
+                "max_ms": 299.7,
+                "tiempos_ms": [
+                  267.3,
+                  299.7,
+                  264.7,
+                  294.8,
+                  271.9
+                ]
+              },
+              "year_month": {
+                "ficheros_leidos": 71,
+                "bytes_leidos": 1466710,
+                "mediana_ms": 7211.6,
+                "min_ms": 7040.2,
+                "max_ms": 7882.2,
+                "tiempos_ms": [
+                  7347.7,
+                  7040.2,
+                  7882.2,
+                  7164.4,
+                  7211.6
+                ]
+              },
+              "ticker": {
+                "ficheros_leidos": 1,
+                "bytes_leidos": 82012,
+                "mediana_ms": 841.4,
+                "min_ms": 819.5,
+                "max_ms": 889.0,
+                "tiempos_ms": [
+                  839.7,
+                  841.4,
+                  889.0,
+                  819.5,
+                  843.2
+                ]
+              },
+              "year": {
+                "ficheros_leidos": 6,
+                "bytes_leidos": 839290,
+                "mediana_ms": 623.2,
+                "min_ms": 608.8,
+                "max_ms": 655.1,
+                "tiempos_ms": [
+                  637.3,
+                  655.1,
+                  608.8,
+                  615.1,
+                  623.2
+                ]
+              }
+            }
+          },
+          "c_ultimas_60_sesiones": {
+            "descripcion": "Últimas 60 sesiones de un ticker (NVDA)",
+            "filas_resultado": 60,
+            "variantes": {
+              "sin_particion": {
+                "ficheros_leidos": 1,
+                "bytes_leidos": 804547,
+                "mediana_ms": 273.5,
+                "min_ms": 266.1,
+                "max_ms": 280.9,
+                "tiempos_ms": [
+                  275.3,
+                  273.5,
+                  271.8,
+                  280.9,
+                  266.1
+                ]
+              },
+              "year_month": {
+                "ficheros_leidos": 71,
+                "bytes_leidos": 1466710,
+                "mediana_ms": 7237.6,
+                "min_ms": 6837.3,
+                "max_ms": 7413.9,
+                "tiempos_ms": [
+                  7413.9,
+                  6837.3,
+                  7385.5,
+                  7237.6,
+                  7122.3
+                ]
+              },
+              "ticker": {
+                "ficheros_leidos": 1,
+                "bytes_leidos": 82012,
+                "mediana_ms": 829.4,
+                "min_ms": 823.6,
+                "max_ms": 879.3,
+                "tiempos_ms": [
+                  823.6,
+                  879.3,
+                  867.0,
+                  829.4,
+                  824.6
+                ]
+              },
+              "year": {
+                "ficheros_leidos": 6,
+                "bytes_leidos": 839290,
+                "mediana_ms": 626.4,
+                "min_ms": 615.5,
+                "max_ms": 674.7,
+                "tiempos_ms": [
+                  674.7,
+                  626.4,
+                  617.8,
+                  645.7,
+                  615.5
+                ]
+              }
+            }
+          },
+          "d_recuento_total": {
+            "descripcion": "Recuento total de filas",
+            "filas_resultado": 1,
+            "variantes": {
+              "sin_particion": {
+                "ficheros_leidos": 1,
+                "bytes_leidos": 804547,
+                "mediana_ms": 279.9,
+                "min_ms": 262.7,
+                "max_ms": 310.4,
+                "tiempos_ms": [
+                  280.5,
+                  310.4,
+                  279.9,
+                  273.8,
+                  262.7
+                ]
+              },
+              "year_month": {
+                "ficheros_leidos": 71,
+                "bytes_leidos": 1466710,
+                "mediana_ms": 7174.2,
+                "min_ms": 6894.3,
+                "max_ms": 7300.5,
+                "tiempos_ms": [
+                  7300.5,
+                  6952.5,
+                  7223.3,
+                  7174.2,
+                  6894.3
+                ]
+              },
+              "ticker": {
+                "ficheros_leidos": 13,
+                "bytes_leidos": 1037189,
+                "mediana_ms": 1201.8,
+                "min_ms": 1194.8,
+                "max_ms": 1231.3,
+                "tiempos_ms": [
+                  1201.8,
+                  1231.3,
+                  1194.8,
+                  1195.6,
+                  1202.2
+                ]
+              },
+              "year": {
+                "ficheros_leidos": 6,
+                "bytes_leidos": 839290,
+                "mediana_ms": 611.6,
+                "min_ms": 599.0,
+                "max_ms": 639.7,
+                "tiempos_ms": [
+                  639.7,
+                  607.9,
+                  611.6,
+                  599.0,
+                  627.4
+                ]
+              }
+            }
+          }
+        }
+      },
+      "disco_contenedor": {
+        "variantes": {
+          "sin_particion": {
+            "particion": [],
+            "path": "/tmp/benchmark_particiones/precios/sin_particion",
+            "filas": 19394,
+            "ficheros_parquet": 1,
+            "bytes_total": 804547,
+            "bytes_fichero_mediana": 804547,
+            "bytes_fichero_min": 804547,
+            "particiones": 0,
+            "segundos_escritura": 0.16
+          },
+          "year_month": {
+            "particion": [
+              "year",
+              "month"
+            ],
+            "path": "/tmp/benchmark_particiones/precios/year_month",
+            "filas": 19394,
+            "ficheros_parquet": 71,
+            "bytes_total": 1466710,
+            "bytes_fichero_mediana": 20675,
+            "bytes_fichero_min": 19444,
+            "particiones": 71,
+            "segundos_escritura": 0.762
+          },
+          "ticker": {
+            "particion": [
+              "ticker"
+            ],
+            "path": "/tmp/benchmark_particiones/precios/ticker",
+            "filas": 19394,
+            "ficheros_parquet": 13,
+            "bytes_total": 1037189,
+            "bytes_fichero_mediana": 80280,
+            "bytes_fichero_min": 76334,
+            "particiones": 13,
+            "segundos_escritura": 0.317
+          },
+          "year": {
+            "particion": [
+              "year"
+            ],
+            "path": "/tmp/benchmark_particiones/precios/year",
+            "filas": 19394,
+            "ficheros_parquet": 6,
+            "bytes_total": 839290,
+            "bytes_fichero_mediana": 141558,
+            "bytes_fichero_min": 128927,
+            "particiones": 6,
+            "segundos_escritura": 0.24
+          }
+        },
+        "mediciones": {
+          "a_mes_todos_tickers": {
+            "descripcion": "Un mes concreto (2025-06) de todos los tickers: filas y cierre medio por ticker",
+            "filas_resultado": 13,
+            "variantes": {
+              "sin_particion": {
+                "ficheros_leidos": 1,
+                "bytes_leidos": 804547,
+                "mediana_ms": 125.4,
+                "min_ms": 106.1,
+                "max_ms": 177.6,
+                "tiempos_ms": [
+                  177.6,
+                  125.4,
+                  126.9,
+                  112.4,
+                  106.1
+                ]
+              },
+              "year_month": {
+                "ficheros_leidos": 1,
+                "bytes_leidos": 20255,
+                "mediana_ms": 138.0,
+                "min_ms": 125.7,
+                "max_ms": 163.1,
+                "tiempos_ms": [
+                  125.7,
+                  163.1,
+                  137.8,
+                  138.0,
+                  147.6
+                ]
+              },
+              "ticker": {
+                "ficheros_leidos": 13,
+                "bytes_leidos": 1037189,
+                "mediana_ms": 127.7,
+                "min_ms": 120.0,
+                "max_ms": 133.4,
+                "tiempos_ms": [
+                  133.4,
+                  125.8,
+                  120.0,
+                  130.0,
+                  127.7
+                ]
+              },
+              "year": {
+                "ficheros_leidos": 1,
+                "bytes_leidos": 141189,
+                "mediana_ms": 126.9,
+                "min_ms": 114.9,
+                "max_ms": 137.1,
+                "tiempos_ms": [
+                  126.9,
+                  114.9,
+                  116.0,
+                  136.4,
+                  137.1
+                ]
+              }
+            }
+          },
+          "b_ticker_historico": {
+            "descripcion": "Todo el histórico de un ticker (NVDA): fecha, cierre y cierre ajustado",
+            "filas_resultado": 1482,
+            "variantes": {
+              "sin_particion": {
+                "ficheros_leidos": 1,
+                "bytes_leidos": 804547,
+                "mediana_ms": 105.8,
+                "min_ms": 80.3,
+                "max_ms": 123.3,
+                "tiempos_ms": [
+                  123.3,
+                  97.3,
+                  105.8,
+                  80.3,
+                  109.9
+                ]
+              },
+              "year_month": {
+                "ficheros_leidos": 71,
+                "bytes_leidos": 1466710,
+                "mediana_ms": 199.1,
+                "min_ms": 147.6,
+                "max_ms": 226.6,
+                "tiempos_ms": [
+                  159.5,
+                  226.6,
+                  207.4,
+                  147.6,
+                  199.1
+                ]
+              },
+              "ticker": {
+                "ficheros_leidos": 1,
+                "bytes_leidos": 82012,
+                "mediana_ms": 91.1,
+                "min_ms": 85.7,
+                "max_ms": 111.0,
+                "tiempos_ms": [
+                  91.1,
+                  111.0,
+                  85.7,
+                  87.6,
+                  92.0
+                ]
+              },
+              "year": {
+                "ficheros_leidos": 6,
+                "bytes_leidos": 839290,
+                "mediana_ms": 102.2,
+                "min_ms": 91.8,
+                "max_ms": 126.7,
+                "tiempos_ms": [
+                  91.8,
+                  94.3,
+                  102.2,
+                  112.1,
+                  126.7
+                ]
+              }
+            }
+          },
+          "c_ultimas_60_sesiones": {
+            "descripcion": "Últimas 60 sesiones de un ticker (NVDA)",
+            "filas_resultado": 60,
+            "variantes": {
+              "sin_particion": {
+                "ficheros_leidos": 1,
+                "bytes_leidos": 804547,
+                "mediana_ms": 115.7,
+                "min_ms": 82.7,
+                "max_ms": 120.8,
+                "tiempos_ms": [
+                  118.0,
+                  115.7,
+                  91.6,
+                  82.7,
+                  120.8
+                ]
+              },
+              "year_month": {
+                "ficheros_leidos": 71,
+                "bytes_leidos": 1466710,
+                "mediana_ms": 193.0,
+                "min_ms": 176.2,
+                "max_ms": 237.6,
+                "tiempos_ms": [
+                  193.0,
+                  237.6,
+                  187.7,
+                  176.2,
+                  232.5
+                ]
+              },
+              "ticker": {
+                "ficheros_leidos": 1,
+                "bytes_leidos": 82012,
+                "mediana_ms": 94.9,
+                "min_ms": 92.0,
+                "max_ms": 106.1,
+                "tiempos_ms": [
+                  99.2,
+                  92.0,
+                  94.9,
+                  93.0,
+                  106.1
+                ]
+              },
+              "year": {
+                "ficheros_leidos": 6,
+                "bytes_leidos": 839290,
+                "mediana_ms": 105.0,
+                "min_ms": 94.0,
+                "max_ms": 146.9,
+                "tiempos_ms": [
+                  94.0,
+                  146.9,
+                  97.8,
+                  128.7,
+                  105.0
+                ]
+              }
+            }
+          },
+          "d_recuento_total": {
+            "descripcion": "Recuento total de filas",
+            "filas_resultado": 1,
+            "variantes": {
+              "sin_particion": {
+                "ficheros_leidos": 1,
+                "bytes_leidos": 804547,
+                "mediana_ms": 95.5,
+                "min_ms": 81.3,
+                "max_ms": 116.8,
+                "tiempos_ms": [
+                  81.3,
+                  116.8,
+                  95.5,
+                  89.0,
+                  103.6
+                ]
+              },
+              "year_month": {
+                "ficheros_leidos": 71,
+                "bytes_leidos": 1466710,
+                "mediana_ms": 149.9,
+                "min_ms": 126.5,
+                "max_ms": 180.8,
+                "tiempos_ms": [
+                  149.9,
+                  180.8,
+                  126.5,
+                  134.5,
+                  159.4
+                ]
+              },
+              "ticker": {
+                "ficheros_leidos": 13,
+                "bytes_leidos": 1037189,
+                "mediana_ms": 98.1,
+                "min_ms": 88.6,
+                "max_ms": 135.9,
+                "tiempos_ms": [
+                  112.7,
+                  89.5,
+                  88.6,
+                  135.9,
+                  98.1
+                ]
+              },
+              "year": {
+                "ficheros_leidos": 6,
+                "bytes_leidos": 839290,
+                "mediana_ms": 102.9,
+                "min_ms": 85.8,
+                "max_ms": 109.3,
+                "tiempos_ms": [
+                  85.8,
+                  101.2,
+                  102.9,
+                  109.3,
+                  104.2
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "gdelt": {
+    "origen": {
+      "origen": "lake/raw/gdelt (ZIP verificados con SHA-256 y descomprimidos en .work)",
+      "manifiestos": [
+        "lake/raw/gdelt/20261126T163923541656Z/manifest.json"
+      ],
+      "ficheros": [
+        "lake/raw/gdelt/20261126T163923541656Z/20261119.export.CSV.zip",
+        "lake/raw/gdelt/20261126T163923541656Z/20261120.export.CSV.zip",
+        "lake/raw/gdelt/20261126T163923541656Z/20261121.export.CSV.zip",
+        "lake/raw/gdelt/20261126T163923541656Z/20261122.export.CSV.zip",
+        "lake/raw/gdelt/20261126T163923541656Z/20261123.export.CSV.zip",
+        "lake/raw/gdelt/20261126T163923541656Z/20261124.export.CSV.zip",
+        "lake/raw/gdelt/20261126T163923541656Z/20261125.export.CSV.zip"
+      ]
+    },
+    "filas": 713859,
+    "consultas": [
+      "a_un_dia",
+      "b_un_pais",
+      "c_filtro_conflicto",
+      "d_recuento_total"
+    ],
+    "escenarios": {
+      "montaje_windows": {
+        "variantes": {
+          "sin_particion": {
+            "particion": [],
+            "path": ".work/benchmark/gdelt/sin_particion",
+            "filas": 713859,
+            "ficheros_parquet": 1,
+            "bytes_total": 27375129,
+            "bytes_fichero_mediana": 27375129,
+            "bytes_fichero_min": 27375129,
+            "particiones": 0,
+            "segundos_escritura": 4.924
+          },
+          "date_added": {
+            "particion": [
+              "date_added"
+            ],
+            "path": ".work/benchmark/gdelt/date_added",
+            "filas": 713859,
+            "ficheros_parquet": 7,
+            "bytes_total": 24407448,
+            "bytes_fichero_mediana": 4006332,
+            "bytes_fichero_min": 1701778,
+            "particiones": 7,
+            "segundos_escritura": 5.104
+          },
+          "actor1_country": {
+            "particion": [
+              "actor1_country"
+            ],
+            "path": ".work/benchmark/gdelt/actor1_country",
+            "filas": 713859,
+            "ficheros_parquet": 214,
+            "bytes_total": 29940921,
+            "bytes_fichero_mediana": 17394,
+            "bytes_fichero_min": 3603,
+            "particiones": 214,
+            "segundos_escritura": 31.73
+          }
+        },
+        "mediciones": {
+          "a_un_dia": {
+            "descripcion": "Eventos añadidos un día (2026-11-22): recuento y Goldstein medio",
+            "filas_resultado": 1,
+            "variantes": {
+              "sin_particion": {
+                "ficheros_leidos": 1,
+                "bytes_leidos": 27375129,
+                "mediana_ms": 236.1,
+                "min_ms": 233.1,
+                "max_ms": 288.2,
+                "tiempos_ms": [
+                  288.2,
+                  284.1,
+                  233.1,
+                  235.9,
+                  236.1
+                ]
+              },
+              "date_added": {
+                "ficheros_leidos": 1,
+                "bytes_leidos": 1701778,
+                "mediana_ms": 589.2,
+                "min_ms": 557.3,
+                "max_ms": 604.0,
+                "tiempos_ms": [
+                  604.0,
+                  589.2,
+                  557.3,
+                  574.2,
+                  596.6
+                ]
+              },
+              "actor1_country": {
+                "ficheros_leidos": 214,
+                "bytes_leidos": 29940921,
+                "mediana_ms": 12435.1,
+                "min_ms": 12160.6,
+                "max_ms": 14056.3,
+                "tiempos_ms": [
+                  13268.1,
+                  14056.3,
+                  12161.3,
+                  12160.6,
+                  12435.1
+                ]
+              }
+            }
+          },
+          "b_un_pais": {
+            "descripcion": "Eventos con actor1 de un país (IRN) por código raíz CAMEO",
+            "filas_resultado": 19,
+            "variantes": {
+              "sin_particion": {
+                "ficheros_leidos": 1,
+                "bytes_leidos": 27375129,
+                "mediana_ms": 244.4,
+                "min_ms": 218.8,
+                "max_ms": 301.8,
+                "tiempos_ms": [
+                  301.8,
+                  267.1,
+                  227.0,
+                  218.8,
+                  244.4
+                ]
+              },
+              "date_added": {
+                "ficheros_leidos": 7,
+                "bytes_leidos": 24407448,
+                "mediana_ms": 803.2,
+                "min_ms": 782.8,
+                "max_ms": 834.0,
+                "tiempos_ms": [
+                  831.5,
+                  834.0,
+                  803.2,
+                  782.8,
+                  789.2
+                ]
+              },
+              "actor1_country": {
+                "ficheros_leidos": 1,
+                "bytes_leidos": 237237,
+                "mediana_ms": 4994.1,
+                "min_ms": 4749.7,
+                "max_ms": 6122.3,
+                "tiempos_ms": [
+                  6122.3,
+                  6020.4,
+                  4749.7,
+                  4994.1,
+                  4865.1
+                ]
+              }
+            }
+          },
+          "c_filtro_conflicto": {
+            "descripcion": "Filtro real de geo_events: CAMEO 18-20 entre países distintos de la lista",
+            "filas_resultado": 7,
+            "variantes": {
+              "sin_particion": {
+                "ficheros_leidos": 1,
+                "bytes_leidos": 27375129,
+                "mediana_ms": 346.8,
+                "min_ms": 308.2,
+                "max_ms": 434.5,
+                "tiempos_ms": [
+                  434.5,
+                  373.0,
+                  346.8,
+                  326.6,
+                  308.2
+                ]
+              },
+              "date_added": {
+                "ficheros_leidos": 7,
+                "bytes_leidos": 24407448,
+                "mediana_ms": 881.1,
+                "min_ms": 791.9,
+                "max_ms": 900.8,
+                "tiempos_ms": [
+                  899.5,
+                  881.1,
+                  843.6,
+                  791.9,
+                  900.8
+                ]
+              },
+              "actor1_country": {
+                "ficheros_leidos": 213,
+                "bytes_leidos": 16164254,
+                "mediana_ms": 13033.1,
+                "min_ms": 12188.6,
+                "max_ms": 14885.9,
+                "tiempos_ms": [
+                  14581.0,
+                  14885.9,
+                  12782.1,
+                  13033.1,
+                  12188.6
+                ]
+              }
+            }
+          },
+          "d_recuento_total": {
+            "descripcion": "Recuento total de filas",
+            "filas_resultado": 1,
+            "variantes": {
+              "sin_particion": {
+                "ficheros_leidos": 1,
+                "bytes_leidos": 27375129,
+                "mediana_ms": 215.2,
+                "min_ms": 179.6,
+                "max_ms": 230.5,
+                "tiempos_ms": [
+                  230.5,
+                  227.8,
+                  215.2,
+                  179.6,
+                  187.5
+                ]
+              },
+              "date_added": {
+                "ficheros_leidos": 7,
+                "bytes_leidos": 24407448,
+                "mediana_ms": 733.0,
+                "min_ms": 708.2,
+                "max_ms": 757.3,
+                "tiempos_ms": [
+                  749.7,
+                  733.0,
+                  710.3,
+                  708.2,
+                  757.3
+                ]
+              },
+              "actor1_country": {
+                "ficheros_leidos": 214,
+                "bytes_leidos": 29940921,
+                "mediana_ms": 12398.2,
+                "min_ms": 11864.4,
+                "max_ms": 15415.8,
+                "tiempos_ms": [
+                  15415.8,
+                  14049.6,
+                  11864.4,
+                  12040.5,
+                  12398.2
+                ]
+              }
+            }
+          }
+        }
+      },
+      "disco_contenedor": {
+        "variantes": {
+          "sin_particion": {
+            "particion": [],
+            "path": "/tmp/benchmark_particiones/gdelt/sin_particion",
+            "filas": 713859,
+            "ficheros_parquet": 1,
+            "bytes_total": 27375129,
+            "bytes_fichero_mediana": 27375129,
+            "bytes_fichero_min": 27375129,
+            "particiones": 0,
+            "segundos_escritura": 1.362
+          },
+          "date_added": {
+            "particion": [
+              "date_added"
+            ],
+            "path": "/tmp/benchmark_particiones/gdelt/date_added",
+            "filas": 713859,
+            "ficheros_parquet": 7,
+            "bytes_total": 24407448,
+            "bytes_fichero_mediana": 4006332,
+            "bytes_fichero_min": 1701778,
+            "particiones": 7,
+            "segundos_escritura": 1.777
+          },
+          "actor1_country": {
+            "particion": [
+              "actor1_country"
+            ],
+            "path": "/tmp/benchmark_particiones/gdelt/actor1_country",
+            "filas": 713859,
+            "ficheros_parquet": 214,
+            "bytes_total": 29940921,
+            "bytes_fichero_mediana": 17394,
+            "bytes_fichero_min": 3603,
+            "particiones": 214,
+            "segundos_escritura": 3.482
+          }
+        },
+        "mediciones": {
+          "a_un_dia": {
+            "descripcion": "Eventos añadidos un día (2026-11-22): recuento y Goldstein medio",
+            "filas_resultado": 1,
+            "variantes": {
+              "sin_particion": {
+                "ficheros_leidos": 1,
+                "bytes_leidos": 27375129,
+                "mediana_ms": 93.1,
+                "min_ms": 86.3,
+                "max_ms": 126.1,
+                "tiempos_ms": [
+                  93.1,
+                  95.6,
+                  126.1,
+                  86.3,
+                  91.4
+                ]
+              },
+              "date_added": {
+                "ficheros_leidos": 1,
+                "bytes_leidos": 1701778,
+                "mediana_ms": 105.2,
+                "min_ms": 86.8,
+                "max_ms": 137.0,
+                "tiempos_ms": [
+                  105.2,
+                  137.0,
+                  91.0,
+                  86.8,
+                  112.4
+                ]
+              },
+              "actor1_country": {
+                "ficheros_leidos": 214,
+                "bytes_leidos": 29940921,
+                "mediana_ms": 814.6,
+                "min_ms": 684.5,
+                "max_ms": 961.3,
+                "tiempos_ms": [
+                  846.8,
+                  961.3,
+                  736.7,
+                  684.5,
+                  814.6
+                ]
+              }
+            }
+          },
+          "b_un_pais": {
+            "descripcion": "Eventos con actor1 de un país (IRN) por código raíz CAMEO",
+            "filas_resultado": 19,
+            "variantes": {
+              "sin_particion": {
+                "ficheros_leidos": 1,
+                "bytes_leidos": 27375129,
+                "mediana_ms": 116.0,
+                "min_ms": 107.6,
+                "max_ms": 119.8,
+                "tiempos_ms": [
+                  107.6,
+                  117.6,
+                  116.0,
+                  119.8,
+                  115.2
+                ]
+              },
+              "date_added": {
+                "ficheros_leidos": 7,
+                "bytes_leidos": 24407448,
+                "mediana_ms": 132.7,
+                "min_ms": 98.9,
+                "max_ms": 224.9,
+                "tiempos_ms": [
+                  170.4,
+                  224.9,
+                  132.7,
+                  120.6,
+                  98.9
+                ]
+              },
+              "actor1_country": {
+                "ficheros_leidos": 1,
+                "bytes_leidos": 237237,
+                "mediana_ms": 669.8,
+                "min_ms": 591.8,
+                "max_ms": 736.1,
+                "tiempos_ms": [
+                  736.1,
+                  732.6,
+                  669.8,
+                  629.3,
+                  591.8
+                ]
+              }
+            }
+          },
+          "c_filtro_conflicto": {
+            "descripcion": "Filtro real de geo_events: CAMEO 18-20 entre países distintos de la lista",
+            "filas_resultado": 7,
+            "variantes": {
+              "sin_particion": {
+                "ficheros_leidos": 1,
+                "bytes_leidos": 27375129,
+                "mediana_ms": 184.2,
+                "min_ms": 163.6,
+                "max_ms": 202.8,
+                "tiempos_ms": [
+                  163.6,
+                  188.0,
+                  202.8,
+                  184.2,
+                  166.5
+                ]
+              },
+              "date_added": {
+                "ficheros_leidos": 7,
+                "bytes_leidos": 24407448,
+                "mediana_ms": 216.0,
+                "min_ms": 172.0,
+                "max_ms": 269.3,
+                "tiempos_ms": [
+                  191.8,
+                  269.3,
+                  243.8,
+                  172.0,
+                  216.0
+                ]
+              },
+              "actor1_country": {
+                "ficheros_leidos": 213,
+                "bytes_leidos": 16164254,
+                "mediana_ms": 857.9,
+                "min_ms": 780.7,
+                "max_ms": 1079.7,
+                "tiempos_ms": [
+                  1079.7,
+                  925.8,
+                  780.7,
+                  857.9,
+                  787.7
+                ]
+              }
+            }
+          },
+          "d_recuento_total": {
+            "descripcion": "Recuento total de filas",
+            "filas_resultado": 1,
+            "variantes": {
+              "sin_particion": {
+                "ficheros_leidos": 1,
+                "bytes_leidos": 27375129,
+                "mediana_ms": 92.1,
+                "min_ms": 84.8,
+                "max_ms": 99.0,
+                "tiempos_ms": [
+                  99.0,
+                  85.8,
+                  92.1,
+                  92.1,
+                  84.8
+                ]
+              },
+              "date_added": {
+                "ficheros_leidos": 7,
+                "bytes_leidos": 24407448,
+                "mediana_ms": 91.6,
+                "min_ms": 76.0,
+                "max_ms": 147.4,
+                "tiempos_ms": [
+                  88.9,
+                  147.4,
+                  132.1,
+                  76.0,
+                  91.6
+                ]
+              },
+              "actor1_country": {
+                "ficheros_leidos": 214,
+                "bytes_leidos": 29940921,
+                "mediana_ms": 740.2,
+                "min_ms": 678.4,
+                "max_ms": 801.5,
+                "tiempos_ms": [
+                  801.5,
+                  762.7,
+                  740.2,
+                  678.4,
+                  707.8
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "segundos_totales": 667.8
+}
