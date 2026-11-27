@@ -128,7 +128,12 @@ def crear_spark():
 
 
 def precios_universo(spark, clean_dir):
-    return (spark.read.parquet(str(clean_dir))
+    # clean/prices es una tabla Delta: leerla como Parquet incluiría ficheros de versiones
+    # anteriores (sin VACUUM) y duplicaría filas. Requiere el paquete Delta (servicio etl).
+    clean_dir = Path(clean_dir)
+    lector = (spark.read.format("delta") if (clean_dir / "_delta_log").exists()
+              else spark.read.format("parquet"))
+    return (lector.load(str(clean_dir))
             .select("ticker", "date", "adj_close", "currency")
             .withColumn("origen", F.lit("lake/clean/prices")))
 

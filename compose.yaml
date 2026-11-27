@@ -1,5 +1,10 @@
 name: lasalle-investing-starter
 services:
+  # ETL de precios. Las tablas clean/prices y curated/features son Delta Lake: el jar de Delta
+  # (Delta 3.3.3, compilado contra Spark 3.5.6) llega con --packages desde Maven Central. La
+  # PRIMERA ejecución necesita red; después se reutiliza la caché Ivy de .work/ivy (no se versiona).
+  # Va en el entrypoint para que también lo tengan los scripts que sustituyen el command
+  # (scripts/huella_lake.py, scripts/delta_historial.py).
   etl:
     image: apache/spark:3.5.6
     user: "0:0"
@@ -9,7 +14,31 @@ services:
       PYTHONPATH: /workspace
     volumes:
       - .:/workspace
-    entrypoint: ["/opt/spark/bin/spark-submit"]
+    entrypoint: ["/opt/spark/bin/spark-submit",
+                 "--packages", "io.delta:delta-spark_2.12:3.3.3",
+                 "--conf", "spark.jars.ivy=/workspace/.work/ivy"]
+    command: ["--master", "local[2]", "/workspace/etl_spark.py"]
+  # Mismo ETL con el lake en Cloudflare R2 (LAKE_URI=s3a://<R2_BUCKET>/lake). Añade el conector
+  # s3a (hadoop-aws 3.3.4, la versión de Hadoop de Spark 3.5.6, y su aws-java-sdk-bundle).
+  # Las variables R2_* se leen del .env (nunca se versiona); las claves se pasan a s3a como
+  # AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY y no aparecen en la configuración de Spark.
+  # Uso (cuando .env tenga las credenciales): docker compose run --rm etl-r2
+  etl-r2:
+    image: apache/spark:3.5.6
+    user: "0:0"
+    working_dir: /workspace
+    environment:
+      SPARK_LOCAL_IP: 127.0.0.1
+      PYTHONPATH: /workspace
+      LAKE_URI: s3a://${R2_BUCKET:-}/lake
+      R2_ACCOUNT_ID: ${R2_ACCOUNT_ID:-}
+      AWS_ACCESS_KEY_ID: ${R2_ACCESS_KEY_ID:-}
+      AWS_SECRET_ACCESS_KEY: ${R2_SECRET_ACCESS_KEY:-}
+    volumes:
+      - .:/workspace
+    entrypoint: ["/opt/spark/bin/spark-submit",
+                 "--packages", "io.delta:delta-spark_2.12:3.3.3,org.apache.hadoop:hadoop-aws:3.3.4,com.amazonaws:aws-java-sdk-bundle:1.12.262",
+                 "--conf", "spark.jars.ivy=/workspace/.work/ivy"]
     command: ["--master", "local[2]", "/workspace/etl_spark.py"]
   # Tests de Spark dentro de la misma imagen que el ETL (Linux: sin winutils) y tests puros
   # de calidad con el Python 3.8 de la imagen (quality.py debe funcionar en los dos).
@@ -22,6 +51,9 @@ services:
       SPARK_LOCAL_IP: 127.0.0.1
       PYTHONPATH: /workspace:/opt/spark/python:/opt/spark/python/lib/py4j-0.10.9.7-src.zip
       PYTHONDONTWRITEBYTECODE: "1"
+      # tests/conftest.py carga Delta en la sesión con spark.jars.packages (misma caché Ivy).
+      SPARK_JARS_PACKAGES: io.delta:delta-spark_2.12:3.3.3
+      SPARK_JARS_IVY: /workspace/.work/ivy
     volumes:
       - .:/workspace
     entrypoint: ["/bin/bash", "-c"]

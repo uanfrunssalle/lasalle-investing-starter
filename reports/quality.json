@@ -1,9 +1,10 @@
 {
   "schema_version": 2,
   "engine": "pyspark",
-  "run_started_at": "2026-11-26T16:08:28.628338+00:00",
+  "run_started_at": "2026-11-27T14:15:36.315674+00:00",
   "max_lag_days": 5,
   "min_sessions": 61,
+  "lake_uri": "lake",
   "universe": [
     "NVDA",
     "AMD",
@@ -104,7 +105,37 @@
   "features_history_snapshots": [
     "2026-11-25"
   ],
+  "delta": {
+    "clean": {
+      "version": 1,
+      "operation": "MERGE",
+      "metrics": {
+        "numOutputRows": 19394,
+        "numTargetFilesAdded": 71,
+        "numTargetFilesRemoved": 71,
+        "numTargetRowsCopied": 19394,
+        "numTargetRowsDeleted": 0,
+        "numTargetRowsInserted": 0,
+        "numTargetRowsUpdated": 0
+      },
+      "this_run": {
+        "rows_upserted": 0,
+        "rows_deleted": 0,
+        "committed": false
+      }
+    },
+    "features": {
+      "version": 3,
+      "operation": "WRITE",
+      "metrics": {
+        "numFiles": 1,
+        "numOutputRows": 13,
+        "numRemovedFiles": 1
+      }
+    }
+  },
   "outputs": {
+    "table_format": "delta",
     "clean_path": "lake/clean/prices",
     "quarantine_path": "lake/quarantine/prices",
     "features_path": "lake/curated/features",
@@ -112,8 +143,8 @@
     "features_csv_sha256": "67abc4d088089bdfbd781fe9c33ec9b91a7378f03fed0065a29a3f3e01148ad3"
   },
   "quality_engine": "pyspark",
-  "checked_at": "2026-11-26T16:08:46.150034+00:00",
-  "run_date": "2026-11-26",
+  "checked_at": "2026-11-27T14:15:55.704375+00:00",
+  "run_date": "2026-11-27",
   "thresholds": {
     "extreme_move": 0.25,
     "min_sessions": 61,
@@ -198,7 +229,7 @@
   },
   "cut_date": "2026-11-25",
   "newest_date": "2026-11-25",
-  "snapshot_age_sessions": 0,
+  "snapshot_age_sessions": 1,
   "calendars": {
     "America/New_York": {
       "tickers": [
@@ -554,5 +585,5 @@
   ],
   "stop_reasons": [],
   "result": "warning",
-  "generated_at": "2026-11-26T16:09:23.342190+00:00"
+  "generated_at": "2026-11-27T14:16:32.100586+00:00"
 }

@@ -1,0 +1,29 @@
+==============================================================================
+Tabla Delta: lake/clean/prices
+DESCRIBE HISTORY
+  v1   2026-11-27T14:05:43.006000  MERGE    {"predicate": "[\"((ticker#22073 = ticker#0) AND (date#22074 = date#727))\"]"}
+        métricas: {"numOutputRows": 19394, "numTargetFilesAdded": 71, "numTargetFilesRemoved": 71, "numTargetRowsCopied": 19394, "numTargetRowsDeleted": 0, "numTargetRowsInserted": 0, "numTargetRowsUpdated": 0}
+  v0   2026-11-27T14:05:15.916000  CONVERT  {}
+        métricas: {"numConvertedFiles": 71}
+Time travel (versionAsOf): filas / claves distintas / duplicados
+  v0     19394 /   19394 / 0
+  v1     19394 /   19394 / 0
+Contenido v0 frente a v1 (sin ingested_at): solo en v0 = 0, solo en v1 = 0
+==============================================================================
+Tabla Delta: lake/curated/features
+DESCRIBE HISTORY
+  v3   2026-11-27T14:16:26.882000  WRITE    {"mode": "Overwrite", "partitionBy": "[\"snapshot_date\"]", "predicate": "snapshot_date = DATE'2026-11-25'"}
+        métricas: {"numFiles": 1, "numOutputRows": 13, "numRemovedFiles": 1}
+  v2   2026-11-27T14:15:26.350000  WRITE    {"mode": "Overwrite", "partitionBy": "[\"snapshot_date\"]", "predicate": "snapshot_date = DATE'2026-11-25'"}
+        métricas: {"numFiles": 1, "numOutputRows": 13, "numRemovedFiles": 1}
+  v1   2026-11-27T14:05:55.927000  WRITE    {"mode": "Overwrite", "partitionBy": "[\"snapshot_date\"]", "predicate": "snapshot_date = DATE'2026-11-25'"}
+        métricas: {"numFiles": 1, "numOutputRows": 13, "numRemovedFiles": 1}
+  v0   2026-11-27T14:05:50.135000  CONVERT  {}
+        métricas: {"numConvertedFiles": 1}
+Time travel (versionAsOf): filas / claves distintas / duplicados
+  v0        13 /      13 / 0
+  v1        13 /      13 / 0
+  v2        13 /      13 / 0
+  v3        13 /      13 / 0
+Contenido v0 frente a v3 (sin etl_run_at): solo en v0 = 0, solo en v3 = 0
+Contenido v2 frente a v3 (sin etl_run_at): solo en v2 = 0, solo en v3 = 0

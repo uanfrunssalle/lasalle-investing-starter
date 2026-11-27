@@ -1,7 +1,8 @@
 """Tests del ETL PySpark con un raw sintético pequeño en tmp_path (nunca se toca lake/raw).
 
 Los tests de extracción y transformación no escriben a disco con Spark y se ejecutan en local
-con Java. Los que escriben Parquet necesitan Linux o winutils: docker compose run --rm tests.
+con Java. Los que escriben las tablas Delta necesitan Linux (o winutils) y el paquete de Delta:
+docker compose run --rm tests.
 Compatible con Python 3.8 (imagen apache/spark:3.5.6).
 """
 import csv
@@ -225,7 +226,7 @@ def leer_csv(path):
         return list(csv.DictReader(stream))
 
 
-def test_run_escribe_relee_y_conserva_historial(spark, requiere_escritura_spark, tmp_path, raw):
+def test_run_escribe_relee_y_conserva_historial(spark, requiere_delta, tmp_path, raw):
     from publish import build
 
     dias = sesiones(81)
@@ -240,7 +241,10 @@ def test_run_escribe_relee_y_conserva_historial(spark, requiere_escritura_spark,
     assert informe["quarantine_reread"] == informe["rejected"] == 0
     assert informe["checks"]["counts_balance_final"] and informe["checks"]["cut_date_matches_quality"]
     assert (salida / "lake/clean/prices/year=2026/month=1").is_dir()
-    assert spark.read.parquet(str(salida / "lake/clean/prices")).columns[:len(etl.COLUMNAS_CLEAN)] == list(etl.COLUMNAS_CLEAN)
+    assert (salida / "lake/clean/prices/_delta_log").is_dir() and (salida / "lake/curated/features/_delta_log").is_dir()
+    assert etl.leer_delta(spark, str(salida / "lake/clean/prices")).columns[:len(etl.COLUMNAS_CLEAN)] == list(etl.COLUMNAS_CLEAN)
+    assert informe["outputs"]["table_format"] == "delta" and informe["lake_uri"] == "lake"
+    assert informe["delta"]["clean"]["version"] == 0 and informe["delta"]["clean"]["operation"] == "WRITE"
     csv_path = salida / "lake/curated/features.csv"
     with csv_path.open(encoding="utf-8") as stream:
         assert stream.readline().strip().split(",") == list(etl.COLUMNAS_CSV)
@@ -253,11 +257,15 @@ def test_run_escribe_relee_y_conserva_historial(spark, requiere_escritura_spark,
     assert calidad["schema_version"] == 2
     assert calidad["outputs"]["features_csv_sha256"] == hashlib.sha256(csv_path.read_bytes()).hexdigest()
 
-    # Reproceso idempotente: mismos recuentos y una sola fotografía.
+    # Reproceso idempotente: mismos recuentos y una sola fotografía. clean no tiene diferencias:
+    # no hay commit (sigue en la versión 0); features sustituye su fotografía (versión 1).
     primero = csv_path.read_text(encoding="utf-8")
     informe = etl.run(raw_root=raw, output_root=salida, universo=["AAA", "BBB", "CCC"], spark=spark)
     assert informe["clean"] == 240 and informe["features_history_snapshots"] == [dias[79].isoformat()]
     assert csv_path.read_text(encoding="utf-8") == primero
+    assert informe["delta"]["clean"]["version"] == 0
+    assert informe["delta"]["clean"]["this_run"] == {"rows_upserted": 0, "rows_deleted": 0, "committed": False}
+    assert informe["delta"]["features"]["version"] == 1
 
     # Una descarga nueva con un día más añade una fotografía sin borrar la anterior.
     escribir_descarga(raw, "20260501T000000Z", {t: serie(dias[1:], [101.0 + i for i in range(80)])
@@ -267,9 +275,22 @@ def test_run_escribe_relee_y_conserva_historial(spark, requiere_escritura_spark,
     assert informe["features_history_snapshots"] == [dias[79].isoformat(), dias[80].isoformat()]
     assert informe["clean"] == 243 and informe["superseded_rows"] == 237
     assert informe["deduplication"]["revised_values"] == 0 and informe["deduplication"]["superseded_rescaled"] == 0
-    historial = spark.read.parquet(str(salida / "lake/curated/features"))
+    historial = etl.leer_delta(spark, str(salida / "lake/curated/features"))
     assert historial.count() == 6
     assert {r["snapshot_date"] for r in leer_csv(csv_path)} == {dias[80].isoformat()}
+    # MERGE: inserta el día nuevo (3 filas) y actualiza el linaje de las 237 que ahora vienen de
+    # la descarga más reciente; las 3 del primer día siguen igual y no se tocan.
+    assert informe["delta"]["clean"]["version"] == 1 and informe["delta"]["clean"]["operation"] == "MERGE"
+    metricas = informe["delta"]["clean"]["metrics"]
+    assert metricas["numTargetRowsInserted"] == 3 and metricas["numTargetRowsUpdated"] == 237
+    assert metricas["numTargetRowsDeleted"] == 0
+
+    # Time travel: la versión 0 sigue siendo la de la primera ejecución.
+    clean_path = str(salida / "lake/clean/prices")
+    assert etl.leer_delta(spark, clean_path, version=0).count() == 240
+    assert etl.leer_delta(spark, clean_path).count() == 243
+    assert [h["operation"] for h in etl.historial_delta(spark, clean_path)] == ["MERGE", "WRITE"]
+    assert etl.leer_delta(spark, str(salida / "lake/curated/features"), version=0).count() == 3
 
 
 def test_bloqueo_escribe_quality_y_no_publica(spark, requiere_escritura_spark, tmp_path, raw):
@@ -285,7 +306,7 @@ def test_bloqueo_escribe_quality_y_no_publica(spark, requiere_escritura_spark, t
     assert not (salida / "lake/clean/prices").exists()
 
 
-def test_run_rechazos_van_a_cuarentena_y_clean_lleva_marcas(spark, requiere_escritura_spark, tmp_path, raw):
+def test_run_rechazos_van_a_cuarentena_y_clean_lleva_marcas(spark, requiere_delta, tmp_path, raw):
     dias = sesiones(80)
     cierres = [100.0 + i for i in range(80)]
     cierres[40] = None                           # null_close -> cuarentena
@@ -298,7 +319,7 @@ def test_run_rechazos_van_a_cuarentena_y_clean_lleva_marcas(spark, requiere_escr
         assert informe["clean"] == 239
     cuarentena = spark.read.parquet(str(salida / "lake/quarantine/prices")).collect()
     assert [(r.ticker, r.date, r.reason, r.row_index) for r in cuarentena] == [("AAA", dias[40], "null_close", 40)]
-    clean = spark.read.parquet(str(salida / "lake/clean/prices"))
+    clean = etl.leer_delta(spark, str(salida / "lake/clean/prices"))
     marcas = {r.ticker: set(r.flags) for r in clean.groupBy("ticker").agg(
         F.array_distinct(F.flatten(F.collect_list("quality_flags"))).alias("flags")).collect()}
     assert marcas["CCC"] == {"partial_ohlc"} and marcas["BBB"] == set()

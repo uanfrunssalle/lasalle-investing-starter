@@ -6,6 +6,11 @@ En Windows, escribir Parquet requiere ``winutils.exe`` (HADOOP_HOME); sin él,
 los tests que escriben a disco se omiten y deben ejecutarse en Docker:
 
     docker compose run --rm tests
+
+Delta Lake: si SPARK_JARS_PACKAGES tiene el paquete de Delta (lo define el servicio tests de
+compose.yaml), la sesión lo descarga/carga con spark.jars.packages y activa su extensión SQL.
+Sin él (p. ej. ``uv run pytest`` en local), los tests que necesitan Delta se omiten con un
+mensaje (fixture ``requiere_delta``).
 """
 
 from __future__ import annotations
@@ -41,15 +46,23 @@ def spark():
     os.environ.setdefault("PYSPARK_PYTHON", sys.executable)
     from pyspark.sql import SparkSession
 
-    session = (
+    builder = (
         SparkSession.builder.master("local[1]")
         .appName("tests")
         .config("spark.sql.session.timeZone", "UTC")
         .config("spark.sql.shuffle.partitions", "1")
         .config("spark.ui.enabled", "false")
         .config("spark.driver.host", "127.0.0.1")
-        .getOrCreate()
     )
+    paquetes = os.environ.get("SPARK_JARS_PACKAGES", "").strip()
+    if paquetes:
+        import etl_spark
+
+        builder = builder.config("spark.jars.packages", paquetes)
+        if os.environ.get("SPARK_JARS_IVY"):
+            builder = builder.config("spark.jars.ivy", os.environ["SPARK_JARS_IVY"])
+        builder = etl_spark.configurar_delta(builder)
+    session = builder.getOrCreate()
     yield session
     session.stop()
 
@@ -61,4 +74,16 @@ def requiere_escritura_spark():
         pytest.skip(
             "Windows sin %HADOOP_HOME%/bin/winutils.exe: la escritura de Parquet con Spark "
             "se verifica en Docker ('docker compose run --rm tests')"
+        )
+
+
+@pytest.fixture
+def requiere_delta(spark, requiere_escritura_spark):
+    """Omite el test si la sesión no tiene Delta Lake (local sin SPARK_JARS_PACKAGES)."""
+    import etl_spark
+
+    if not etl_spark.delta_disponible(spark):
+        pytest.skip(
+            f"Delta Lake no disponible en esta sesión (falta {etl_spark.DELTA_PAQUETE}): "
+            "se ejecuta en Docker ('docker compose run --rm tests', que define SPARK_JARS_PACKAGES)"
         )

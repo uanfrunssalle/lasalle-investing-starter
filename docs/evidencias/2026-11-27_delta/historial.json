@@ -1,0 +1,194 @@
+{
+  "lake": "lake",
+  "tablas": [
+    {
+      "tabla": "clean/prices",
+      "delta": true,
+      "clave": [
+        "ticker",
+        "date"
+      ],
+      "historial": [
+        {
+          "version": 1,
+          "timestamp": "2026-11-27T14:05:43.006000",
+          "operation": "MERGE",
+          "parameters": {
+            "matchedPredicates": "[{\"predicate\":\"(((((NOT (ticker#22073 <=> ticker#0) OR NOT (date#22074 <=> date#727)) OR NOT (open#22075 <=> open#728)) OR ((NOT (high#22076 <=> high#729) OR NOT (low#22077 <=> low#730)) OR NOT (close#22078 <=> close#731))) OR (((NOT (adj_close#22079 <=> adj_close#732) OR NOT (volume#22080L <=> volume#733L)) OR NOT (currency#22081 <=> currency#24)) OR ((NOT (exchange#22082 <=> exchange#25) OR NOT (exchange_timezone#22083 <=> exchange_timezone#27)) OR NOT (instrument_type#22084 <=> instrument_type#26)))) OR ((((NOT (date_source#22085 <=> date_source#734) OR NOT (ts_utc#22086 <=> ts_utc#735)) OR NOT (source#22087 <=> source#5)) OR ((NOT (download_id#22088 <=> download_id#20) OR NOT (source_manifest#22089 <=> source_manifest#6)) OR NOT (source_file#22090 <=> source_file#21))) OR (((NOT (row_index#22091 <=> row_index#736) OR NOT (raw_sha256#22092 <=> raw_sha256#3)) OR NOT (downloaded_at#22093 <=> downloaded_at#737)) OR ((NOT (requested_start#22094 <=> requested_start#7) OR NOT (requested_end#22095 <=> requested_end#8)) OR NOT (quality_flags#22097 <=> quality_flags#1976)))))\",\"actionType\":\"update\"}]",
+            "predicate": "[\"((ticker#22073 = ticker#0) AND (date#22074 = date#727))\"]",
+            "notMatchedBySourcePredicates": "[{\"actionType\":\"delete\"}]",
+            "notMatchedPredicates": "[{\"actionType\":\"insert\"}]"
+          },
+          "metrics": {
+            "numOutputRows": 19394,
+            "numTargetFilesAdded": 71,
+            "numTargetFilesRemoved": 71,
+            "numTargetRowsCopied": 19394,
+            "numTargetRowsDeleted": 0,
+            "numTargetRowsInserted": 0,
+            "numTargetRowsUpdated": 0
+          }
+        },
+        {
+          "version": 0,
+          "timestamp": "2026-11-27T14:05:15.916000",
+          "operation": "CONVERT",
+          "parameters": {
+            "partitionedBy": "[\"year\",\"month\"]",
+            "collectStats": "true",
+            "sourceFormat": "parquet",
+            "numFiles": "71"
+          },
+          "metrics": {
+            "numConvertedFiles": 71
+          }
+        }
+      ],
+      "versiones": [
+        {
+          "version": 0,
+          "filas": 19394,
+          "claves_distintas": 19394,
+          "duplicados": 0
+        },
+        {
+          "version": 1,
+          "filas": 19394,
+          "claves_distintas": 19394,
+          "duplicados": 0
+        }
+      ],
+      "v0_frente_a_ultima": {
+        "versiones": [
+          0,
+          1
+        ],
+        "columnas_comparadas": 26,
+        "excluidas": [
+          "ingested_at"
+        ],
+        "solo_en_v0": 0,
+        "solo_en_v1": 0
+      }
+    },
+    {
+      "tabla": "curated/features",
+      "delta": true,
+      "clave": [
+        "snapshot_date",
+        "ticker"
+      ],
+      "historial": [
+        {
+          "version": 3,
+          "timestamp": "2026-11-27T14:16:26.882000",
+          "operation": "WRITE",
+          "parameters": {
+            "mode": "Overwrite",
+            "partitionBy": "[\"snapshot_date\"]",
+            "predicate": "snapshot_date = DATE'2026-11-25'"
+          },
+          "metrics": {
+            "numFiles": 1,
+            "numOutputRows": 13,
+            "numRemovedFiles": 1
+          }
+        },
+        {
+          "version": 2,
+          "timestamp": "2026-11-27T14:15:26.350000",
+          "operation": "WRITE",
+          "parameters": {
+            "mode": "Overwrite",
+            "partitionBy": "[\"snapshot_date\"]",
+            "predicate": "snapshot_date = DATE'2026-11-25'"
+          },
+          "metrics": {
+            "numFiles": 1,
+            "numOutputRows": 13,
+            "numRemovedFiles": 1
+          }
+        },
+        {
+          "version": 1,
+          "timestamp": "2026-11-27T14:05:55.927000",
+          "operation": "WRITE",
+          "parameters": {
+            "mode": "Overwrite",
+            "partitionBy": "[\"snapshot_date\"]",
+            "predicate": "snapshot_date = DATE'2026-11-25'"
+          },
+          "metrics": {
+            "numFiles": 1,
+            "numOutputRows": 13,
+            "numRemovedFiles": 1
+          }
+        },
+        {
+          "version": 0,
+          "timestamp": "2026-11-27T14:05:50.135000",
+          "operation": "CONVERT",
+          "parameters": {
+            "partitionedBy": "[\"snapshot_date\"]",
+            "collectStats": "true",
+            "sourceFormat": "parquet",
+            "numFiles": "1"
+          },
+          "metrics": {
+            "numConvertedFiles": 1
+          }
+        }
+      ],
+      "versiones": [
+        {
+          "version": 0,
+          "filas": 13,
+          "claves_distintas": 13,
+          "duplicados": 0
+        },
+        {
+          "version": 1,
+          "filas": 13,
+          "claves_distintas": 13,
+          "duplicados": 0
+        },
+        {
+          "version": 2,
+          "filas": 13,
+          "claves_distintas": 13,
+          "duplicados": 0
+        },
+        {
+          "version": 3,
+          "filas": 13,
+          "claves_distintas": 13,
+          "duplicados": 0
+        }
+      ],
+      "v0_frente_a_ultima": {
+        "versiones": [
+          0,
+          3
+        ],
+        "columnas_comparadas": 12,
+        "excluidas": [
+          "etl_run_at"
+        ],
+        "solo_en_v0": 0,
+        "solo_en_v3": 0
+      },
+      "penultima_frente_a_ultima": {
+        "versiones": [
+          2,
+          3
+        ],
+        "columnas_comparadas": 12,
+        "excluidas": [
+          "etl_run_at"
+        ],
+        "solo_en_v2": 0,
+        "solo_en_v3": 0
+      }
+    }
+  ]
+}

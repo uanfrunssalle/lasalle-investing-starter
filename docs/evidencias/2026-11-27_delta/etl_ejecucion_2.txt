@@ -1,0 +1,88 @@
+:: loading settings :: url = jar:file:/opt/spark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /workspace/.work/ivy/cache
+The jars for the packages stored in: /workspace/.work/ivy/jars
+io.delta#delta-spark_2.12 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-7e4fb193-9486-4f68-a259-8f1f3409fa0f;1.0
+	confs: [default]
+	found io.delta#delta-spark_2.12;3.3.3 in central
+	found io.delta#delta-storage;3.3.3 in central
+	found org.antlr#antlr4-runtime;4.9.3 in central
+:: resolution report :: resolve 457ms :: artifacts dl 88ms
+	:: modules in use:
+	io.delta#delta-spark_2.12;3.3.3 from central in [default]
+	io.delta#delta-storage;3.3.3 from central in [default]
+	org.antlr#antlr4-runtime;4.9.3 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   3   |   0   |   0   |   0   ||   3   |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-7e4fb193-9486-4f68-a259-8f1f3409fa0f
+	confs: [default]
+	0 artifacts copied, 3 already retrieved (0kB/24ms)
+{
+  "result": "warning",
+  "read": 19821,
+  "passed": 19820,
+  "rejected": 1,
+  "rejected_by_reason": {
+    "null_close": 1,
+    "invalid_type": 0,
+    "non_positive_price": 0,
+    "future_date": 0,
+    "non_session_date": 0,
+    "out_of_range": 0,
+    "incomplete_session": 0,
+    "duplicate_key": 0
+  },
+  "flagged_by_reason": {
+    "ohlc_inconsistent": 0,
+    "partial_ohlc": 0,
+    "no_volume": 1,
+    "extreme_move": 4
+  },
+  "superseded_rows": 426,
+  "clean": 19394,
+  "parquet_reread": 19394,
+  "quarantine_reread": 1,
+  "companies": 13,
+  "snapshot_date": "2026-11-25",
+  "features_reread": 13,
+  "features_history_snapshots": [
+    "2026-11-25"
+  ],
+  "delta": {
+    "clean": {
+      "version": 1,
+      "operation": "MERGE",
+      "metrics": {
+        "numOutputRows": 19394,
+        "numTargetFilesAdded": 71,
+        "numTargetFilesRemoved": 71,
+        "numTargetRowsCopied": 19394,
+        "numTargetRowsDeleted": 0,
+        "numTargetRowsInserted": 0,
+        "numTargetRowsUpdated": 0
+      },
+      "this_run": {
+        "rows_upserted": 0,
+        "rows_deleted": 0,
+        "committed": false
+      }
+    },
+    "features": {
+      "version": 2,
+      "operation": "WRITE",
+      "metrics": {
+        "numFiles": 1,
+        "numOutputRows": 13,
+        "numRemovedFiles": 1
+      }
+    }
+  },
+  "warnings": [
+    "extreme_move",
+    "gaps"
+  ]
+}

@@ -7,11 +7,11 @@ Se ejecuta dentro de la imagen de Spark (Python 3.8), igual que el ETL:
 
 Escribe un JSON con:
 * raw: SHA-256 de cada fichero de lake/raw y si coincide con su manifiesto;
-* clean: filas, claves (ticker, date) distintas, duplicados y un hash del CONTENIDO ordenado
-  (sin ingested_at, que es la hora de la ejecución; los nombres part-*.parquet cambian en
-  cada escritura, por eso no se comparan bytes de Parquet);
+* clean (tabla Delta, versión actual): filas, claves (ticker, date) distintas, duplicados y un
+  hash del CONTENIDO ordenado (sin ingested_at, que es la hora de la ejecución; los nombres
+  part-*.parquet cambian en cada escritura, por eso no se comparan bytes de Parquet);
 * quarantine: filas, claves (ticker, download_id, date, row_index) distintas y motivos;
-* features: filas por snapshot_date y hash del contenido (sin etl_run_at), SHA de features.csv;
+* features (tabla Delta, versión actual): filas por snapshot_date y hash del contenido (sin etl_run_at), SHA de features.csv;
 * quality: los recuentos de reports/quality.json (sin marcas de tiempo).
 Dos ejecuciones seguidas del ETL sobre el mismo raw deben dar exactamente la misma huella.
 """
@@ -20,7 +20,9 @@ import hashlib
 import json
 from pathlib import Path
 
-from pyspark.sql import SparkSession, functions as F
+from pyspark.sql import functions as F
+
+import etl_spark
 
 CAMPOS_QUALITY = ("result", "read", "passed", "rejected", "rejected_by_reason", "flagged_by_reason",
                   "deduplicated", "superseded_rows", "superseded_total", "clean", "parquet_reread",
@@ -55,7 +57,7 @@ def hash_contenido(df, excluir, orden):
 
 
 def huella_clean(spark, path):
-    df = spark.read.parquet(str(path))
+    df = etl_spark.leer_delta(spark, str(path))
     filas, claves = df.agg(F.count(F.lit(1)), F.countDistinct("ticker", "date")).first()
     return {"filas": int(filas), "claves_ticker_date_distintas": int(claves), "duplicados": int(filas - claves),
             "filas_por_ticker": {r["ticker"]: int(r["count"]) for r in df.groupBy("ticker").count().collect()},
@@ -74,7 +76,7 @@ def huella_cuarentena(spark, path):
 
 
 def huella_features(spark, root):
-    df = spark.read.option("mergeSchema", True).parquet(str(root / "lake/curated/features"))
+    df = etl_spark.leer_delta(spark, str(root / "lake/curated/features"))
     por_foto = {str(r["snapshot_date"]): int(r["count"]) for r in df.groupBy("snapshot_date").count().collect()}
     csv_path = root / "lake/curated/features.csv"
     return {"filas_por_snapshot_date": por_foto,
@@ -98,9 +100,7 @@ def main():
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--salida", type=Path, required=True)
     args = parser.parse_args()
-    spark = (SparkSession.builder.master("local[1]").appName("huella-lake")
-             .config("spark.sql.session.timeZone", "UTC").config("spark.sql.shuffle.partitions", "1")
-             .getOrCreate())
+    spark = etl_spark.crear_sesion(nombre="huella-lake", master="local[1]")
     spark.sparkContext.setLogLevel("ERROR")
     try:
         huella = {"raw": huella_raw(args.root),
