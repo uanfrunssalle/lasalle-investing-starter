@@ -25,9 +25,11 @@ Cada escritura es una versión nueva del _delta_log: DESCRIBE HISTORY y versionA
 (time travel) se muestran con scripts/delta_historial.py.
 
 Ubicación del lake: variable LAKE_URI (por defecto, la carpeta local lake/). Con
-LAKE_URI=s3a://<bucket>/lake se configura el conector s3a para Cloudflare R2 (ver
-configuracion_lake); reports/quality.json y lake/curated/features.csv siguen siendo locales
-porque los lee publish.py.
+LAKE_URI=s3a://<bucket> se configura el conector s3a para Cloudflare R2 (ver
+configuracion_lake): el raw se lee DEL BUCKET (<bucket>/raw/yahoo/..., subido con
+storage.py; RawHadoop lista con el FileSystem de Hadoop y verifica el SHA-256 con binaryFile)
+y clean, curated y quarantine se escriben en el bucket. reports/quality.json y
+lake/curated/features.csv siguen siendo locales porque los lee publish.py.
 
 reports/quality.json (quality.build_quality_report) se escribe siempre, también si la
 ejecución se bloquea o falla: result = ok / warning / blocked / error.
@@ -157,49 +159,150 @@ def _relativa(path, base):
         return path.as_posix()
 
 
-def buscar_manifiestos(raw_root):
+class RawLocal(object):
+    """Raw en una carpeta local: pathlib + hashlib en el driver (no necesita Spark)."""
+
+    def __init__(self, raiz, base=ROOT):
+        self.raiz, self.base = Path(raiz), Path(base)
+
+    def carpetas(self, fuente):
+        carpeta = self.raiz / fuente
+        return sorted(p.name for p in carpeta.iterdir() if p.is_dir()) if carpeta.exists() else []
+
+    def ruta(self, *partes):
+        return self.raiz.joinpath(*partes)
+
+    def junto_a(self, ruta, nombre):
+        return Path(ruta).parent / nombre
+
+    def descarga(self, ruta):
+        return Path(ruta).parent.name
+
+    def existe(self, ruta):
+        return Path(ruta).is_file()
+
+    def leer(self, ruta):
+        return Path(ruta).read_bytes()
+
+    def sha256(self, rutas):
+        return [hashlib.sha256(Path(r).read_bytes()).hexdigest() for r in rutas]
+
+    def nombre(self, ruta):
+        return _relativa(ruta, self.base)
+
+    def para_spark(self, ruta):
+        return str(Path(ruta).resolve())
+
+
+class RawHadoop(object):
+    """Raw en un bucket (``s3a://<bucket>/raw``) o en cualquier URI de Hadoop: las carpetas se
+    listan con el FileSystem de Hadoop y los bytes los lee Spark (binaryFile) directamente del
+    bucket, sin copia local. El SHA-256 de cada fichero lo calcula Spark (sha2 sobre content)
+    y se compara con el manifiesto ANTES de parsear ningún JSON.
+
+    ``nombre`` da el linaje lógico (``lake/raw/yahoo/<descarga>/manifest.json``), el mismo que
+    con el lake local: clean es idéntico venga el raw del disco o del bucket. La ubicación
+    física queda en quality.json (``raw_uri``)."""
+
+    def __init__(self, spark, raiz, nombre_logico="lake/raw"):
+        self.spark, self.raiz, self.logico = spark, str(raiz).rstrip("/"), nombre_logico
+        self.fs = self._path(self.raiz).getFileSystem(spark._jsc.hadoopConfiguration())
+
+    def _path(self, ruta):
+        return self.spark._jvm.org.apache.hadoop.fs.Path(ruta)
+
+    def carpetas(self, fuente):
+        carpeta = self._path(self.ruta(fuente))
+        if not self.fs.exists(carpeta):
+            return []
+        return sorted(str(e.getPath().getName()) for e in self.fs.listStatus(carpeta) if e.isDirectory())
+
+    def ruta(self, *partes):
+        return "/".join((self.raiz,) + tuple(partes))
+
+    def junto_a(self, ruta, nombre):
+        return ruta.rsplit("/", 1)[0] + "/" + nombre
+
+    def descarga(self, ruta):
+        return ruta.rstrip("/").split("/")[-2]
+
+    def existe(self, ruta):
+        path = self._path(ruta)
+        return bool(self.fs.exists(path) and self.fs.getFileStatus(path).isFile())
+
+    def _binarios(self, rutas):
+        return self.spark.read.format("binaryFile").load(list(rutas))
+
+    def leer(self, ruta):
+        return bytes(self._binarios([ruta]).select("content").first()["content"])
+
+    def sha256(self, rutas):
+        if not rutas:
+            return []
+        filas = self._binarios(rutas).select("path", F.sha2("content", 256).alias("sha")).collect()
+        por_ruta = {f["path"]: f["sha"] for f in filas}
+        return [por_ruta.get(str(self.fs.makeQualified(self._path(r)).toString())) for r in rutas]
+
+    def nombre(self, ruta):
+        return self.logico + ruta[len(self.raiz):]
+
+    def para_spark(self, ruta):
+        return ruta
+
+
+def almacen_raw(spark, raw_root, base=ROOT):
+    """RawHadoop si ``raw_root`` es una URI (s3a://...), RawLocal si es una carpeta."""
+    return RawHadoop(spark, raw_root) if es_remoto(raw_root) else RawLocal(raw_root, base)
+
+
+def buscar_manifiestos(raw_root, almacen=None):
     """Manifiestos de todas las descargas de Yahoo. Las carpetas que empiezan por '_'
     (p. ej. _fallidas) o '.' (p. ej. .tmp-<run> a medio escribir) no son descargas válidas."""
-    base = Path(raw_root) / "yahoo"
+    almacen = almacen or RawLocal(raw_root)
     manifiestos, ignoradas = [], []
-    for carpeta in sorted(p for p in base.iterdir() if p.is_dir()) if base.exists() else []:
-        if carpeta.name.startswith(("_", ".")) or not (carpeta / "manifest.json").exists():
-            ignoradas.append(carpeta.name)
+    for nombre in almacen.carpetas("yahoo"):
+        manifiesto = almacen.ruta("yahoo", nombre, "manifest.json")
+        if nombre.startswith(("_", ".")) or not almacen.existe(manifiesto):
+            ignoradas.append(nombre)
         else:
-            manifiestos.append(carpeta / "manifest.json")
+            manifiestos.append(manifiesto)
     return manifiestos, ignoradas
 
 
-def verificar_manifiestos(manifiestos, universo, base):
-    """Comprueba el SHA-256 de cada fichero del universo ANTES de que Spark lo lea.
+def verificar_manifiestos(manifiestos, universo, base, almacen=None):
+    """Comprueba el SHA-256 de cada fichero del universo ANTES de que Spark lo parsee.
     Devuelve (entradas con linaje, ficheros excluidos por no estar en el universo)."""
-    entradas, excluidos = [], 0
+    almacen = almacen or RawLocal(base, base)
+    candidatos, excluidos = [], 0
     for manifiesto in manifiestos:
-        doc = json.loads(manifiesto.read_text(encoding="utf-8"))
+        doc = json.loads(almacen.leer(manifiesto).decode("utf-8"))
         for entry in doc.get("files", []):
             ticker = str(entry["ticker"]).strip().upper()
             if ticker not in universo:
                 excluidos += 1
                 continue
-            path = manifiesto.parent / entry["file"]
-            if not path.is_file():
-                raise EtlBloqueado(f"Falta el fichero raw {_relativa(path, base)} declarado en el manifiesto.",
+            path = almacen.junto_a(manifiesto, entry["file"])
+            if not almacen.existe(path):
+                raise EtlBloqueado(f"Falta el fichero raw {almacen.nombre(path)} declarado en el manifiesto.",
                                    "raw_missing")
-            if hashlib.sha256(path.read_bytes()).hexdigest() != entry.get("sha256"):
-                raise EtlBloqueado(f"El raw ha cambiado: {_relativa(path, base)} no coincide con el SHA-256 "
-                                   "del manifiesto.", "raw_sha_mismatch")
-            entradas.append({
-                "ticker": ticker,
-                "download_id": manifiesto.parent.name,
-                "source_file": entry["file"],
-                "raw_sha256": entry["sha256"],
-                "downloaded_at": entry.get("downloaded_at"),
-                "source": entry.get("provider") or doc.get("source"),
-                "source_manifest": _relativa(manifiesto, base),
-                "requested_start": entry.get("requested_start") or doc.get("requested_start"),
-                "requested_end": entry.get("requested_end") or doc.get("requested_end"),
-                "path": str(path.resolve()),
-            })
+            candidatos.append((manifiesto, doc, entry, ticker, path))
+    entradas = []
+    for (manifiesto, doc, entry, ticker, path), suma in zip(candidatos, almacen.sha256([c[4] for c in candidatos])):
+        if suma != entry.get("sha256"):
+            raise EtlBloqueado(f"El raw ha cambiado: {almacen.nombre(path)} no coincide con el SHA-256 "
+                               "del manifiesto.", "raw_sha_mismatch")
+        entradas.append({
+            "ticker": ticker,
+            "download_id": almacen.descarga(manifiesto),
+            "source_file": entry["file"],
+            "raw_sha256": entry["sha256"],
+            "downloaded_at": entry.get("downloaded_at"),
+            "source": entry.get("provider") or doc.get("source"),
+            "source_manifest": almacen.nombre(manifiesto),
+            "requested_start": entry.get("requested_start") or doc.get("requested_start"),
+            "requested_end": entry.get("requested_end") or doc.get("requested_end"),
+            "path": almacen.para_spark(path),
+        })
     return entradas, excluidos
 
 
@@ -375,15 +478,16 @@ def procesar(spark, raw_root, universo, run_started_at, informe, base=ROOT, max_
     que quality.json tenga los recuentos aunque la ejecución se detenga a medias, y deja en
     ``estado`` el resumen de calidad ("resumen") y las filas rechazadas ("rechazadas")."""
     estado = {} if estado is None else estado
-    manifiestos, ignoradas = buscar_manifiestos(raw_root)
+    almacen = almacen_raw(spark, raw_root, base)       # carpeta local o bucket (s3a://)
+    manifiestos, ignoradas = buscar_manifiestos(raw_root, almacen)
     informe["raw_dirs_ignored"] = ignoradas
     if not manifiestos:
-        raise EtlBloqueado("No hay ningún manifiesto raw en " + _relativa(Path(raw_root) / "yahoo", base),
+        raise EtlBloqueado("No hay ningún manifiesto raw en " + almacen.nombre(almacen.ruta("yahoo")),
                            "raw_missing")
-    informe["source_manifests"] = [_relativa(m, base) for m in manifiestos]
+    informe["source_manifests"] = [almacen.nombre(m) for m in manifiestos]
     informe["source_manifest"] = informe["source_manifests"][-1]
     informe["manifests_read"] = len(manifiestos)
-    entradas, excluidos = verificar_manifiestos(manifiestos, set(universo), base)
+    entradas, excluidos = verificar_manifiestos(manifiestos, set(universo), base, almacen)
     informe["files_read"] = len(entradas)
     informe["files_excluded_by_universe"] = excluidos
     if not entradas:
@@ -637,6 +741,22 @@ def escribir_features_delta(spark, features, ruta, snapshot):
 # Escritura
 # ---------------------------------------------------------------------------
 
+def escribir_cuarentena(rechazadas, lake):
+    """Cuarentena en <lake>/quarantine/prices. Con un lake local se usa
+    quality.write_quarantine; esa función construye la ruta con pathlib (colapsaría
+    's3a://'), así que con un bucket se hace aquí exactamente lo mismo sobre la URI:
+    Parquet particionado por download_id, sobrescritura completa y relectura."""
+    if not es_remoto(lake):
+        return quality.write_quarantine(rechazadas, lake)
+    ruta = ruta_lake(lake, "quarantine/prices")
+    esperadas = rechazadas.count()
+    rechazadas.write.mode("overwrite").partitionBy("download_id").parquet(ruta)
+    releidas = rechazadas.sparkSession.read.schema(rechazadas.schema).parquet(ruta).count()
+    if releidas != esperadas:
+        raise ValueError(f"La cuarentena releída tiene {releidas} filas; se esperaban {esperadas}.")
+    return int(releidas)
+
+
 def escribir(spark, prices, features, filas_f, rechazadas, lake, informe, salida_local=None):
     """``lake``: carpeta o URI de las tablas Delta. ``salida_local``: carpeta lake/ local donde
     va features.csv (lo lee publish.py); por defecto, la misma que ``lake``."""
@@ -645,10 +765,8 @@ def escribir(spark, prices, features, filas_f, rechazadas, lake, informe, salida
     clean_path = ruta_lake(lake, "clean/prices")
     features_path = ruta_lake(lake, "curated/features")
     # Cuarentena: filas rechazadas con su motivo (Parquet, sobrescritura completa: el reproceso
-    # de todo el raw no duplica nada). quality.write_quarantine la relee. Construye la ruta con
-    # pathlib, así que con un lake remoto se escribe en la carpeta local hasta que acepte URIs.
-    cuarentena = salida_local if es_remoto(lake) else lake
-    informe["quarantine_reread"] = quality.write_quarantine(rechazadas, cuarentena)
+    # de todo el raw no duplica nada), en el mismo lake que clean (carpeta o bucket), y releída.
+    informe["quarantine_reread"] = escribir_cuarentena(rechazadas, lake)
     informe["checks"]["quarantine_reread_matches"] = informe["quarantine_reread"] == informe["rejected"]
     if not informe["checks"]["quarantine_reread_matches"]:
         raise ValueError(f"La cuarentena releída tiene {informe['quarantine_reread']} filas; "
@@ -692,7 +810,7 @@ def escribir(spark, prices, features, filas_f, rechazadas, lake, informe, salida
     remoto = es_remoto(lake)
     informe["outputs"] = {"table_format": "delta",
                           "clean_path": clean_path if remoto else "lake/clean/prices",
-                          "quarantine_path": "lake/quarantine/prices",
+                          "quarantine_path": ruta_lake(lake, "quarantine/prices") if remoto else "lake/quarantine/prices",
                           "features_path": features_path if remoto else "lake/curated/features",
                           "features_csv": "lake/curated/features.csv",
                           "features_csv_sha256": hashlib.sha256(csv_path.read_bytes()).hexdigest()}
@@ -724,14 +842,21 @@ def run(raw_root=None, output_root=None, config=None, universo=None, spark=None,
     ``lake_uri``: dónde van las tablas Delta (por defecto <output_root>/lake; main() lo toma
     de LAKE_URI). reports/quality.json se escribe SIEMPRE con quality.build_quality_report,
     también si la ejecución se bloquea (EtlBloqueado, result=blocked) o falla (se relanza,
-    result=error)."""
-    raw_root = Path(raw_root) if raw_root else ROOT / "lake/raw"
+    result=error).
+
+    ``raw_root``: carpeta raw o URI. Por defecto, con un lake remoto se lee el raw DEL BUCKET
+    (<lake_uri>/raw); con el lake local, la carpeta lake/raw del repo."""
     output_root = Path(output_root) if output_root else ROOT
     lake = str(lake_uri) if lake_uri else str(output_root / "lake")
+    if not raw_root:
+        raw_root = ruta_lake(lake, "raw") if es_remoto(lake) else ROOT / "lake/raw"
+    raw_root = str(raw_root).rstrip("/") if es_remoto(raw_root) else Path(raw_root)
     run_started_at = datetime.now(timezone.utc)  # con zona: PySpark lo convierte sin depender de la hora local
     informe = {"engine": "pyspark", "stop_reasons": [], "run_started_at": run_started_at.isoformat(),
                "max_lag_days": max_retraso, "min_sessions": MIN_SESIONES,
                "lake_uri": lake if es_remoto(lake) else "lake"}
+    if es_remoto(raw_root):
+        informe["raw_uri"] = raw_root      # ubicación física del raw leído (sin credenciales)
     estado = {}           # resumen de calidad y filas rechazadas (None si se para antes, p. ej. SHA-256)
     error_inesperado = None
     propia = spark is None
@@ -767,7 +892,8 @@ def run(raw_root=None, output_root=None, config=None, universo=None, spark=None,
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description="ETL PySpark: raw -> clean/prices -> curated/features.")
-    parser.add_argument("--raw-root", type=Path, help="carpeta raw (por defecto lake/raw)")
+    parser.add_argument("--raw-root", help="carpeta raw o URI s3a://... (por defecto lake/raw; "
+                                           "con LAKE_URI=s3a://<bucket>, el raw del bucket: <LAKE_URI>/raw)")
     parser.add_argument("--output-root", type=Path, help="raíz de salida para lake/ y reports/ (por defecto el repo)")
     parser.add_argument("--config", type=Path, help="config.toml con el universo")
     args = parser.parse_args(argv)

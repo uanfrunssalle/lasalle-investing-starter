@@ -18,11 +18,14 @@ services:
                  "--packages", "io.delta:delta-spark_2.12:3.3.3",
                  "--conf", "spark.jars.ivy=/workspace/.work/ivy"]
     command: ["--master", "local[2]", "/workspace/etl_spark.py"]
-  # Mismo ETL con el lake en Cloudflare R2 (LAKE_URI=s3a://<R2_BUCKET>/lake). Añade el conector
-  # s3a (hadoop-aws 3.3.4, la versión de Hadoop de Spark 3.5.6, y su aws-java-sdk-bundle).
-  # Las variables R2_* se leen del .env (nunca se versiona); las claves se pasan a s3a como
-  # AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY y no aparecen en la configuración de Spark.
-  # Uso (cuando .env tenga las credenciales): docker compose run --rm etl-r2
+  # Mismo ETL con el lake en Cloudflare R2: LAKE_URI=s3a://<R2_BUCKET> (el bucket reproduce la
+  # carpeta lake/: raw/, clean/, curated/, quarantine/). Lee el raw DEL BUCKET (subido antes con
+  # 'uv run python storage.py subir') y escribe allí las tablas Delta y la cuarentena.
+  # Añade el conector s3a (hadoop-aws 3.3.4, la versión de Hadoop de Spark 3.5.6, y su
+  # aws-java-sdk-bundle). Las variables R2_* se leen del .env (nunca se versiona); las claves se
+  # pasan a s3a como AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY y no aparecen en la conf de Spark.
+  # Uso: docker compose run --rm etl-r2 --master "local[2]" /workspace/etl_spark.py --output-root /workspace/.work/r2
+  # (sin argumentos escribe features.csv y reports/quality.json del repo, como el servicio etl).
   etl-r2:
     image: apache/spark:3.5.6
     user: "0:0"
@@ -30,7 +33,7 @@ services:
     environment:
       SPARK_LOCAL_IP: 127.0.0.1
       PYTHONPATH: /workspace
-      LAKE_URI: s3a://${R2_BUCKET:-}/lake
+      LAKE_URI: s3a://${R2_BUCKET:-}
       R2_ACCOUNT_ID: ${R2_ACCOUNT_ID:-}
       AWS_ACCESS_KEY_ID: ${R2_ACCESS_KEY_ID:-}
       AWS_SECRET_ACCESS_KEY: ${R2_SECRET_ACCESS_KEY:-}

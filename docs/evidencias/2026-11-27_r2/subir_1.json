@@ -1,0 +1,1892 @@
+{
+  "orden": "subir",
+  "bucket": "lasalle-market-lake",
+  "prefijo": "raw/",
+  "fecha": "2026-11-27T14:38:32+00:00",
+  "objetos": 312,
+  "bytes": 55934378,
+  "estados": {
+    "subido": 312
+  },
+  "segundos": 15.8,
+  "huella_raw": "6ee55db16c2eeebe930eb6967c3861f04fbf48a654f47105cd8d22ea8d406f6a",
+  "origen": "lake/raw",
+  "manifiestos": 11,
+  "ficheros_verificados_contra_manifiesto": 301,
+  "incidencias": [],
+  "ok": true,
+  "detalle": [
+    {
+      "key": "raw/alphavantage/20261126T163546377453Z/AAPL.json",
+      "estado": "subido",
+      "bytes": 21389,
+      "sha256": "9f0ea2e4b6d5be7b9354ecc571176628903a76c3b6a09b872ecc23de63b824b8"
+    },
+    {
+      "key": "raw/alphavantage/20261126T163546377453Z/AMD.json",
+      "estado": "subido",
+      "bytes": 21387,
+      "sha256": "7386897e271073e6aabddd9c06771110037c6865c08047d871e56936194ad9e4"
+    },
+    {
+      "key": "raw/alphavantage/20261126T163546377453Z/ASML.AS.json",
+      "estado": "subido",
+      "bytes": 21600,
+      "sha256": "0e466f27a17af76d777b059a6ec04e0b1e41b14cc92eada8ee46b883052332dd"
+    },
+    {
+      "key": "raw/alphavantage/20261126T163546377453Z/NVDA.json",
+      "estado": "subido",
+      "bytes": 21458,
+      "sha256": "ed9e53d1aee9e8d8530b32aaf5b9c24fd5155ed3141ac41eeacc61926f7859c7"
+    },
+    {
+      "key": "raw/alphavantage/20261126T163546377453Z/PLTR.json",
+      "estado": "subido",
+      "bytes": 21389,
+      "sha256": "be4a372760622e7109b1f7f2f3f7d008e3fae714d6eff21b7855db97ab770f67"
+    },
+    {
+      "key": "raw/alphavantage/20261126T163546377453Z/QQQ.json",
+      "estado": "subido",
+      "bytes": 21389,
+      "sha256": "9b1e95bd340a8ebecff47b3be6a2f48e5c7837cc5320516aa92ba74d3e6ebed3"
+    },
+    {
+      "key": "raw/alphavantage/20261126T163546377453Z/RHM.DE.json",
+      "estado": "subido",
+      "bytes": 21422,
+      "sha256": "1e266088a65dac20afd5e0c2c915a8e64723a22af2484a15d07f1088141c5ab9"
+    },
+    {
+      "key": "raw/alphavantage/20261126T163546377453Z/SAP.DE.json",
+      "estado": "subido",
+      "bytes": 21291,
+      "sha256": "988706e0338b15fa45c90e29af0e0972f1e180216ea9865c633bf21c39f243ed"
+    },
+    {
+      "key": "raw/alphavantage/20261126T163546377453Z/SMH.json",
+      "estado": "subido",
+      "bytes": 21320,
+      "sha256": "dcca750d7e76966dc6d535593a341dbda5e7176bb821218a0e218605d5927089"
+    },
+    {
+      "key": "raw/alphavantage/20261126T163546377453Z/TSLA.json",
+      "estado": "subido",
+      "bytes": 21389,
+      "sha256": "0f3ddb4d88a9927e13e9039c8fdd37ff1e7d61820fe452ee5f883f3acde53b88"
+    },
+    {
+      "key": "raw/alphavantage/20261126T163546377453Z/manifest.json",
+      "estado": "subido",
+      "bytes": 8617,
+      "sha256": "6800fc416dc92c5604e639c60ba4f7adf6a9697432ac63bce95d19c9f6eddc72"
+    },
+    {
+      "key": "raw/alphavantage/_fallidas/20261126T163615782199Z/ASML.AS.json",
+      "estado": "subido",
+      "bytes": 35327,
+      "sha256": "b127dff3dde63e453bbc492ec1395c3dac5b129c35a077c22a692303ebecee46"
+    },
+    {
+      "key": "raw/alphavantage/_fallidas/20261126T163615782199Z/NOVO-B.CO.json",
+      "estado": "subido",
+      "bytes": 30033,
+      "sha256": "beec4ddc8f60ec0029e1018f395c5b7c4f3de0122699189538d142868111d857"
+    },
+    {
+      "key": "raw/alphavantage/_fallidas/20261126T163615782199Z/SAN.MC.json",
+      "estado": "subido",
+      "bytes": 27345,
+      "sha256": "d0eaf483526eb568c121c7bc85a2d1cce9d3c6c856d162c84386b0c279f523ce"
+    },
+    {
+      "key": "raw/alphavantage/_fallidas/20261126T163615782199Z/SAP.DE.json",
+      "estado": "subido",
+      "bytes": 37655,
+      "sha256": "129fa188af0738d4321dea87ea3729c16e2961b78e59c8733b31c8f6b6f0b72f"
+    },
+    {
+      "key": "raw/alphavantage/_fallidas/20261126T163615782199Z/manifest_fallido.json",
+      "estado": "subido",
+      "bytes": 3751,
+      "sha256": "9949ac8b51634391632e883ea22296f85ce1fc48590645e35af205c9bdb73946"
+    },
+    {
+      "key": "raw/alphavantage/_fallidas/20261126T163658905764Z/manifest_fallido.json",
+      "estado": "subido",
+      "bytes": 1510,
+      "sha256": "2b815d3b6d13b0fa41a510cc3eb5ae648d883932205d713a8408c36ac32ebd39"
+    },
+    {
+      "key": "raw/estudio/yahoo/20261126T163113523367Z/GLD.json",
+      "estado": "subido",
+      "bytes": 163189,
+      "sha256": "7da7ddcff219e57dece4ca22ba9607ae7b7dc28f44e4c9be579ee2374d78f130"
+    },
+    {
+      "key": "raw/estudio/yahoo/20261126T163113523367Z/ITA.json",
+      "estado": "subido",
+      "bytes": 161948,
+      "sha256": "ff60e735fb56126e31f846170e60f2d95f3dd8ab2bf578238fb4a4e9d4d1540e"
+    },
+    {
+      "key": "raw/estudio/yahoo/20261126T163113523367Z/LMT.json",
+      "estado": "subido",
+      "bytes": 153468,
+      "sha256": "6224c89b3669759f65f48800629caf030e49e03c7f6ece25144a75c3ba5b4ecf"
+    },
+    {
+      "key": "raw/estudio/yahoo/20261126T163113523367Z/NOC.json",
+      "estado": "subido",
+      "bytes": 154272,
+      "sha256": "4ca15b3cc53c09317d1760c6b656baa679fcd05440d8f60ba146854913c84c3c"
+    },
+    {
+      "key": "raw/estudio/yahoo/20261126T163113523367Z/RTX.json",
+      "estado": "subido",
+      "bytes": 158946,
+      "sha256": "430a59c9bcd57b251045f8c157cc77d2b791748de7a29f7871c459f1a45ed44a"
+    },
+    {
+      "key": "raw/estudio/yahoo/20261126T163113523367Z/SPY.json",
+      "estado": "subido",
+      "bytes": 161008,
+      "sha256": "a01fa9453718c433c6892607ea4f07186ef1c418da5d1cf78e98accdb1f4f63e"
+    },
+    {
+      "key": "raw/estudio/yahoo/20261126T163113523367Z/XLE.json",
+      "estado": "subido",
+      "bytes": 163120,
+      "sha256": "4565768b466065c15554d1b679c4e92191ab0746f30284e83ef433da755bc972"
+    },
+    {
+      "key": "raw/estudio/yahoo/20261126T163113523367Z/XOM.json",
+      "estado": "subido",
+      "bytes": 163984,
+      "sha256": "42a312851b18a6341e0d419610b29d2d539e4d5dca65d1de7a544e4993f11b79"
+    },
+    {
+      "key": "raw/estudio/yahoo/20261126T163113523367Z/manifest.json",
+      "estado": "subido",
+      "bytes": 6302,
+      "sha256": "245c0acc1bef5147a805c564377524cc48cb86e1b45d81a8185f601f33588f34"
+    },
+    {
+      "key": "raw/finnhub/20261126T163709945993Z/AAPL.json",
+      "estado": "subido",
+      "bytes": 518,
+      "sha256": "8ae316c0c6fc9c1ce8dc0a77dfd5f4a8acaf0a2ef75605948bc2dd2fb71b2f3c"
+    },
+    {
+      "key": "raw/finnhub/20261126T163709945993Z/AMD.json",
+      "estado": "subido",
+      "bytes": 515,
+      "sha256": "030a86770d73ae3f69e0c77835bb947ce53c6d9d21ae803424868055cfdd9ba4"
+    },
+    {
+      "key": "raw/finnhub/20261126T163709945993Z/ASML.AS.json",
+      "estado": "subido",
+      "bytes": 355,
+      "sha256": "afb5fa2a4c7ec6ca45145c819242825892d072d79236f80548a8095e5668e1ea"
+    },
+    {
+      "key": "raw/finnhub/20261126T163709945993Z/ITX.MC.json",
+      "estado": "subido",
+      "bytes": 187,
+      "sha256": "fa6188f7e6d7d4df601467352d93c26fa328888fbfeb61da5a4ff1e066396967"
+    },
+    {
+      "key": "raw/finnhub/20261126T163709945993Z/NOVO-B.CO.json",
+      "estado": "subido",
+      "bytes": 533,
+      "sha256": "d01e693f45adda2df22a0343a0d7e8428b0377e50ed3f8121c3b8b58eb82a743"
+    },
+    {
+      "key": "raw/finnhub/20261126T163709945993Z/NVDA.json",
+      "estado": "subido",
+      "bytes": 522,
+      "sha256": "6c86629c3459fbba2f1b1b463f52a698744da53c4fe2d27ecfc15a0ce027cb68"
+    },
+    {
+      "key": "raw/finnhub/20261126T163709945993Z/PLTR.json",
+      "estado": "subido",
+      "bytes": 514,
+      "sha256": "ca235c68df994915e5262450b75572f47106e29c47b0b48cd411e66f6c6bb99a"
+    },
+    {
+      "key": "raw/finnhub/20261126T163709945993Z/RHM.DE.json",
+      "estado": "subido",
+      "bytes": 512,
+      "sha256": "38fac4fb5bb7906f39f45ef5239b37fa340c2b2f874d1aa6fd63981f2ea004a2"
+    },
+    {
+      "key": "raw/finnhub/20261126T163709945993Z/SAN.MC.json",
+      "estado": "subido",
+      "bytes": 524,
+      "sha256": "20247ec7ad8f33686d66129e1cbf2028a668dbf18dad78b5a32ef91ede4d6607"
+    },
+    {
+      "key": "raw/finnhub/20261126T163709945993Z/SAP.DE.json",
+      "estado": "subido",
+      "bytes": 350,
+      "sha256": "6b2ecd9e13ab226efd039780c39765b68f38dfdcd99b6997eeb8b726292745aa"
+    },
+    {
+      "key": "raw/finnhub/20261126T163709945993Z/TSLA.json",
+      "estado": "subido",
+      "bytes": 347,
+      "sha256": "cc8d7561a6d2a871606ff7de0e5f182ee9e08f13ee4e803a078abc9a35261c08"
+    },
+    {
+      "key": "raw/finnhub/20261126T163709945993Z/manifest.json",
+      "estado": "subido",
+      "bytes": 8011,
+      "sha256": "b68cb85f6e84cbd33f7e2cf9c5149b06c0ab334a1cb24fd9fb8c82240b4fc46a"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AAPL_2026-10-27.json",
+      "estado": "subido",
+      "bytes": 33905,
+      "sha256": "7d660eff9c00db29ac18cd3f9f6ad63b333a2f6f323124df3b9f091ebda734b6"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AAPL_2026-10-28.json",
+      "estado": "subido",
+      "bytes": 36007,
+      "sha256": "c2448225b03426ded5c43b846df1e9a7fa90af7b033fedf17a08fcc63a00492f"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AAPL_2026-10-29.json",
+      "estado": "subido",
+      "bytes": 21966,
+      "sha256": "09fde74987a0035a4c6f0b7b9191e3abbbce3f06a8d7342f6a42c2c505402600"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AAPL_2026-10-30.json",
+      "estado": "subido",
+      "bytes": 34404,
+      "sha256": "3ee5b32dfeeda9d130a5f4d628b67fec4424f73bbc3b5a394caf66129f12d262"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AAPL_2026-10-31.json",
+      "estado": "subido",
+      "bytes": 8193,
+      "sha256": "9a0b0833a32b1751ce4a6b10bcb7f8171dc37a6b95b954722fce5e0e9ef08440"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AAPL_2026-11-01.json",
+      "estado": "subido",
+      "bytes": 19031,
+      "sha256": "67b2b49595bae0e3d1fb4726782eb98c2fcdf928c7618c57fbfb4ba372d2c2af"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AAPL_2026-11-02.json",
+      "estado": "subido",
+      "bytes": 97215,
+      "sha256": "bde8388421724329f91b66ce4ff98de90ed309edcf14f9bc8e2531d90643810f"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AAPL_2026-11-03.json",
+      "estado": "subido",
+      "bytes": 93420,
+      "sha256": "201a19f0804626edb2323aefbbbcdf3c2ab74c2920cda7803f408930666cc9fa"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AAPL_2026-11-04.json",
+      "estado": "subido",
+      "bytes": 71108,
+      "sha256": "c24dd7a387757fdbcf0afb6b165321b8aff45d38767f5b535f516176d8d03c71"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AAPL_2026-11-05.json",
+      "estado": "subido",
+      "bytes": 56579,
+      "sha256": "4cd217c780fd23a98526583e19ca32dc7df46d18090642a2727b368b83110608"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AAPL_2026-11-06.json",
+      "estado": "subido",
+      "bytes": 34723,
+      "sha256": "8eeae050a78b0c7c100662a96d7dbde60caa6c144fc8e589669e793e0aa84b06"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AAPL_2026-11-07.json",
+      "estado": "subido",
+      "bytes": 11472,
+      "sha256": "b146f86abec1bcdc682f126e7fbf51d4c8203f840bdb295d8cadfa045774433f"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AAPL_2026-11-08.json",
+      "estado": "subido",
+      "bytes": 5903,
+      "sha256": "65fbb6d334352c579c62211a423da573d7207554131107c00991d9d32d18ac9d"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AAPL_2026-11-09.json",
+      "estado": "subido",
+      "bytes": 40558,
+      "sha256": "321b5420d310abfaaad78348e2f74d8f5a04978046732f667869e1cc6558bd08"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AAPL_2026-11-10.json",
+      "estado": "subido",
+      "bytes": 30517,
+      "sha256": "1df7c76eb7762ddc898317b0c8d2da8e7b2ffed3f482dc9c511c6fd0ba959385"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AAPL_2026-11-11.json",
+      "estado": "subido",
+      "bytes": 28483,
+      "sha256": "0701617c464bd759e500fc8a3bfa7c25fc189a90d3392d8b4a062321a9ec663e"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AAPL_2026-11-12.json",
+      "estado": "subido",
+      "bytes": 56092,
+      "sha256": "9e016f6d2c81f7714492783921efe1a4f60eb1376d3178bb41cc746122bd05cf"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AAPL_2026-11-13.json",
+      "estado": "subido",
+      "bytes": 38609,
+      "sha256": "d534cf214cc03158f6f5ccbb3091d981b419a6a158f9218a96a30e87492da37b"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AAPL_2026-11-14.json",
+      "estado": "subido",
+      "bytes": 6960,
+      "sha256": "211060544bdb984f59ed28fc94234541debe8636a7d9d48c27f57092269159a2"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AAPL_2026-11-15.json",
+      "estado": "subido",
+      "bytes": 3531,
+      "sha256": "9f134d51773efce0ffcda4ea76cfe46ac104e621faebdbcb20e57ef4ed8fb6d7"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AAPL_2026-11-16.json",
+      "estado": "subido",
+      "bytes": 31229,
+      "sha256": "9fd9214291003ccca67d6fe0b1e80289983a452f6b7809f6d44592fe7946453e"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AAPL_2026-11-17.json",
+      "estado": "subido",
+      "bytes": 34942,
+      "sha256": "e428eebe97bb703b729e168fb0b06c8f2812391149ecd22683241b0d78f95e1e"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AAPL_2026-11-18.json",
+      "estado": "subido",
+      "bytes": 36056,
+      "sha256": "0b4821532dc67fd2e2bc99e273dcb602567059e2b40968f58c1c1cc52be29cdf"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AAPL_2026-11-19.json",
+      "estado": "subido",
+      "bytes": 42675,
+      "sha256": "0bbb48d32db9920751bc5bfbe4af2edd9eb5bbd683812f7acff59f5d0caff011"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AAPL_2026-11-20.json",
+      "estado": "subido",
+      "bytes": 42553,
+      "sha256": "6849ddf33916591b6043b7b2aac0873d18ea839a016f7d07119dd69af8043b9c"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AAPL_2026-11-21.json",
+      "estado": "subido",
+      "bytes": 10302,
+      "sha256": "c2566312f59e2c48bf1b65829d38d03b68df6eca854e223bec707b3841a3955c"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AAPL_2026-11-22.json",
+      "estado": "subido",
+      "bytes": 9859,
+      "sha256": "0be866813e78e17df909f9c7b8666e08261d630e4c7a0a75f82ad8d71f9351fe"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AAPL_2026-11-23.json",
+      "estado": "subido",
+      "bytes": 36395,
+      "sha256": "5affcced5beb78587ee2186c66ebbfae8d3f69f92da9561f77676cd8a535c8b0"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AAPL_2026-11-24.json",
+      "estado": "subido",
+      "bytes": 32236,
+      "sha256": "ea3971800955be42884f2311ea046d72dce38809fd03ad3392db3fcf0ab0efc7"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AAPL_2026-11-25.json",
+      "estado": "subido",
+      "bytes": 28776,
+      "sha256": "d9e51d24ecc58f1339988f8827f45d7574a5cc9291bfce15095b7951c3c2f7b8"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AMD_2026-10-27.json",
+      "estado": "subido",
+      "bytes": 30697,
+      "sha256": "15369a1f1058c31a54bc568d020f82bbdf38af7764e9f8ebc44f8d779b44e8f1"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AMD_2026-10-28.json",
+      "estado": "subido",
+      "bytes": 21634,
+      "sha256": "df5c39100fe9e79fb8f970e414e3506659d1f14fe3fb6f6d666cd6b6e6966822"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AMD_2026-10-29.json",
+      "estado": "subido",
+      "bytes": 18940,
+      "sha256": "f1984461f4186dc5e2ddf2f7e2a152738d13e38cbe2f30046c8504f615c8cd89"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AMD_2026-10-30.json",
+      "estado": "subido",
+      "bytes": 33767,
+      "sha256": "88aaa26fa42cd2b57f12b88b515f96cc999fec16df13a5dd1a2b71652af69bbe"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AMD_2026-10-31.json",
+      "estado": "subido",
+      "bytes": 5242,
+      "sha256": "cd5eadd7cdeed2103648b01ca3f933499e99f0594716d497da660df5ed431ff0"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AMD_2026-11-01.json",
+      "estado": "subido",
+      "bytes": 7048,
+      "sha256": "9105f75837bb53e5136d17064230e8dbdb88356d351452d0254dc6f23838e45e"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AMD_2026-11-02.json",
+      "estado": "subido",
+      "bytes": 42402,
+      "sha256": "f54bae61239acab75885a294582e9e5ad25664b45a32fe216c85632f78051a2b"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AMD_2026-11-03.json",
+      "estado": "subido",
+      "bytes": 72731,
+      "sha256": "1f0a51979e6d785ba77a195fc0aa7419c3bf2ca70c8e0beecf670def7fa04756"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AMD_2026-11-04.json",
+      "estado": "subido",
+      "bytes": 79758,
+      "sha256": "ac0e2d7e3fd81b9fa9eb9979d6a5afc5b1998aafc6a0749c5ac5bcbea2521966"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AMD_2026-11-05.json",
+      "estado": "subido",
+      "bytes": 51844,
+      "sha256": "4cf062421145403eca7094ce5ca10f9b51fece3ef0ac327b9a9c3aa30938e559"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AMD_2026-11-06.json",
+      "estado": "subido",
+      "bytes": 55070,
+      "sha256": "8ee90fd4e31182fbdc551e54afad2ade1ba6b81bb22630b445aba7724d46721e"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AMD_2026-11-07.json",
+      "estado": "subido",
+      "bytes": 10966,
+      "sha256": "1c18560f070097548f6d76e98a6580bbbd5bd4bf38afee57e8a55c8878edf1b5"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AMD_2026-11-08.json",
+      "estado": "subido",
+      "bytes": 7573,
+      "sha256": "7733ad03924dbd208dae2248db065bfc59f7ac84f8c5bc31f625a6e6bb14f092"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AMD_2026-11-09.json",
+      "estado": "subido",
+      "bytes": 45873,
+      "sha256": "18bfec582ab54c68d25ba2b8d42cbe1164dc14e697b304d87d965cdfd5b58a8a"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AMD_2026-11-10.json",
+      "estado": "subido",
+      "bytes": 52410,
+      "sha256": "ea2d56d220fc609ea724b469ad8375ba867b45164852708797f3e0e974319dbb"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AMD_2026-11-11.json",
+      "estado": "subido",
+      "bytes": 45528,
+      "sha256": "82a29f9e51a818326eba4a1c8f5c7eff39387aeeb6033e7d40ee8ad62f40f2c4"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AMD_2026-11-12.json",
+      "estado": "subido",
+      "bytes": 76643,
+      "sha256": "98aab7fafae1b0b281e394b2b3afc400a9784f738205d3e6ab0651c8344d63f9"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AMD_2026-11-13.json",
+      "estado": "subido",
+      "bytes": 56939,
+      "sha256": "12fa72560da1dca41fe3ecb08a2ccf1038fe55aa9c83acf4497092cb06c0b62e"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AMD_2026-11-14.json",
+      "estado": "subido",
+      "bytes": 6458,
+      "sha256": "9a401416b82320f29f744f525f9b16f1cc16e184c7f5aa86b94bd0073a1623f1"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AMD_2026-11-15.json",
+      "estado": "subido",
+      "bytes": 6218,
+      "sha256": "3aa814ab73e7e2dba34afe7d51ea709eba26f54c15b3e2d00354a7ae168d548a"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AMD_2026-11-16.json",
+      "estado": "subido",
+      "bytes": 42061,
+      "sha256": "c143a3e23112c6f3696ab3e0bb2f43ebd0f15d88b65888a7adeca20c0cc176a8"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AMD_2026-11-17.json",
+      "estado": "subido",
+      "bytes": 50710,
+      "sha256": "678e13a0dc13650b581d345ae17bf813ab0ca76e6bef9bf460e2a02c24ffc8ea"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AMD_2026-11-18.json",
+      "estado": "subido",
+      "bytes": 59202,
+      "sha256": "6ce6da2af44c4b566de3f5639ec8c0e104b969fb16c80db57a3f4e9c08c45301"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AMD_2026-11-19.json",
+      "estado": "subido",
+      "bytes": 66619,
+      "sha256": "889602569db4c2847dbf8a38ad9246ba47f4547b7a3d28a83fecd9a971e04590"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AMD_2026-11-20.json",
+      "estado": "subido",
+      "bytes": 59103,
+      "sha256": "03505ba430f778319f29527e262f2efc6c9fc488a4a0107968501500307799a0"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AMD_2026-11-21.json",
+      "estado": "subido",
+      "bytes": 11081,
+      "sha256": "d15ac00d1ab7abac71194e56d7f7ab82ec1aee51880ad7d467a7cb400589e671"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AMD_2026-11-22.json",
+      "estado": "subido",
+      "bytes": 11312,
+      "sha256": "635410645534fd50b12bf60123c4d4dc739595074df75cacd17fce99cc839081"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AMD_2026-11-23.json",
+      "estado": "subido",
+      "bytes": 53062,
+      "sha256": "48983b8395751d69b34e4df6fcb9723ef815e6283d5cf72a59073b3de9653ddb"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AMD_2026-11-24.json",
+      "estado": "subido",
+      "bytes": 67367,
+      "sha256": "408a7261d2e5741d75cbbbb3eb32ff052fe7b67d7e34764f2f3bacb5302229c1"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AMD_2026-11-25.json",
+      "estado": "subido",
+      "bytes": 39536,
+      "sha256": "8c1174a1bd565f718c8c130f37a75402a38f4fe6276150508915ba0767443505"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/NVDA_2026-10-27.json",
+      "estado": "subido",
+      "bytes": 106103,
+      "sha256": "a771aeb637a171bf9a06e58bb0816df469934bcec8f614292a110fb372b69205"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/NVDA_2026-10-28.json",
+      "estado": "subido",
+      "bytes": 96759,
+      "sha256": "8e5130851936ed3fd159c4d2652cddd19e2998d5a3d9d277506b3d9306063b5f"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/NVDA_2026-10-29.json",
+      "estado": "subido",
+      "bytes": 99309,
+      "sha256": "a448338912fe7a4fdf6bece6368155575cbb9793db4f5edef50b0ab1fa2b88d0"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/NVDA_2026-10-30.json",
+      "estado": "subido",
+      "bytes": 97106,
+      "sha256": "059e938ac3c8f41e330e8e768d23fd39da22808932d77fb9ec80282b47053882"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/NVDA_2026-10-31.json",
+      "estado": "subido",
+      "bytes": 54758,
+      "sha256": "22311979531aa96f6e38c7ff2c640b99043f2cc884205267d609f22bebb47384"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/NVDA_2026-11-01.json",
+      "estado": "subido",
+      "bytes": 58901,
+      "sha256": "76dca3c3efef6df3c22300e33b544a8c9d1340259369467bee5c2d0dcee307a7"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/NVDA_2026-11-02.json",
+      "estado": "subido",
+      "bytes": 100459,
+      "sha256": "1e4e0cae78690d412cb99f8b6006e8b72fdcd71af814e61e535a6e2bd3df9f3c"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/NVDA_2026-11-03.json",
+      "estado": "subido",
+      "bytes": 101277,
+      "sha256": "997fbbc8af7eac98408cf4e4368a8c9a36bf671037b30d00e3f43e01b17aa503"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/NVDA_2026-11-04.json",
+      "estado": "subido",
+      "bytes": 102837,
+      "sha256": "74073fba970164842d0eb31e42fd78019e7e1ff99ae9949cb5b538512d354b28"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/NVDA_2026-11-05.json",
+      "estado": "subido",
+      "bytes": 108074,
+      "sha256": "7a929cbdc0fb71ac4125072dffed56c38a30218c7bfd7df29242ada7d3e3d005"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/NVDA_2026-11-06.json",
+      "estado": "subido",
+      "bytes": 126248,
+      "sha256": "918dede6a11a4f6da7fe655b83f3b3d0b01aa584d2678833510fa17bc1afd7bd"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/NVDA_2026-11-07.json",
+      "estado": "subido",
+      "bytes": 65193,
+      "sha256": "b271b5629e8f8ec4caad039398baf14969af7256e202df9cc014a154e1a49ca3"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/NVDA_2026-11-08.json",
+      "estado": "subido",
+      "bytes": 61845,
+      "sha256": "fe2d5db68acc407510bcf60e1ffe06236ae0eb9ed04917eaf8fb65c4a90cac3a"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/NVDA_2026-11-09.json",
+      "estado": "subido",
+      "bytes": 134057,
+      "sha256": "78680d5504ca26a5596d76bfb1fcb4df1e5ab8f3f48ea7eca53f69c717691347"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/NVDA_2026-11-10.json",
+      "estado": "subido",
+      "bytes": 128844,
+      "sha256": "bde50f4fe5c53ed806dd1d8f5749cec563327bed7a3239267a6486ffc7da8e05"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/NVDA_2026-11-11.json",
+      "estado": "subido",
+      "bytes": 133265,
+      "sha256": "f2d9c81aa060b297fa5fa97afa54f2443f8b7d0d3d6ef651c426f4434cd03761"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/NVDA_2026-11-12.json",
+      "estado": "subido",
+      "bytes": 136012,
+      "sha256": "168a0e3e36cbc93ed268a25206d6f8a54631d84c7396022f7e1f5e89bf229eab"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/NVDA_2026-11-13.json",
+      "estado": "subido",
+      "bytes": 139313,
+      "sha256": "bcc6771698575e9f4536e9c806ab6ebd811c162f55d96fa7679d88315582d408"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/NVDA_2026-11-14.json",
+      "estado": "subido",
+      "bytes": 73758,
+      "sha256": "bdb971c436d4d2d9d923ec87eba42f2ed32de583b5f1f32819a19683c9caeda3"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/NVDA_2026-11-15.json",
+      "estado": "subido",
+      "bytes": 77543,
+      "sha256": "1c2e94694213ffcc489c9b8bd2b0612d0eec13e509049e811c371b00989fc10d"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/NVDA_2026-11-16.json",
+      "estado": "subido",
+      "bytes": 140610,
+      "sha256": "c4173c5045cebc51c1584e3360d3c6bbff46cc5ced2183b2a9067a28c3fba83f"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/NVDA_2026-11-17.json",
+      "estado": "subido",
+      "bytes": 135828,
+      "sha256": "41efff1592793d31d9cce99c8449efad526bce42c7439dbe9fc0b066e1f9fdaf"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/NVDA_2026-11-18.json",
+      "estado": "subido",
+      "bytes": 133844,
+      "sha256": "8fd4f09070e4082043dccb67c4a8ef5f42685f7887b55e396857d288768886f7"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/NVDA_2026-11-19.json",
+      "estado": "subido",
+      "bytes": 135343,
+      "sha256": "c19d1de9b457f9494d4df4488a386b63f510588e08d0bcfd1aa9a487487afdff"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/NVDA_2026-11-20.json",
+      "estado": "subido",
+      "bytes": 136566,
+      "sha256": "3ad17cbdf28899b8546c6347ddbafa90dd6fcf5500d9585bfa93c1306b74c7e1"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/NVDA_2026-11-21.json",
+      "estado": "subido",
+      "bytes": 83193,
+      "sha256": "432e7f7a9d8bca64fbb2391bd6ae4af8244dd1a8c2678ea8c22cb1e37533a053"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/NVDA_2026-11-22.json",
+      "estado": "subido",
+      "bytes": 79092,
+      "sha256": "ac1af99c2d14bad7047c8ec4394ecea95be7ae4102a1f48a7e63414e092c738d"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/NVDA_2026-11-23.json",
+      "estado": "subido",
+      "bytes": 137082,
+      "sha256": "de0ae99172dd0b2500b471b5f03bd22eb59d8d3ae316611fc47d4b0b09cb84d6"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/NVDA_2026-11-24.json",
+      "estado": "subido",
+      "bytes": 141349,
+      "sha256": "7c62719589ac47cc920f88512c075fc23b1ca117ef821d5a3798760b5651f7cd"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/NVDA_2026-11-25.json",
+      "estado": "subido",
+      "bytes": 137615,
+      "sha256": "570146d88e72849540907b1029d8bd448154564d9515ea978547adc111a11677"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/PLTR_2026-10-27.json",
+      "estado": "subido",
+      "bytes": 10217,
+      "sha256": "e889a2ef28b892725d313815deb859c1d02b52de1aed64eb5da91dacba897c65"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/PLTR_2026-10-28.json",
+      "estado": "subido",
+      "bytes": 13046,
+      "sha256": "41173d17d1e2f6b27f73d923923b7b35f68743eb8109abaf6b0214147c59552a"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/PLTR_2026-10-29.json",
+      "estado": "subido",
+      "bytes": 10672,
+      "sha256": "091cc3755bdbfe003ef4af8413dd1ed366a5ae8f5e4b2178c14701c0b6f558d8"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/PLTR_2026-10-30.json",
+      "estado": "subido",
+      "bytes": 8038,
+      "sha256": "229d0b72d53e97456131be6d95230daf15a3a2ffa2bdc24c7ee0520d1251f78a"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/PLTR_2026-10-31.json",
+      "estado": "subido",
+      "bytes": 4118,
+      "sha256": "44e77f13c187b5446cf6ce421c21fa02c33dc7812430c861838a573dd45a233b"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/PLTR_2026-11-01.json",
+      "estado": "subido",
+      "bytes": 12731,
+      "sha256": "ba48eb2d0c3f85bbbbe00067606cec1aa163f7bab29e90c4991e12c7f66f8481"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/PLTR_2026-11-02.json",
+      "estado": "subido",
+      "bytes": 46411,
+      "sha256": "4bfca94b555be0bb559e716cad9ffdf21fcc57e0155413c545f10b3c68a142f4"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/PLTR_2026-11-03.json",
+      "estado": "subido",
+      "bytes": 68405,
+      "sha256": "5092f8ea570baac7a061553ddc95aa3c93fbd14127d96752066c9f13dada411e"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/PLTR_2026-11-04.json",
+      "estado": "subido",
+      "bytes": 23961,
+      "sha256": "e17c1ebd23a47ff5b8a01ebc24a57faca644df9beed952550a48e2859086a247"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/PLTR_2026-11-05.json",
+      "estado": "subido",
+      "bytes": 17555,
+      "sha256": "b62803e7c7cd7cc9230d4c76dcd041bf1f76712685389559a856d8a36a1bbc0b"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/PLTR_2026-11-06.json",
+      "estado": "subido",
+      "bytes": 15446,
+      "sha256": "bfb97dec7d418b9be515e1a898eabffb5dfa123f5abe38a0c86101e38a79f881"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/PLTR_2026-11-07.json",
+      "estado": "subido",
+      "bytes": 4652,
+      "sha256": "beb0428cbe89a0135947433077f5b3a67b9c1ca901c26ba6710c0c39c2d4666c"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/PLTR_2026-11-08.json",
+      "estado": "subido",
+      "bytes": 3820,
+      "sha256": "bf53439623c6e25fb3098be107d89c8922d5d58cf63083c5fa81face5f814bdc"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/PLTR_2026-11-09.json",
+      "estado": "subido",
+      "bytes": 8816,
+      "sha256": "6e071fdfad10c17db50ecb241579dace9dd88a6dff340cc467e2397ce0c6b8a8"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/PLTR_2026-11-10.json",
+      "estado": "subido",
+      "bytes": 8948,
+      "sha256": "6834fc023b2a42fb844dcf54a5f4a499a4a07fc8ecd57f53a496bbe3b6914266"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/PLTR_2026-11-11.json",
+      "estado": "subido",
+      "bytes": 8846,
+      "sha256": "d3fbeeca06610c6b83f219e81e6b7680efdc36c7504f76fc279efb3a0184edc3"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/PLTR_2026-11-12.json",
+      "estado": "subido",
+      "bytes": 14736,
+      "sha256": "ab148ff343271f287db98a32ad7c9221046b7d22daa08a965d42460ce8b9c1e9"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/PLTR_2026-11-13.json",
+      "estado": "subido",
+      "bytes": 7228,
+      "sha256": "62eb75c04d4f5cb8f70b9c1c749a1987b303e0ea824ac172434c6febe054c055"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/PLTR_2026-11-14.json",
+      "estado": "subido",
+      "bytes": 1339,
+      "sha256": "f5fe0c0d406ecffac01fac43592acbaa5c5c52b087805fdbf74c4bde8a7d453b"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/PLTR_2026-11-15.json",
+      "estado": "subido",
+      "bytes": 1685,
+      "sha256": "8a608807839c1cd4a731f2680b8a11f1ddc1c5d0c83cbd4f8f94d84368328c7f"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/PLTR_2026-11-16.json",
+      "estado": "subido",
+      "bytes": 17036,
+      "sha256": "cd99c29bc6c6bf1c8ae387b9db9ddb29a897837caa5b039c28983fcaa39dc078"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/PLTR_2026-11-17.json",
+      "estado": "subido",
+      "bytes": 12370,
+      "sha256": "32b83b70d2282edcc06674c5367613706eec30e0e916227cbf8a72150a197079"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/PLTR_2026-11-18.json",
+      "estado": "subido",
+      "bytes": 10147,
+      "sha256": "ab9c0ceb51202a9260ec489cd43f30d8340e3a97f144e6f80594358075a3f0ef"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/PLTR_2026-11-19.json",
+      "estado": "subido",
+      "bytes": 9516,
+      "sha256": "944298cf0b7e18dc40a18a8dd893126ba80bf041170608e91d4ea553c54047e6"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/PLTR_2026-11-20.json",
+      "estado": "subido",
+      "bytes": 5862,
+      "sha256": "09b51f2993065668822e0622f952af34173e097f016f115b0fae3ad352f53f5d"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/PLTR_2026-11-21.json",
+      "estado": "subido",
+      "bytes": 2516,
+      "sha256": "ab185353e2f7f297a80b0f1c4630f504394a43babe92a530aebe536bbf87a7cc"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/PLTR_2026-11-22.json",
+      "estado": "subido",
+      "bytes": 3518,
+      "sha256": "77b7a97586b82882d27d7287d4daa4ed9572308e743115d1dec6fb0ae38feefb"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/PLTR_2026-11-23.json",
+      "estado": "subido",
+      "bytes": 9482,
+      "sha256": "7ae7d307ed925447547f7190989a80ee289c34e3bf3996c0fed8da4e6d34be22"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/PLTR_2026-11-24.json",
+      "estado": "subido",
+      "bytes": 12925,
+      "sha256": "1e245ad36043630f0942d497328735a876a30d6cf2b27d9889cda0b7b03344c9"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/PLTR_2026-11-25.json",
+      "estado": "subido",
+      "bytes": 13929,
+      "sha256": "6164ca591bf518f54921901952ffc434336e5b13179f9d3a946a54a2776e48bd"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/QQQ_2026-10-27.json",
+      "estado": "subido",
+      "bytes": 18859,
+      "sha256": "58c35f0595798459d6ed8cb3fb0e3a4718fa5462397f03bcf750f48a922f98e6"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/QQQ_2026-10-28.json",
+      "estado": "subido",
+      "bytes": 18586,
+      "sha256": "f35fb67b7ba6be6bfaeb998552666fae451bb4b5f26dec0a77ee3bc6435d8110"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/QQQ_2026-10-29.json",
+      "estado": "subido",
+      "bytes": 19959,
+      "sha256": "1e7c07ab2a9c2f55c2670d0570d5ba12ef10893fde463d90caa74a62a9870c49"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/QQQ_2026-10-30.json",
+      "estado": "subido",
+      "bytes": 20925,
+      "sha256": "1150b039bf077c3fffb5dcbe5f7e2493c9b19919552a07af9b3ec97230eecd00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/QQQ_2026-10-31.json",
+      "estado": "subido",
+      "bytes": 5453,
+      "sha256": "e2b577128759398a78b8dc1e65721bbb1895d908060ec2e211e896a97750e730"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/QQQ_2026-11-01.json",
+      "estado": "subido",
+      "bytes": 5412,
+      "sha256": "a6fbe0500846f652e29bad3fb02233be0195ff60d335aaeba7eefcfe32bdd319"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/QQQ_2026-11-02.json",
+      "estado": "subido",
+      "bytes": 23519,
+      "sha256": "2fc3368bdec84a6cef10c93e86460edebdccafbb2a319ced0a73e270188efaae"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/QQQ_2026-11-03.json",
+      "estado": "subido",
+      "bytes": 34898,
+      "sha256": "ad41e22e7d9e9d8a8428f637d9b005376cc1c2cb447c7001198e34c2dff62c45"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/QQQ_2026-11-04.json",
+      "estado": "subido",
+      "bytes": 25858,
+      "sha256": "368a82b3701ebd3591a4f5f3084759591f7826e6db9617130f5d2f7f5b9f8644"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/QQQ_2026-11-05.json",
+      "estado": "subido",
+      "bytes": 29745,
+      "sha256": "67cda71d3e69bab91d579c5a975cb97eb8a17774db175f5b767f50d36873cede"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/QQQ_2026-11-06.json",
+      "estado": "subido",
+      "bytes": 40912,
+      "sha256": "e3edaa1bd72220106aeb82bd88f1361fcaa2ccbe520fcfe36155b8653002d63b"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/QQQ_2026-11-07.json",
+      "estado": "subido",
+      "bytes": 13805,
+      "sha256": "6abeed017790b84eddb4555e4a1b43320346545688d0ae940fa5c97cfd89a3c3"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/QQQ_2026-11-08.json",
+      "estado": "subido",
+      "bytes": 5381,
+      "sha256": "94a87b30c23882a4d248ba0f416d8502a1a9630f088a9c7615115cd5944efef1"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/QQQ_2026-11-09.json",
+      "estado": "subido",
+      "bytes": 31262,
+      "sha256": "cb47b68411e3fbf502dd78bfdf534d1526a07d0347e342144228b2e4331e9e5e"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/QQQ_2026-11-10.json",
+      "estado": "subido",
+      "bytes": 31326,
+      "sha256": "c2f4c3bc24394427af8f15c3ef96a23f76fb6612267500a53f7a41612d4de9c9"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/QQQ_2026-11-11.json",
+      "estado": "subido",
+      "bytes": 24855,
+      "sha256": "594dda2858f348eb6603548b18b5e5e4b85714c4625bcacb6fbe082f40fc4af0"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/QQQ_2026-11-12.json",
+      "estado": "subido",
+      "bytes": 33671,
+      "sha256": "337f4e941e8920573bc8d97e18f87d8198d7a620af27570e3644a752f1aec76f"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/QQQ_2026-11-13.json",
+      "estado": "subido",
+      "bytes": 13951,
+      "sha256": "e0b7585f94dbed66d9a10397cffd65230a9eb2f490ef133453d71fdd4e37abbe"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/QQQ_2026-11-14.json",
+      "estado": "subido",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/QQQ_2026-11-15.json",
+      "estado": "subido",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/QQQ_2026-11-16.json",
+      "estado": "subido",
+      "bytes": 16616,
+      "sha256": "4be10ed43ec29439dfbfc215613242fa8c87839a7fdfe8e3df0b5a9be47354ee"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/QQQ_2026-11-17.json",
+      "estado": "subido",
+      "bytes": 21406,
+      "sha256": "5bb83b44d12ab56a463e581c5e9d2100dd47dfaa09e96c855a470b84eeac16a8"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/QQQ_2026-11-18.json",
+      "estado": "subido",
+      "bytes": 19815,
+      "sha256": "e957023ac6ada4c21908cdbdebcdb1e134dd09a89a63c177e82d6aedb49edd7e"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/QQQ_2026-11-19.json",
+      "estado": "subido",
+      "bytes": 28373,
+      "sha256": "6e4cb8d3aa406f2c6bbbdd593b414158ea2aace3d57d13ffcd6522a21f5c032b"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/QQQ_2026-11-20.json",
+      "estado": "subido",
+      "bytes": 26366,
+      "sha256": "c1280a14a47283c5380f7ea0a667bf396c274c6cd0900ce4c52ed53d4c388ef9"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/QQQ_2026-11-21.json",
+      "estado": "subido",
+      "bytes": 8980,
+      "sha256": "5eab6824ba0fe9004129fd6847cb650f7f8da664f9e575d8b944618c206fca93"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/QQQ_2026-11-22.json",
+      "estado": "subido",
+      "bytes": 4549,
+      "sha256": "93fac5c79aff2ae558b501f88f45aa358877ac81b675edd1e1c7e03f1f539cf6"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/QQQ_2026-11-23.json",
+      "estado": "subido",
+      "bytes": 31922,
+      "sha256": "9047287ec888743bf99e9b330f44dbd81eca43137246cb8fea815976d13c3418"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/QQQ_2026-11-24.json",
+      "estado": "subido",
+      "bytes": 28830,
+      "sha256": "174678b389ad0bf6c40d36432b9229fd1a7f422dd89c173d82992869b0751618"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/QQQ_2026-11-25.json",
+      "estado": "subido",
+      "bytes": 31040,
+      "sha256": "87fc4d08ba8bc8a24d7f1a6d8ec6de6fcd32b26d49ad0da8755008823026b436"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/SMH_2026-10-27.json",
+      "estado": "subido",
+      "bytes": 4188,
+      "sha256": "c6a940810c09a661e4321d38fe4d5e6337ffc4f1b6c8a520f56be24a88ed6872"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/SMH_2026-10-28.json",
+      "estado": "subido",
+      "bytes": 3232,
+      "sha256": "f75aee6ed37d8ec30f0ef41f55a8d9f090a7e3c2365f97f991a8e0878cb3ebbb"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/SMH_2026-10-29.json",
+      "estado": "subido",
+      "bytes": 2300,
+      "sha256": "d2d2524011ed7ff93f1a1840659f6ea08caeb2e412f9f8ba03f832719456cc1f"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/SMH_2026-10-30.json",
+      "estado": "subido",
+      "bytes": 6335,
+      "sha256": "172252b12b02724acc8ac1144772ce07e284f6ceb4329d5779d879642ae9edee"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/SMH_2026-10-31.json",
+      "estado": "subido",
+      "bytes": 1510,
+      "sha256": "6c8ffe945b3aca4d1a36ecad19d6f2a63aa7d4f04fcfea485d7156e6d9b35f42"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/SMH_2026-11-01.json",
+      "estado": "subido",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/SMH_2026-11-02.json",
+      "estado": "subido",
+      "bytes": 4310,
+      "sha256": "2c9f05fe7ff744e43a530f84ea3cbdf4142fb295e386beef0c3cfdcbfb596cd6"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/SMH_2026-11-03.json",
+      "estado": "subido",
+      "bytes": 7673,
+      "sha256": "20f7ecfffa432195c52f6c12ebe30dec21de1ddf4e1b6300686158ffa04031dc"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/SMH_2026-11-04.json",
+      "estado": "subido",
+      "bytes": 6177,
+      "sha256": "19f6e54d475b7a3c7195da76d5c39324da2318680bd508f6bd640ddffe2040b5"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/SMH_2026-11-05.json",
+      "estado": "subido",
+      "bytes": 9379,
+      "sha256": "18d71f12ea483b049e3696774c6ae2eb1bb572e1d91c3ac695e3ea102f28c851"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/SMH_2026-11-06.json",
+      "estado": "subido",
+      "bytes": 13990,
+      "sha256": "c9b5059ea637a1e73c8a5b83e5c171996f4ca04c84531c8eafe82dfeac80a93a"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/SMH_2026-11-07.json",
+      "estado": "subido",
+      "bytes": 3975,
+      "sha256": "3e5ef72785c8a7f828539691252010a26ea706344d23d5e418b78feefd3991fd"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/SMH_2026-11-08.json",
+      "estado": "subido",
+      "bytes": 1671,
+      "sha256": "d6087e5c1edc36f347bb24a590cef5555399b3b3a9a76778dd3d41fc19b71d06"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/SMH_2026-11-09.json",
+      "estado": "subido",
+      "bytes": 8652,
+      "sha256": "bb024105409d332531880d111ac7c8e5a69c60a6f1124815be60f48cb9f98d15"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/SMH_2026-11-10.json",
+      "estado": "subido",
+      "bytes": 6132,
+      "sha256": "0c64d3a463be52dcb5d586e6c7a323958f8038636b5c167bdaebc6e24cc8993b"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/SMH_2026-11-11.json",
+      "estado": "subido",
+      "bytes": 4786,
+      "sha256": "897d37c4ac3d8168f905ec84661758b5c16a501d4a8f45e638a652c0d716cbe8"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/SMH_2026-11-12.json",
+      "estado": "subido",
+      "bytes": 8665,
+      "sha256": "034a860a12a64d9c7ea51ed388db58cf2f8e53dd50043de92fce1435402db759"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/SMH_2026-11-13.json",
+      "estado": "subido",
+      "bytes": 4943,
+      "sha256": "7af48a5e38f88dbc28a342a0de010facace0a9289acca07289ddef5ca8622ed7"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/SMH_2026-11-14.json",
+      "estado": "subido",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/SMH_2026-11-15.json",
+      "estado": "subido",
+      "bytes": 987,
+      "sha256": "82cfb5995c4db62d47fc67384264ebcc72e6ba50c3332c1eaa8992b3481f127a"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/SMH_2026-11-16.json",
+      "estado": "subido",
+      "bytes": 6142,
+      "sha256": "4cf7fe6e222da26d546387ba5d5973ceaa58a91708704ebfd8443c784a6a72ae"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/SMH_2026-11-17.json",
+      "estado": "subido",
+      "bytes": 9943,
+      "sha256": "05b92489ebdd69930cdac71391e782cf0a52dda15bafddc06d98b51cc904d370"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/SMH_2026-11-18.json",
+      "estado": "subido",
+      "bytes": 8392,
+      "sha256": "aa51ac789d963c663f6a4f9b01a0c7756270faf5edb397ad6879e347755787e6"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/SMH_2026-11-19.json",
+      "estado": "subido",
+      "bytes": 10348,
+      "sha256": "d8d8c982a742ff644ee274ac58ac19828834216395c4a2011bc0a16a01c321af"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/SMH_2026-11-20.json",
+      "estado": "subido",
+      "bytes": 8655,
+      "sha256": "0c1c834049fffd1217fdead996ebd54aa88f6d8444bafabada7e7f0a49ef689a"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/SMH_2026-11-21.json",
+      "estado": "subido",
+      "bytes": 2806,
+      "sha256": "c1806a9c61c735bba438e250f050cda07864fe6aff88f8b8ae2b3323b8ee5f10"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/SMH_2026-11-22.json",
+      "estado": "subido",
+      "bytes": 757,
+      "sha256": "772ab3626800645753f2b5f163dd89ee486a10f44bbc91ef1403714e3f22652c"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/SMH_2026-11-23.json",
+      "estado": "subido",
+      "bytes": 13581,
+      "sha256": "bee8cbd1207efc9d95231de41050b25586cc657ffc294648b7a80bebcc917fbd"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/SMH_2026-11-24.json",
+      "estado": "subido",
+      "bytes": 11490,
+      "sha256": "138771387d67bd06eb6f2fa5d6dd2bd229a095903c25998d0ebd53f9afd488f5"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/SMH_2026-11-25.json",
+      "estado": "subido",
+      "bytes": 10823,
+      "sha256": "d52494be5e89419933591d645666df4a8fe4cf7c83361a60df4a6317dd703501"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/TSLA_2026-10-27.json",
+      "estado": "subido",
+      "bytes": 40239,
+      "sha256": "db6f3326442f8d89cd671f303dc664ad05e5b8dd7c417679293de47b916ec2df"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/TSLA_2026-10-28.json",
+      "estado": "subido",
+      "bytes": 33385,
+      "sha256": "1a9d3fa94819ae443b8cbd440b8a807941aa2b26f0f58f462b73a7e1244bfa27"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/TSLA_2026-10-29.json",
+      "estado": "subido",
+      "bytes": 25271,
+      "sha256": "ec85520222e078b0f739fb4f774a06756fdf24250e27bdfcf10c2e519a262ad6"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/TSLA_2026-10-30.json",
+      "estado": "subido",
+      "bytes": 28275,
+      "sha256": "61a404f6873e6a6f0ff6e31a5f1259db8a7481b3e9bcb262aeb4059efbd926d5"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/TSLA_2026-10-31.json",
+      "estado": "subido",
+      "bytes": 5890,
+      "sha256": "cb11831327972b15c75002f53460e67e5dfcd0e1be0d40a63537de387e515831"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/TSLA_2026-11-01.json",
+      "estado": "subido",
+      "bytes": 11687,
+      "sha256": "6f2da6d2ce8a901b3317360985c51af95f1c19a0afc41eaa2cff1fc29d8fdcd7"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/TSLA_2026-11-02.json",
+      "estado": "subido",
+      "bytes": 37947,
+      "sha256": "392c8d708a0ba1cc3adb9d66f8950cb019f1e2661771018bdc491f9b1569e5fe"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/TSLA_2026-11-03.json",
+      "estado": "subido",
+      "bytes": 26090,
+      "sha256": "e147665f14ceb1f80fbf7da78e4fae14a5006ff331f186a817c19b70c2539ee5"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/TSLA_2026-11-04.json",
+      "estado": "subido",
+      "bytes": 64134,
+      "sha256": "11d521c2c2fdbf645c3e36f0b129f7adb74c2e14e5596703e42549d6514e12e4"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/TSLA_2026-11-05.json",
+      "estado": "subido",
+      "bytes": 39148,
+      "sha256": "a4aef8b70384ce920a50235c87e7939e4c2c34c6df204cfe8e0b5b041c6cced4"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/TSLA_2026-11-06.json",
+      "estado": "subido",
+      "bytes": 57482,
+      "sha256": "7c33c81d5edc6d05061391befae5404b7e7d6aefce658d3a38f3153355c77088"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/TSLA_2026-11-07.json",
+      "estado": "subido",
+      "bytes": 15821,
+      "sha256": "8c07b7cf72ce0c0dd54b637c0ac610065cbf6a60a16ccf65c3eceaad64d5494e"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/TSLA_2026-11-08.json",
+      "estado": "subido",
+      "bytes": 9336,
+      "sha256": "5dec547e7ebbe098b8a4ffd75965cf34c79b3907cce986b40aef655535c9225a"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/TSLA_2026-11-09.json",
+      "estado": "subido",
+      "bytes": 39870,
+      "sha256": "d73b335d89d3d32c89706aaadfb4615985929865d833167dd06151abd3ae1677"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/TSLA_2026-11-10.json",
+      "estado": "subido",
+      "bytes": 22353,
+      "sha256": "e2e09112f17cf9da765e56bd36907f395d3181f81370f5631c4ad9b13187224a"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/TSLA_2026-11-11.json",
+      "estado": "subido",
+      "bytes": 27663,
+      "sha256": "560d5e6a5f4ca2efec5d2d1409d1c50aaa99d672715d2bf416c8b4787d18d320"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/TSLA_2026-11-12.json",
+      "estado": "subido",
+      "bytes": 39435,
+      "sha256": "ec7f48be885502e3094ee5c430e5a46d5f4d3267f05ef328984751d40d28dd8d"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/TSLA_2026-11-13.json",
+      "estado": "subido",
+      "bytes": 38380,
+      "sha256": "522d8a31a4d6c15d24b7e3b20d56dc2c2d8d517a1a69776622229e1c30cbed2f"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/TSLA_2026-11-14.json",
+      "estado": "subido",
+      "bytes": 12725,
+      "sha256": "6e166d1627b6f2c7d7b1caf813873f4a8b1827d7eb08445c8cd4d4f190469646"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/TSLA_2026-11-15.json",
+      "estado": "subido",
+      "bytes": 9353,
+      "sha256": "5f8dcc6e27c31fbbc281575a9d5c93ed72028ce4f9e058115a372422b57fbbb6"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/TSLA_2026-11-16.json",
+      "estado": "subido",
+      "bytes": 38603,
+      "sha256": "f8a13f1c720c400fb4bba0e11ac96f0ca5f11ed01c45524b115151e9865c337b"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/TSLA_2026-11-17.json",
+      "estado": "subido",
+      "bytes": 34946,
+      "sha256": "6f5e3957518c75ea83e4f63faf364203e58238af32b660096e1744683297ade4"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/TSLA_2026-11-18.json",
+      "estado": "subido",
+      "bytes": 31440,
+      "sha256": "341fddd80c9c311bac46250c39f5ea747c327d64653b6c891ac536ee55f5af19"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/TSLA_2026-11-19.json",
+      "estado": "subido",
+      "bytes": 35242,
+      "sha256": "4c41652825e1e8ec9e9dc9c462247863a18699d889aa93e8a42d65f753b120e2"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/TSLA_2026-11-20.json",
+      "estado": "subido",
+      "bytes": 29532,
+      "sha256": "0fd9afd22f34a4f25139890198f723b2a3d22b85b430df667b609780dbd38d2a"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/TSLA_2026-11-21.json",
+      "estado": "subido",
+      "bytes": 10068,
+      "sha256": "6747b3740781afe613ac62c445dbf672d12b2e2410a30c2b35f0fd51cd9311d1"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/TSLA_2026-11-22.json",
+      "estado": "subido",
+      "bytes": 7086,
+      "sha256": "7a2444f51ddac60e85c5858a169ccb5fba2ebdd48d4e1a00e14a3c9fb6421e6c"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/TSLA_2026-11-23.json",
+      "estado": "subido",
+      "bytes": 41671,
+      "sha256": "3cc8e5f4c233545eb14a6e7f240f0fb8c2554de7ac55c832d1c99ec72e0e2260"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/TSLA_2026-11-24.json",
+      "estado": "subido",
+      "bytes": 40788,
+      "sha256": "de951a49363c3dba13f3f09d0ed5c133c9af5cb05e3c86865e6262b1cb19ad0d"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/TSLA_2026-11-25.json",
+      "estado": "subido",
+      "bytes": 33128,
+      "sha256": "d6fe5da641ecbbbfdd8f34a4949b6dae819048ab5017279c3ce7aca6f22bbc89"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/manifest.json",
+      "estado": "subido",
+      "bytes": 122079,
+      "sha256": "e1451d0980ade29dc9423151c159b748e84806d799597ce935b565f02a6e1ec7"
+    },
+    {
+      "key": "raw/gdelt/20261126T163923541656Z/20261119.export.CSV.zip",
+      "estado": "subido",
+      "bytes": 8109734,
+      "sha256": "fb53082c63f74e61f06a28b48c9b88fa6b8cf07a476e604850268095b8b0c2ff"
+    },
+    {
+      "key": "raw/gdelt/20261126T163923541656Z/20261120.export.CSV.zip",
+      "estado": "subido",
+      "bytes": 7395331,
+      "sha256": "bf7918f6355320015097335265b2e01aa5e4231e6324d3ef6362db49c1841073"
+    },
+    {
+      "key": "raw/gdelt/20261126T163923541656Z/20261121.export.CSV.zip",
+      "estado": "subido",
+      "bytes": 4320866,
+      "sha256": "3b8d2f20d3a206ae01fcc8a27bdda3441fdb8c5aff480209a8c61817a61a77a6"
+    },
+    {
+      "key": "raw/gdelt/20261126T163923541656Z/20261122.export.CSV.zip",
+      "estado": "subido",
+      "bytes": 3416874,
+      "sha256": "3774bcce354c3381751de08221857d100b925196501a2744f726e23d681be3e4"
+    },
+    {
+      "key": "raw/gdelt/20261126T163923541656Z/20261123.export.CSV.zip",
+      "estado": "subido",
+      "bytes": 6242990,
+      "sha256": "9a13ba8478ce28061fe26ed646dc25c70faeeea4f9c49407f28c6b3c2050d5b9"
+    },
+    {
+      "key": "raw/gdelt/20261126T163923541656Z/20261124.export.CSV.zip",
+      "estado": "subido",
+      "bytes": 7100959,
+      "sha256": "2da6b26e15e848bd820879b26dda28c2017197cc749f41980eeb4821034d9998"
+    },
+    {
+      "key": "raw/gdelt/20261126T163923541656Z/20261125.export.CSV.zip",
+      "estado": "subido",
+      "bytes": 7351365,
+      "sha256": "5c24c7852240d889361836bfb03aa1fce44ccc8d958002b781c4c6da6cd38be5"
+    },
+    {
+      "key": "raw/gdelt/20261126T163923541656Z/manifest.json",
+      "estado": "subido",
+      "bytes": 5210,
+      "sha256": "0cb5d51bc677425dcf07062a5d2df97d12926cdeeaabd2567bdc75eb33ba5b56"
+    },
+    {
+      "key": "raw/gdelt/20261126T163923541656Z/md5sums",
+      "estado": "subido",
+      "bytes": 293116,
+      "sha256": "ef5abb162ac2522fcb9f3fa46c2202844008fa3e47beb2729a87b29fd515e5e0"
+    },
+    {
+      "key": "raw/marketaux/20261126T163735442987Z/ASML.AS_p01.json",
+      "estado": "subido",
+      "bytes": 3829,
+      "sha256": "3143436e760719ddd64d258ef85bb03d8cedf69ac570572b019c6599de225032"
+    },
+    {
+      "key": "raw/marketaux/20261126T163735442987Z/ASML.AS_p02.json",
+      "estado": "subido",
+      "bytes": 4232,
+      "sha256": "f1853dcb06def85ced46e2885079b6eb255dbff109b60b3b2889638c2b8a0ce5"
+    },
+    {
+      "key": "raw/marketaux/20261126T163735442987Z/ASML.AS_p03.json",
+      "estado": "subido",
+      "bytes": 2692,
+      "sha256": "5dabc0abe8be6e6b19aa2e8e91c26a5f79c516be1b6178042160ea0a0d878d0f"
+    },
+    {
+      "key": "raw/marketaux/20261126T163735442987Z/ITX.MC_p01.json",
+      "estado": "subido",
+      "bytes": 62,
+      "sha256": "b649a9947d23c11471559b24eb57001617b3458d3bb9dcc9320017ace2625308"
+    },
+    {
+      "key": "raw/marketaux/20261126T163735442987Z/NOVO-B.CO_p01.json",
+      "estado": "subido",
+      "bytes": 62,
+      "sha256": "b649a9947d23c11471559b24eb57001617b3458d3bb9dcc9320017ace2625308"
+    },
+    {
+      "key": "raw/marketaux/20261126T163735442987Z/RHM.DE_p01.json",
+      "estado": "subido",
+      "bytes": 2839,
+      "sha256": "2c27448b0cea10772149e9fbf773b70c2ddb2bea96f2199ccf96c65695adea30"
+    },
+    {
+      "key": "raw/marketaux/20261126T163735442987Z/SAN.MC_p01.json",
+      "estado": "subido",
+      "bytes": 2489,
+      "sha256": "f102a390c7ec23ca504068e02fbd915679dac32dd6f5a94859ce2b4ab1b7d61c"
+    },
+    {
+      "key": "raw/marketaux/20261126T163735442987Z/SAP.DE_p01.json",
+      "estado": "subido",
+      "bytes": 4467,
+      "sha256": "eb23b4d433b3b71c39424a6cef839bf507e5cb0bbbcda5bb05e1496113191e1e"
+    },
+    {
+      "key": "raw/marketaux/20261126T163735442987Z/SAP.DE_p02.json",
+      "estado": "subido",
+      "bytes": 3956,
+      "sha256": "b63399c4edb253960e1018125d1252fdf1e6385a8e1c6cbb730476fd8750cab7"
+    },
+    {
+      "key": "raw/marketaux/20261126T163735442987Z/SAP.DE_p03.json",
+      "estado": "subido",
+      "bytes": 4066,
+      "sha256": "cece5a33fcebf172bec212ad6cbb051222613448ba1a2da59f136f3ecbef7fa6"
+    },
+    {
+      "key": "raw/marketaux/20261126T163735442987Z/manifest.json",
+      "estado": "subido",
+      "bytes": 9692,
+      "sha256": "fb1bdd3881d6a7d6cf6357c2d16eaccb35cdec8454cedb9a3038e385c94647e5"
+    },
+    {
+      "key": "raw/marketaux/20261126T163817873234Z/ASML.AS_p01.json",
+      "estado": "subido",
+      "bytes": 4219,
+      "sha256": "2d0f6988b6bf5f5f8e37d8f2eb1e47f819a8e501591536157d9ae0a514176e5a"
+    },
+    {
+      "key": "raw/marketaux/20261126T163817873234Z/ASML.AS_p02.json",
+      "estado": "subido",
+      "bytes": 5016,
+      "sha256": "8c63a72c10cae55f3830935101ed6c77728e7d1c1ebe7a91285567777c3bdb89"
+    },
+    {
+      "key": "raw/marketaux/20261126T163817873234Z/ASML.AS_p03.json",
+      "estado": "subido",
+      "bytes": 4526,
+      "sha256": "88d5e5adab4035076c674c66d002a42d9b4fe68161508a99d3b7eae232db8841"
+    },
+    {
+      "key": "raw/marketaux/20261126T163817873234Z/ASML.AS_p04.json",
+      "estado": "subido",
+      "bytes": 4872,
+      "sha256": "f275e5654490cd5aa9973ffe8a788c5eca5a015d32c48d537fde4bc70924aed2"
+    },
+    {
+      "key": "raw/marketaux/20261126T163817873234Z/ITX.MC_p01.json",
+      "estado": "subido",
+      "bytes": 62,
+      "sha256": "b649a9947d23c11471559b24eb57001617b3458d3bb9dcc9320017ace2625308"
+    },
+    {
+      "key": "raw/marketaux/20261126T163817873234Z/NOVO-B.CO_p01.json",
+      "estado": "subido",
+      "bytes": 4204,
+      "sha256": "cb166563b4b1dae588d84b0f505348a8a08b93cd57eceaedd1d2f626d1d61a25"
+    },
+    {
+      "key": "raw/marketaux/20261126T163817873234Z/NOVO-B.CO_p02.json",
+      "estado": "subido",
+      "bytes": 3913,
+      "sha256": "8237b9e30b0d7cacbf8d915eecc568c0aaf9bee555bf8bf81e7d5f16471a6ef0"
+    },
+    {
+      "key": "raw/marketaux/20261126T163817873234Z/NOVO-B.CO_p03.json",
+      "estado": "subido",
+      "bytes": 4951,
+      "sha256": "455a6fb891829508c36e80effe387eb85517ed98bc2ab39f1b5275a8eb0bc573"
+    },
+    {
+      "key": "raw/marketaux/20261126T163817873234Z/NOVO-B.CO_p04.json",
+      "estado": "subido",
+      "bytes": 4336,
+      "sha256": "351337321d868c851070e6066609ebf447ee00bff7637916f38e04bd539b2cb7"
+    },
+    {
+      "key": "raw/marketaux/20261126T163817873234Z/NOVO-B.CO_p05.json",
+      "estado": "subido",
+      "bytes": 3800,
+      "sha256": "8006e54ba85a9a1cd947c44e5819528cc458fda8cf6f6ecb37d0bcf74ea0059a"
+    },
+    {
+      "key": "raw/marketaux/20261126T163817873234Z/NOVO-B.CO_p06.json",
+      "estado": "subido",
+      "bytes": 4387,
+      "sha256": "a9bbd7a1a8536c6d2da006f0c7740d073b0b7362530019b9e418461b045db179"
+    },
+    {
+      "key": "raw/marketaux/20261126T163817873234Z/NOVO-B.CO_p07.json",
+      "estado": "subido",
+      "bytes": 2744,
+      "sha256": "f1d1e633846a20c94313d53bb047f343d8fa4acb10298948ce53ce51ca27c90e"
+    },
+    {
+      "key": "raw/marketaux/20261126T163817873234Z/RHM.DE_p01.json",
+      "estado": "subido",
+      "bytes": 3896,
+      "sha256": "cbf7fd11ae0cdd1a27b3c365ed90039b1bf4264a4f41389e53b369d496cfbde3"
+    },
+    {
+      "key": "raw/marketaux/20261126T163817873234Z/SAN.MC_p01.json",
+      "estado": "subido",
+      "bytes": 3215,
+      "sha256": "d88add686ca90e08f5bff64bb19a460c3fb86b5f69240fb80b1dae6be4428c50"
+    },
+    {
+      "key": "raw/marketaux/20261126T163817873234Z/SAP.DE_p01.json",
+      "estado": "subido",
+      "bytes": 6060,
+      "sha256": "e40ffc916b33a58f8b9663872ba49d03bbbc7f31fbca76d922bb64829d37faf9"
+    },
+    {
+      "key": "raw/marketaux/20261126T163817873234Z/SAP.DE_p02.json",
+      "estado": "subido",
+      "bytes": 5004,
+      "sha256": "68dc8718744ee42e5a8310c063629f0d0264c785832372645f0a52990730c521"
+    },
+    {
+      "key": "raw/marketaux/20261126T163817873234Z/SAP.DE_p03.json",
+      "estado": "subido",
+      "bytes": 5213,
+      "sha256": "749561f4d7b7b12216c3e13bb96896e16b79eeef7b3622d9149840232c5e9662"
+    },
+    {
+      "key": "raw/marketaux/20261126T163817873234Z/manifest.json",
+      "estado": "subido",
+      "bytes": 16779,
+      "sha256": "0eee7dcc885c91d3006e5caa65e08fe07bf2d54d277cc7bb9bc14fa329509017"
+    },
+    {
+      "key": "raw/yahoo/20261023T182525773928Z/AAPL.json",
+      "estado": "subido",
+      "bytes": 16386,
+      "sha256": "f182b942efe4f34e4685efd3919095d47e6a202b6b6063d7764a25d67e21970d"
+    },
+    {
+      "key": "raw/yahoo/20261023T182525773928Z/AMZN.json",
+      "estado": "subido",
+      "bytes": 16486,
+      "sha256": "66542445d197b356c632deb654079c5e38454caf66a4802234f69cd25b13bab4"
+    },
+    {
+      "key": "raw/yahoo/20261023T182525773928Z/GOOGL.json",
+      "estado": "subido",
+      "bytes": 16438,
+      "sha256": "362c5a8934b8fcd1f18bb20d4adac72a90ff2ab2a8cb304e361bbcc7620fb9a8"
+    },
+    {
+      "key": "raw/yahoo/20261023T182525773928Z/JPM.json",
+      "estado": "subido",
+      "bytes": 16076,
+      "sha256": "fc8dfc80a43b0228ada31166a96f4487f7083ef69efa4484f5686dffe4bbd749"
+    },
+    {
+      "key": "raw/yahoo/20261023T182525773928Z/META.json",
+      "estado": "subido",
+      "bytes": 15657,
+      "sha256": "204f5d669b48e9898a90b655e078ba0f1e1afea1dabd18199e1969327a31df02"
+    },
+    {
+      "key": "raw/yahoo/20261023T182525773928Z/MSFT.json",
+      "estado": "subido",
+      "bytes": 16445,
+      "sha256": "8cc3a139b84973c6ec802eb4b96b40aee3bb3c240c64ea27c2fee9f5793969ff"
+    },
+    {
+      "key": "raw/yahoo/20261023T182525773928Z/NFLX.json",
+      "estado": "subido",
+      "bytes": 16306,
+      "sha256": "11342737f38e62a52c79e499dd113929228a182b9a24559ebf32d2970f3ce00a"
+    },
+    {
+      "key": "raw/yahoo/20261023T182525773928Z/NVDA.json",
+      "estado": "subido",
+      "bytes": 16769,
+      "sha256": "0bf74bfb1ffc43657d7de9b24acbbc00423f7a04f849540907937b08e042402f"
+    },
+    {
+      "key": "raw/yahoo/20261023T182525773928Z/TSLA.json",
+      "estado": "subido",
+      "bytes": 16278,
+      "sha256": "8c7fa35f2dbbbd2ed85e6ae4d65321ff01e116efad9e69192b1debc9a6f7470c"
+    },
+    {
+      "key": "raw/yahoo/20261023T182525773928Z/V.json",
+      "estado": "subido",
+      "bytes": 16001,
+      "sha256": "3be401a7a105f22cfd102046a91b4468594dec8596649a81233531bea54b8fd7"
+    },
+    {
+      "key": "raw/yahoo/20261023T182525773928Z/manifest.json",
+      "estado": "subido",
+      "bytes": 4694,
+      "sha256": "78323f1a6c252858ab77798da38a4e8ec7c4d329e78b170343293efb9578b499"
+    },
+    {
+      "key": "raw/yahoo/20261126T150351205100Z/AAPL.json",
+      "estado": "subido",
+      "bytes": 163959,
+      "sha256": "fe0af38c292d76eeb427164616ea23dfda1e631d725dce737e92f12c1e2c6dab"
+    },
+    {
+      "key": "raw/yahoo/20261126T150351205100Z/AMD.json",
+      "estado": "subido",
+      "bytes": 161184,
+      "sha256": "9c9e956fda1a6b611fb01427afc4d8dcda49fa31d47569e539f97055eaf33384"
+    },
+    {
+      "key": "raw/yahoo/20261126T150351205100Z/ASML.AS.json",
+      "estado": "subido",
+      "bytes": 144794,
+      "sha256": "cf81f91eacfcb0177804dae0b12ad2c924d78b415b762d08b278cd5d3333b6be"
+    },
+    {
+      "key": "raw/yahoo/20261126T150351205100Z/ITX.MC.json",
+      "estado": "subido",
+      "bytes": 164210,
+      "sha256": "c7e9b0aaa9956d60dbe34a55b4dc2d60578c3b8154926c893a623e1f8c065699"
+    },
+    {
+      "key": "raw/yahoo/20261126T150351205100Z/NOVO-B.CO.json",
+      "estado": "subido",
+      "bytes": 142181,
+      "sha256": "62098cf047e55f00979100c838227680745c6d90cb4e485d222ebdc940127c34"
+    },
+    {
+      "key": "raw/yahoo/20261126T150351205100Z/NVDA.json",
+      "estado": "subido",
+      "bytes": 166691,
+      "sha256": "923287c3b92fdff3ba39cffee91d90283e8bd6b28a12e58551519806db6de773"
+    },
+    {
+      "key": "raw/yahoo/20261126T150351205100Z/PLTR.json",
+      "estado": "subido",
+      "bytes": 162527,
+      "sha256": "70e51c803a00dd3f2b59c0d0fe9b37ede58c87037cf808f86c4b91437c0f248a"
+    },
+    {
+      "key": "raw/yahoo/20261126T150351205100Z/QQQ.json",
+      "estado": "subido",
+      "bytes": 161086,
+      "sha256": "e2fe851a5d35f9871793febfe846471c980a0122f21d33c426481a8cea17e955"
+    },
+    {
+      "key": "raw/yahoo/20261126T150351205100Z/RHM.DE.json",
+      "estado": "subido",
+      "bytes": 138952,
+      "sha256": "db2a1b2073b8a215226babbe843277788b59d783929e92ea1e2308959be0a21e"
+    },
+    {
+      "key": "raw/yahoo/20261126T150351205100Z/SAN.MC.json",
+      "estado": "subido",
+      "bytes": 169235,
+      "sha256": "a17157ffa3f3fa35df1a5bdf26e20a25dfac914a11df65d56fc43391f30ac828"
+    },
+    {
+      "key": "raw/yahoo/20261126T150351205100Z/SAP.DE.json",
+      "estado": "subido",
+      "bytes": 160591,
+      "sha256": "0c4983a6a5a85c9285f65e1e0aefc4ca081a261226a7f7c349d241cc6211bea3"
+    },
+    {
+      "key": "raw/yahoo/20261126T150351205100Z/SMH.json",
+      "estado": "subido",
+      "bytes": 162022,
+      "sha256": "deee340e467d6994bcd20ea7dbca8e5c6dcae176bf5897718c9695dfa101de18"
+    },
+    {
+      "key": "raw/yahoo/20261126T150351205100Z/TSLA.json",
+      "estado": "subido",
+      "bytes": 160996,
+      "sha256": "610ce6014ca070910219d07eb36841c6c85ad10459468d36cb01748081ed0844"
+    },
+    {
+      "key": "raw/yahoo/20261126T150351205100Z/manifest.json",
+      "estado": "subido",
+      "bytes": 10151,
+      "sha256": "5cf043b06601a6d1813506275368c965162324ff03ba70ab2a0bcb95f5438fd8"
+    }
+  ]
+}

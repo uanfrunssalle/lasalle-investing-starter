@@ -1,0 +1,2417 @@
+{
+  "bucket": "lasalle-market-lake",
+  "prefijo": "(todo)",
+  "fecha": "2026-11-27T14:57:35+00:00",
+  "objetos": 395,
+  "bytes": 57592696,
+  "por_prefijo": {
+    "clean/prices/": {
+      "objetos": 74,
+      "bytes": 1632139
+    },
+    "curated/features/": {
+      "objetos": 7,
+      "bytes": 18956
+    },
+    "quarantine/prices/": {
+      "objetos": 2,
+      "bytes": 7223
+    },
+    "raw/alphavantage/": {
+      "objetos": 17,
+      "bytes": 358272
+    },
+    "raw/estudio/": {
+      "objetos": 9,
+      "bytes": 1286237
+    },
+    "raw/finnhub/": {
+      "objetos": 223,
+      "bytes": 7691726
+    },
+    "raw/gdelt/": {
+      "objetos": 9,
+      "bytes": 44236445
+    },
+    "raw/marketaux/": {
+      "objetos": 29,
+      "bytes": 125583
+    },
+    "raw/yahoo/": {
+      "objetos": 25,
+      "bytes": 2236115
+    }
+  },
+  "detalle": [
+    {
+      "key": "clean/prices/_delta_log/00000000000000000000.crc",
+      "size": 2652,
+      "etag": "ed5c601e52720e99ca081dabcce731db",
+      "last_modified": "2026-11-27T14:43:11.519000+00:00"
+    },
+    {
+      "key": "clean/prices/_delta_log/00000000000000000000.json",
+      "size": 162777,
+      "etag": "0003043f3785c022990889af44a1fe20",
+      "last_modified": "2026-11-27T14:43:08.059000+00:00"
+    },
+    {
+      "key": "clean/prices/_delta_log/_commits/",
+      "size": 0,
+      "etag": "d41d8cd98f00b204e9800998ecf8427e",
+      "last_modified": "2026-11-27T14:41:58.688000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2021/month=1/part-00000-65159477-8937-45bf-9fa8-cc3244d59000.c000.snappy.parquet",
+      "size": 19948,
+      "etag": "c87168e3f88157022ed1c9f8fb134d70",
+      "last_modified": "2026-11-27T14:42:01.711000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2021/month=10/part-00000-2c9523bb-be0e-4538-b0b2-d8bb0f732f93.c000.snappy.parquet",
+      "size": 20632,
+      "etag": "04576d1aa200be38bd8a9c8b3ee74b9d",
+      "last_modified": "2026-11-27T14:42:09.578000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2021/month=11/part-00000-db20cbbf-2bb4-4ee8-8e4a-d4370b6acc0f.c000.snappy.parquet",
+      "size": 20803,
+      "etag": "f58b4747f54d1ebaf682965937756971",
+      "last_modified": "2026-11-27T14:42:10.548000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2021/month=12/part-00000-81bf8b50-1351-4d2a-bddf-07a59f58081b.c000.snappy.parquet",
+      "size": 20883,
+      "etag": "a01f6c34a6f69c75a1f5191b9c1ebe3f",
+      "last_modified": "2026-11-27T14:42:11.376000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2021/month=2/part-00000-a4470fe0-57db-4ffc-847e-d3e511900689.c000.snappy.parquet",
+      "size": 19866,
+      "etag": "5f80d6264e83841986af53f2051f339a",
+      "last_modified": "2026-11-27T14:42:02.709000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2021/month=3/part-00000-442ca566-29a5-4c8f-bd34-f1808af5602d.c000.snappy.parquet",
+      "size": 21551,
+      "etag": "ad42c00aea4d2aa2a6ac89ccae6698ca",
+      "last_modified": "2026-11-27T14:42:03.547000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2021/month=4/part-00000-7dd06c23-2ee1-49a2-b5aa-4513a420aa2f.c000.snappy.parquet",
+      "size": 20279,
+      "etag": "4ee540803da7e69d67afc0e67c6c03fc",
+      "last_modified": "2026-11-27T14:42:04.419000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2021/month=5/part-00000-f5a7b286-a5fb-4648-a2fd-438713fc65d4.c000.snappy.parquet",
+      "size": 20164,
+      "etag": "f35f9a83ce52c63778317f2f9a69ee83",
+      "last_modified": "2026-11-27T14:42:05.304000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2021/month=6/part-00000-5aeac5db-cd44-4666-874c-02e175fc3009.c000.snappy.parquet",
+      "size": 20989,
+      "etag": "5b7150f66bed7b14e0d2966d35884850",
+      "last_modified": "2026-11-27T14:42:06.176000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2021/month=7/part-00000-095f04be-a169-47bc-8b21-1174e9090fa3.c000.snappy.parquet",
+      "size": 20730,
+      "etag": "af90154061bc240c2fe85cb04c3cf4c0",
+      "last_modified": "2026-11-27T14:42:06.965000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2021/month=8/part-00000-482cffd1-93ac-4e1c-a672-0df8ad1d2369.c000.snappy.parquet",
+      "size": 21015,
+      "etag": "d5d2543074801f9715c8e32ea7217d40",
+      "last_modified": "2026-11-27T14:42:07.816000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2021/month=9/part-00000-4703bf06-c432-4082-86b9-6aac9c7ed1fb.c000.snappy.parquet",
+      "size": 20790,
+      "etag": "c5e6deeba65cc8db10af17f8a41bea31",
+      "last_modified": "2026-11-27T14:42:08.721000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2022/month=1/part-00000-66a25061-771c-4e23-b4bc-f01da671be23.c000.snappy.parquet",
+      "size": 20502,
+      "etag": "ee58d2fb48ce376ccb21ae1158298e07",
+      "last_modified": "2026-11-27T14:42:12.282000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2022/month=10/part-00000-2792bf66-be3a-4f8e-a955-bda2c44a93dd.c000.snappy.parquet",
+      "size": 20675,
+      "etag": "3312ec3fb174ba2f21024d5b8439bd0f",
+      "last_modified": "2026-11-27T14:42:19.601000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2022/month=11/part-00000-09556dbc-c364-4153-ba62-2def98d90adc.c000.snappy.parquet",
+      "size": 21001,
+      "etag": "9361d9a16164f66f4bd7e950566d0091",
+      "last_modified": "2026-11-27T14:42:20.458000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2022/month=12/part-00000-e1e13e27-70c9-44ed-b79e-f91efa95dbb5.c000.snappy.parquet",
+      "size": 20785,
+      "etag": "ceaf530673de4df3fa71aa68a2f64091",
+      "last_modified": "2026-11-27T14:42:21.250000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2022/month=2/part-00000-d66ea19a-4079-41b7-b5c6-141178fa610d.c000.snappy.parquet",
+      "size": 19949,
+      "etag": "c7cc0d87a11dbf9c0f6025e17f1df28d",
+      "last_modified": "2026-11-27T14:42:13.016000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2022/month=3/part-00000-85e3b75f-fe6e-4e56-928b-9121d00bb105.c000.snappy.parquet",
+      "size": 21682,
+      "etag": "d0dccd4a04ece248167ba3b683cdaa9b",
+      "last_modified": "2026-11-27T14:42:13.776000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2022/month=4/part-00000-572001d3-e846-4985-8d32-102e50ef8fe8.c000.snappy.parquet",
+      "size": 20022,
+      "etag": "1d3d69d788c3999f8c2e0bc27a3e08ad",
+      "last_modified": "2026-11-27T14:42:14.655000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2022/month=5/part-00000-9c072983-4063-41bd-83de-b94a3afb54a4.c000.snappy.parquet",
+      "size": 20788,
+      "etag": "3b4e411cd5b6585107742ba03beed3ce",
+      "last_modified": "2026-11-27T14:42:15.495000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2022/month=6/part-00000-fa1cceaf-052c-4558-af32-1fe588db0461.c000.snappy.parquet",
+      "size": 20867,
+      "etag": "43bdd2938e99eef1e36fc315fc5c31d0",
+      "last_modified": "2026-11-27T14:42:16.381000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2022/month=7/part-00000-cab98661-9023-4580-be51-9c478c934dee.c000.snappy.parquet",
+      "size": 20517,
+      "etag": "bf3b1d52965f0e8b0ef3f598c5fcaed1",
+      "last_modified": "2026-11-27T14:42:17.147000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2022/month=8/part-00000-d718df12-06f5-4d46-b254-53e25e864f66.c000.snappy.parquet",
+      "size": 21636,
+      "etag": "46f0089337ad1d0963a96ee428eddda3",
+      "last_modified": "2026-11-27T14:42:17.994000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2022/month=9/part-00000-81730872-e607-4649-ae38-34520ed9bc4a.c000.snappy.parquet",
+      "size": 20804,
+      "etag": "ba54fbe59d3e57b16c11966909868996",
+      "last_modified": "2026-11-27T14:42:18.810000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2023/month=1/part-00000-551ad719-dc61-4d17-ba24-c5d6bc4cc238.c000.snappy.parquet",
+      "size": 20671,
+      "etag": "be043d6d34a5e7a5aea7fdd2c5e9b5ff",
+      "last_modified": "2026-11-27T14:42:22.077000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2023/month=10/part-00000-775f85c6-fc7e-495a-b399-17b0e560b3a4.c000.snappy.parquet",
+      "size": 21137,
+      "etag": "1286c462bddfe08251816539647cfee7",
+      "last_modified": "2026-11-27T14:42:29.451000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2023/month=11/part-00000-03805047-2cd5-4a4c-9087-5b10b25b058d.c000.snappy.parquet",
+      "size": 20906,
+      "etag": "59f06078e98c7e6fa23e1c546d19f982",
+      "last_modified": "2026-11-27T14:42:30.183000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2023/month=12/part-00000-c015e5ec-ae67-4d12-ad53-3f324453d1cb.c000.snappy.parquet",
+      "size": 19883,
+      "etag": "6cd063736fdf8f4b9f16306de3f4c98d",
+      "last_modified": "2026-11-27T14:42:31.021000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2023/month=2/part-00000-6cf4e3cc-d3e7-4558-8c09-4b3841285756.c000.snappy.parquet",
+      "size": 19875,
+      "etag": "51a5be72cd943964013cc876ab0aaec0",
+      "last_modified": "2026-11-27T14:42:22.911000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2023/month=3/part-00000-0cee1124-f919-4eaa-8296-cbde4a1fc343.c000.snappy.parquet",
+      "size": 21637,
+      "etag": "d0de898bc0e7216988e6d69d1b2db85e",
+      "last_modified": "2026-11-27T14:42:23.642000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2023/month=4/part-00000-65108ac1-abcb-461e-9906-44397bd1caee.c000.snappy.parquet",
+      "size": 19444,
+      "etag": "4d117384c3e497dc21d1554badef00db",
+      "last_modified": "2026-11-27T14:42:24.465000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2023/month=5/part-00000-733d3650-7ef2-4181-b4b0-cb62c701d55c.c000.snappy.parquet",
+      "size": 21086,
+      "etag": "4d7bda6a473d8d20a692edc339b819fc",
+      "last_modified": "2026-11-27T14:42:25.241000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2023/month=6/part-00000-de8ebdd9-30aa-4706-b7f2-bca35e8f73dc.c000.snappy.parquet",
+      "size": 20772,
+      "etag": "ceab23be5e5ffd626a76e9aa3bda2298",
+      "last_modified": "2026-11-27T14:42:26.076000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2023/month=7/part-00000-1afd23e1-1437-4509-96a4-dbc2de567861.c000.snappy.parquet",
+      "size": 20317,
+      "etag": "3c991c5547085dc70915e676403ff67f",
+      "last_modified": "2026-11-27T14:42:26.978000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2023/month=8/part-00000-b2132571-4d42-480d-ae08-6170481919cf.c000.snappy.parquet",
+      "size": 21586,
+      "etag": "bfc3cb956c8d6460395c8bfe7b6d1079",
+      "last_modified": "2026-11-27T14:42:27.782000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2023/month=9/part-00000-b5e30340-8695-40cd-b601-8a76bc2d5255.c000.snappy.parquet",
+      "size": 20421,
+      "etag": "26e25787c6c48755172799643e94fe90",
+      "last_modified": "2026-11-27T14:42:28.641000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2024/month=1/part-00000-b1fcfe78-63b3-46e9-9096-458f338978e1.c000.snappy.parquet",
+      "size": 20883,
+      "etag": "af5b1578b1de770b03e7c7057113cab5",
+      "last_modified": "2026-11-27T14:42:31.762000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2024/month=10/part-00000-0145a364-098c-47d2-9744-7fe55bbc2d4e.c000.snappy.parquet",
+      "size": 21511,
+      "etag": "3d3d4f13bfbffcc3471ce83cbc4ab9bb",
+      "last_modified": "2026-11-27T14:42:39.123000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2024/month=11/part-00000-f460e5b1-a33b-4e00-8778-750ef89ac8ba.c000.snappy.parquet",
+      "size": 20361,
+      "etag": "4384c8beca2f96e5d37247cf0226c5a8",
+      "last_modified": "2026-11-27T14:42:39.877000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2024/month=12/part-00000-348a7dd7-f23b-4023-a1f3-dc982260316f.c000.snappy.parquet",
+      "size": 20237,
+      "etag": "4128755c893c16ac05059e4c2ce53a0c",
+      "last_modified": "2026-11-27T14:42:40.843000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2024/month=2/part-00000-7a61c357-1ae7-4b9f-9198-3dc1c8b8527c.c000.snappy.parquet",
+      "size": 20465,
+      "etag": "147e4c1fbbcb0cca239eac8efa76bd6b",
+      "last_modified": "2026-11-27T14:42:32.513000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2024/month=3/part-00000-2eb4e66f-51a5-4f14-b054-eff0622729ba.c000.snappy.parquet",
+      "size": 20065,
+      "etag": "9b104661613b7898a8f13584816ce967",
+      "last_modified": "2026-11-27T14:42:33.321000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2024/month=4/part-00000-c729f14f-b681-4f55-8b47-c44e9b311cf9.c000.snappy.parquet",
+      "size": 20818,
+      "etag": "40e99d95001a67c7bee7ed144715c9dc",
+      "last_modified": "2026-11-27T14:42:34.194000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2024/month=5/part-00000-8757530e-639f-432a-ab5d-bf3b95fcf3c3.c000.snappy.parquet",
+      "size": 21068,
+      "etag": "8e0264885400a7f8aba03185360b5333",
+      "last_modified": "2026-11-27T14:42:34.943000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2024/month=6/part-00000-abd96194-0f2b-48a3-bb33-6bc462c78a53.c000.snappy.parquet",
+      "size": 19905,
+      "etag": "e1452a4d86c509d73acccb72e2c6cff5",
+      "last_modified": "2026-11-27T14:42:35.683000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2024/month=7/part-00000-1d0061db-f9b2-4003-8248-8156177dea67.c000.snappy.parquet",
+      "size": 21387,
+      "etag": "010e6be95060f226e2746b03fcd4b1b6",
+      "last_modified": "2026-11-27T14:42:36.445000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2024/month=8/part-00000-3387acd7-6d83-4304-bb02-8ddd4b54be6d.c000.snappy.parquet",
+      "size": 21177,
+      "etag": "3713dacc990be37133d9e16f5f3f0e4e",
+      "last_modified": "2026-11-27T14:42:37.215000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2024/month=9/part-00000-9fe48dbd-40ae-4a13-b735-ab0fc750e104.c000.snappy.parquet",
+      "size": 20452,
+      "etag": "15883f58b6bb5c12df88b5ce954cb58f",
+      "last_modified": "2026-11-27T14:42:38.209000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2025/month=1/part-00000-794d60c7-6f77-4c5c-9375-9e8da173288e.c000.snappy.parquet",
+      "size": 20573,
+      "etag": "ec8961c79f64c9432d5504eba259d29e",
+      "last_modified": "2026-11-27T14:42:41.652000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2025/month=10/part-00000-274e2ae0-35ae-4a0f-adc2-2a865ab628b8.c000.snappy.parquet",
+      "size": 21522,
+      "etag": "fd7aca0a18e97920f208df2b2324643e",
+      "last_modified": "2026-11-27T14:42:48.936000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2025/month=11/part-00000-5a443a9e-ea0c-474a-993c-0871654f2964.c000.snappy.parquet",
+      "size": 19926,
+      "etag": "4646771fbaf90fe410011c3b25391b31",
+      "last_modified": "2026-11-27T14:42:49.764000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2025/month=12/part-00000-87a93625-d1b1-4ce5-93f9-bfe3222a4fb4.c000.snappy.parquet",
+      "size": 20633,
+      "etag": "cf9a64f81337c1c1d705f6d2e797c233",
+      "last_modified": "2026-11-27T14:42:50.481000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2025/month=2/part-00000-631d70b7-1450-4efd-9a01-ddc28763f9a2.c000.snappy.parquet",
+      "size": 19994,
+      "etag": "c37508eab0ce687bdf2ea2feec626c42",
+      "last_modified": "2026-11-27T14:42:42.401000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2025/month=3/part-00000-30f7e3ac-bfa1-4eae-9ae4-cbf3d42c4835.c000.snappy.parquet",
+      "size": 20580,
+      "etag": "aefe660404c446a886468e12bbc51143",
+      "last_modified": "2026-11-27T14:42:43.271000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2025/month=4/part-00000-6a8d1265-3858-4528-9f4e-22021cec7f26.c000.snappy.parquet",
+      "size": 20496,
+      "etag": "8c5826664a166bca11d2618ee257046e",
+      "last_modified": "2026-11-27T14:42:44.060000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2025/month=5/part-00000-fca0243f-fc5b-4c7f-94d7-066ffb41c1d0.c000.snappy.parquet",
+      "size": 20585,
+      "etag": "be7bdf0789eb644b741ac5c453b3b509",
+      "last_modified": "2026-11-27T14:42:44.810000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2025/month=6/part-00000-c063aff9-7222-4481-aed8-a2ac1ace01f0.c000.snappy.parquet",
+      "size": 20255,
+      "etag": "3742a7326c5e7277942b227048183784",
+      "last_modified": "2026-11-27T14:42:45.578000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2025/month=7/part-00000-c23b1940-380f-451c-adda-f49fd4f3f1a3.c000.snappy.parquet",
+      "size": 21191,
+      "etag": "9825b37775bf87184bb9ccf5b0f5db63",
+      "last_modified": "2026-11-27T14:42:46.444000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2025/month=8/part-00000-d74f5eb3-39b3-4293-b402-06b70153fb3c.c000.snappy.parquet",
+      "size": 20467,
+      "etag": "1ad1878b380ffead0526572edcc662f9",
+      "last_modified": "2026-11-27T14:42:47.221000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2025/month=9/part-00000-8743c671-772f-4b14-8cef-a205aab89491.c000.snappy.parquet",
+      "size": 20802,
+      "etag": "1bba4193d4fb7e7dd87fb34bc0b5f64a",
+      "last_modified": "2026-11-27T14:42:48.066000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2026/month=1/part-00000-bfe3aadb-2381-40a8-9a51-67460103edce.c000.snappy.parquet",
+      "size": 20370,
+      "etag": "da523f01e3dd257236f132197a16f1f7",
+      "last_modified": "2026-11-27T14:42:51.245000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2026/month=10/part-00000-50619642-6a4a-4e70-b78e-a7978780c2ab.c000.snappy.parquet",
+      "size": 21192,
+      "etag": "3042597b6ef3d204b8e21de6d37815e9",
+      "last_modified": "2026-11-27T14:42:58.364000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2026/month=11/part-00000-4f73265c-68fe-4a81-a4ee-62cef8fc77cc.c000.snappy.parquet",
+      "size": 19464,
+      "etag": "adc2ded1bb35cece6acb6e13c4e2acb0",
+      "last_modified": "2026-11-27T14:42:59.156000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2026/month=2/part-00000-bd79e021-bd78-487d-82df-e2ac33e84335.c000.snappy.parquet",
+      "size": 19889,
+      "etag": "2c0f13e6617f7398942dfe5e27a0a133",
+      "last_modified": "2026-11-27T14:42:52.079000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2026/month=3/part-00000-2deb4b3c-6d67-4b80-812b-5644138f2ca1.c000.snappy.parquet",
+      "size": 21039,
+      "etag": "8cf6d3a9a9d09daec541003ab1855787",
+      "last_modified": "2026-11-27T14:42:52.906000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2026/month=4/part-00000-5e189c09-59fd-4504-9a7e-d0249efa9dda.c000.snappy.parquet",
+      "size": 20517,
+      "etag": "6ce46dc946d788b819418f0a5f04d6ed",
+      "last_modified": "2026-11-27T14:42:53.725000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2026/month=5/part-00000-0466aad7-41bf-466f-9d34-74184f9777aa.c000.snappy.parquet",
+      "size": 20249,
+      "etag": "e2485419bc9caf7ef47ffe5b6b9e0702",
+      "last_modified": "2026-11-27T14:42:54.502000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2026/month=6/part-00000-9d0c7f53-6029-4685-8418-dd6fc2c6695b.c000.snappy.parquet",
+      "size": 20944,
+      "etag": "99dedb4034492c69244db1d7775522ef",
+      "last_modified": "2026-11-27T14:42:55.255000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2026/month=7/part-00000-ff1e18a5-70aa-4653-925a-3d76f1d2a7f1.c000.snappy.parquet",
+      "size": 21442,
+      "etag": "5c916e1bbd27a674145d6598e8b61426",
+      "last_modified": "2026-11-27T14:42:56.086000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2026/month=8/part-00000-836b1fcf-1934-4583-b73e-f75797497c70.c000.snappy.parquet",
+      "size": 20763,
+      "etag": "79e4cd032a700a17f17a0712b0f30d9f",
+      "last_modified": "2026-11-27T14:42:56.806000+00:00"
+    },
+    {
+      "key": "clean/prices/year=2026/month=9/part-00000-bd1f4b4b-001a-458e-ab5f-a51db49e03e0.c000.snappy.parquet",
+      "size": 20875,
+      "etag": "a1ecabe832a7788a0948f75271a001e8",
+      "last_modified": "2026-11-27T14:42:57.571000+00:00"
+    },
+    {
+      "key": "curated/features/_delta_log/00000000000000000000.crc",
+      "size": 2746,
+      "etag": "5f8d586b6994498148d55977408366d7",
+      "last_modified": "2026-11-27T14:43:58.891000+00:00"
+    },
+    {
+      "key": "curated/features/_delta_log/00000000000000000000.json",
+      "size": 2965,
+      "etag": "f2cb3d77e03a47d99ce22ac6e854d81e",
+      "last_modified": "2026-11-27T14:43:55.504000+00:00"
+    },
+    {
+      "key": "curated/features/_delta_log/00000000000000000001.crc",
+      "size": 2746,
+      "etag": "07464caf2f193aa9cd3cf26391e6cc3d",
+      "last_modified": "2026-11-27T14:47:53.917000+00:00"
+    },
+    {
+      "key": "curated/features/_delta_log/00000000000000000001.json",
+      "size": 2085,
+      "etag": "40d2269159a5f2028401ae77f07c434b",
+      "last_modified": "2026-11-27T14:47:50.360000+00:00"
+    },
+    {
+      "key": "curated/features/_delta_log/_commits/",
+      "size": 0,
+      "etag": "d41d8cd98f00b204e9800998ecf8427e",
+      "last_modified": "2026-11-27T14:43:52.816000+00:00"
+    },
+    {
+      "key": "curated/features/snapshot_date=2026-11-25/part-00000-26247c09-ff7b-4f8f-b8b9-d9de700109bc.c000.snappy.parquet",
+      "size": 4207,
+      "etag": "b8f537d21a31ad0b468ca05d077caebd",
+      "last_modified": "2026-11-27T14:43:54.403000+00:00"
+    },
+    {
+      "key": "curated/features/snapshot_date=2026-11-25/part-00000-4e904da3-882d-4fe6-8d80-78d42da1a2e7.c000.snappy.parquet",
+      "size": 4207,
+      "etag": "8ffe8b3cf156a0e58cb3aed00a3e78d7",
+      "last_modified": "2026-11-27T14:47:49.171000+00:00"
+    },
+    {
+      "key": "quarantine/prices/_SUCCESS",
+      "size": 0,
+      "etag": "d41d8cd98f00b204e9800998ecf8427e",
+      "last_modified": "2026-11-27T14:45:55.179000+00:00"
+    },
+    {
+      "key": "quarantine/prices/download_id=20261126T150351205100Z/part-00001-f47d9aff-956f-4e3b-9fbb-56527428c9c7.c000.snappy.parquet",
+      "size": 7223,
+      "etag": "2264dfbe7914e2ba19e02a887283ffca",
+      "last_modified": "2026-11-27T14:45:53.476000+00:00"
+    },
+    {
+      "key": "raw/alphavantage/20261126T163546377453Z/AAPL.json",
+      "size": 21389,
+      "etag": "df8c9dc3550769f288b18257b0f90b21",
+      "last_modified": "2026-11-27T14:38:16.995000+00:00"
+    },
+    {
+      "key": "raw/alphavantage/20261126T163546377453Z/AMD.json",
+      "size": 21387,
+      "etag": "870a1681f29526c12ed801b99120af94",
+      "last_modified": "2026-11-27T14:38:17.090000+00:00"
+    },
+    {
+      "key": "raw/alphavantage/20261126T163546377453Z/ASML.AS.json",
+      "size": 21600,
+      "etag": "7bb8155cb9c7591b06ad3565c537d431",
+      "last_modified": "2026-11-27T14:38:17.063000+00:00"
+    },
+    {
+      "key": "raw/alphavantage/20261126T163546377453Z/NVDA.json",
+      "size": 21458,
+      "etag": "aa61c8cb5724c89eb8ec0fdd96c6245a",
+      "last_modified": "2026-11-27T14:38:17.097000+00:00"
+    },
+    {
+      "key": "raw/alphavantage/20261126T163546377453Z/PLTR.json",
+      "size": 21389,
+      "etag": "977f1ef95ed631e3661a0038856e8263",
+      "last_modified": "2026-11-27T14:38:17.080000+00:00"
+    },
+    {
+      "key": "raw/alphavantage/20261126T163546377453Z/QQQ.json",
+      "size": 21389,
+      "etag": "f81a37bb59dd814ed94806dfeabaf733",
+      "last_modified": "2026-11-27T14:38:17.079000+00:00"
+    },
+    {
+      "key": "raw/alphavantage/20261126T163546377453Z/RHM.DE.json",
+      "size": 21422,
+      "etag": "a926a203741897b095cfa9fcfa2875f5",
+      "last_modified": "2026-11-27T14:38:17.080000+00:00"
+    },
+    {
+      "key": "raw/alphavantage/20261126T163546377453Z/SAP.DE.json",
+      "size": 21291,
+      "etag": "47c4f3a0d96287142942463774a1c065",
+      "last_modified": "2026-11-27T14:38:17.084000+00:00"
+    },
+    {
+      "key": "raw/alphavantage/20261126T163546377453Z/SMH.json",
+      "size": 21320,
+      "etag": "bc363490fe7075c870a4553d05d6e268",
+      "last_modified": "2026-11-27T14:38:17.371000+00:00"
+    },
+    {
+      "key": "raw/alphavantage/20261126T163546377453Z/TSLA.json",
+      "size": 21389,
+      "etag": "25ee21b8e49ef7bc0cc7fc9eb78edc0a",
+      "last_modified": "2026-11-27T14:38:17.445000+00:00"
+    },
+    {
+      "key": "raw/alphavantage/20261126T163546377453Z/manifest.json",
+      "size": 8617,
+      "etag": "b9fc4d383515d5160eb52404e497214a",
+      "last_modified": "2026-11-27T14:38:17.473000+00:00"
+    },
+    {
+      "key": "raw/alphavantage/_fallidas/20261126T163615782199Z/ASML.AS.json",
+      "size": 35327,
+      "etag": "72d8c46ef322b9fb0e89a554a8fd87f1",
+      "last_modified": "2026-11-27T14:38:17.504000+00:00"
+    },
+    {
+      "key": "raw/alphavantage/_fallidas/20261126T163615782199Z/NOVO-B.CO.json",
+      "size": 30033,
+      "etag": "9ec2e14b6da22c91949e85457adbd301",
+      "last_modified": "2026-11-27T14:38:17.510000+00:00"
+    },
+    {
+      "key": "raw/alphavantage/_fallidas/20261126T163615782199Z/SAN.MC.json",
+      "size": 27345,
+      "etag": "39b617cd090108495b8c87e21f1688be",
+      "last_modified": "2026-11-27T14:38:17.523000+00:00"
+    },
+    {
+      "key": "raw/alphavantage/_fallidas/20261126T163615782199Z/SAP.DE.json",
+      "size": 37655,
+      "etag": "728c65b9e3e5c55eee0d3ebd32700ae4",
+      "last_modified": "2026-11-27T14:38:17.511000+00:00"
+    },
+    {
+      "key": "raw/alphavantage/_fallidas/20261126T163615782199Z/manifest_fallido.json",
+      "size": 3751,
+      "etag": "43206624b968dde60d20c2780ba459ab",
+      "last_modified": "2026-11-27T14:38:17.517000+00:00"
+    },
+    {
+      "key": "raw/alphavantage/_fallidas/20261126T163658905764Z/manifest_fallido.json",
+      "size": 1510,
+      "etag": "bc5a18e7b1df6b6d7d6d3dd0408b3104",
+      "last_modified": "2026-11-27T14:38:17.795000+00:00"
+    },
+    {
+      "key": "raw/estudio/yahoo/20261126T163113523367Z/GLD.json",
+      "size": 163189,
+      "etag": "230af6408a1002bbe538bedcf9f4aecc",
+      "last_modified": "2026-11-27T14:38:17.810000+00:00"
+    },
+    {
+      "key": "raw/estudio/yahoo/20261126T163113523367Z/ITA.json",
+      "size": 161948,
+      "etag": "2381c4209004d5e962a1f00ee3792f46",
+      "last_modified": "2026-11-27T14:38:17.853000+00:00"
+    },
+    {
+      "key": "raw/estudio/yahoo/20261126T163113523367Z/LMT.json",
+      "size": 153468,
+      "etag": "f1181786fa06d8e81e8f4bb414d56d14",
+      "last_modified": "2026-11-27T14:38:17.876000+00:00"
+    },
+    {
+      "key": "raw/estudio/yahoo/20261126T163113523367Z/NOC.json",
+      "size": 154272,
+      "etag": "8df5665010f915b2907d29e790061161",
+      "last_modified": "2026-11-27T14:38:17.883000+00:00"
+    },
+    {
+      "key": "raw/estudio/yahoo/20261126T163113523367Z/RTX.json",
+      "size": 158946,
+      "etag": "373eb4288fc2e5eacfe9d0b156129b7f",
+      "last_modified": "2026-11-27T14:38:17.923000+00:00"
+    },
+    {
+      "key": "raw/estudio/yahoo/20261126T163113523367Z/SPY.json",
+      "size": 161008,
+      "etag": "07438e53e7594b4b3c17881ba483bf13",
+      "last_modified": "2026-11-27T14:38:17.913000+00:00"
+    },
+    {
+      "key": "raw/estudio/yahoo/20261126T163113523367Z/XLE.json",
+      "size": 163120,
+      "etag": "0c32c975b6e0f2c585012ccc51994a52",
+      "last_modified": "2026-11-27T14:38:17.895000+00:00"
+    },
+    {
+      "key": "raw/estudio/yahoo/20261126T163113523367Z/XOM.json",
+      "size": 163984,
+      "etag": "7a53e0c06aac925a6d780918ce136a78",
+      "last_modified": "2026-11-27T14:38:18.228000+00:00"
+    },
+    {
+      "key": "raw/estudio/yahoo/20261126T163113523367Z/manifest.json",
+      "size": 6302,
+      "etag": "129bf9f1e15c3b1a07624812ead09534",
+      "last_modified": "2026-11-27T14:38:18.176000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163709945993Z/AAPL.json",
+      "size": 518,
+      "etag": "09d910d2ca8a4a6538be75e6200d687d",
+      "last_modified": "2026-11-27T14:38:18.193000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163709945993Z/AMD.json",
+      "size": 515,
+      "etag": "c6409c371540dc5a2a4b8e653502b7a4",
+      "last_modified": "2026-11-27T14:38:18.237000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163709945993Z/ASML.AS.json",
+      "size": 355,
+      "etag": "47c39c83a71132ac4d6a06a852ea45eb",
+      "last_modified": "2026-11-27T14:38:18.247000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163709945993Z/ITX.MC.json",
+      "size": 187,
+      "etag": "f7b504f41fb580164f0d57136277d82f",
+      "last_modified": "2026-11-27T14:38:18.256000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163709945993Z/NOVO-B.CO.json",
+      "size": 533,
+      "etag": "7b85f803227eb37540b140dd0b16dc4f",
+      "last_modified": "2026-11-27T14:38:18.310000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163709945993Z/NVDA.json",
+      "size": 522,
+      "etag": "e4832d9bf31231de14ad44be0a6ca57e",
+      "last_modified": "2026-11-27T14:38:18.307000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163709945993Z/PLTR.json",
+      "size": 514,
+      "etag": "6ceba966f76e4699723fe4e3743fa8fc",
+      "last_modified": "2026-11-27T14:38:18.560000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163709945993Z/RHM.DE.json",
+      "size": 512,
+      "etag": "947f43675d881e67238daeda447c6fa0",
+      "last_modified": "2026-11-27T14:38:18.642000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163709945993Z/SAN.MC.json",
+      "size": 524,
+      "etag": "cf0e6b7a94c94bc68f498c99a8c1a45f",
+      "last_modified": "2026-11-27T14:38:18.704000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163709945993Z/SAP.DE.json",
+      "size": 350,
+      "etag": "300f46e0d63cec48740c219904ca9290",
+      "last_modified": "2026-11-27T14:38:18.599000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163709945993Z/TSLA.json",
+      "size": 347,
+      "etag": "a099f7282bb13e266b28ab5987e993dc",
+      "last_modified": "2026-11-27T14:38:18.618000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163709945993Z/manifest.json",
+      "size": 8011,
+      "etag": "7224e9a23cfeb82357967c73ffdffee1",
+      "last_modified": "2026-11-27T14:38:18.615000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AAPL_2026-10-27.json",
+      "size": 33905,
+      "etag": "52c8bc653f4e2dd7a35348fbcb5d3ba3",
+      "last_modified": "2026-11-27T14:38:18.651000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AAPL_2026-10-28.json",
+      "size": 36007,
+      "etag": "d4dabcb0e3b0b531ffe6a82ab7f87836",
+      "last_modified": "2026-11-27T14:38:18.671000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AAPL_2026-10-29.json",
+      "size": 21966,
+      "etag": "14297f5ac65f12d6d4b363a15e2130ff",
+      "last_modified": "2026-11-27T14:38:18.901000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AAPL_2026-10-30.json",
+      "size": 34404,
+      "etag": "a64f4ba3622ee089700d39c28c35ba89",
+      "last_modified": "2026-11-27T14:38:18.964000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AAPL_2026-10-31.json",
+      "size": 8193,
+      "etag": "a0fb0a2f7335bb0718244676c078b044",
+      "last_modified": "2026-11-27T14:38:18.944000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AAPL_2026-11-01.json",
+      "size": 19031,
+      "etag": "b94cecb343452e88ae4af7a9c48760b2",
+      "last_modified": "2026-11-27T14:38:18.976000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AAPL_2026-11-02.json",
+      "size": 97215,
+      "etag": "da80ff34f68502a1d0d0cc9cd9f202ae",
+      "last_modified": "2026-11-27T14:38:19.022000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AAPL_2026-11-03.json",
+      "size": 93420,
+      "etag": "053844f2523654957c052f7e982f95ed",
+      "last_modified": "2026-11-27T14:38:19.028000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AAPL_2026-11-04.json",
+      "size": 71108,
+      "etag": "2ca78387df24cea5ccc2edd95864c736",
+      "last_modified": "2026-11-27T14:38:19.038000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AAPL_2026-11-05.json",
+      "size": 56579,
+      "etag": "d362eaae143f3ffbfe31e3c974de66f4",
+      "last_modified": "2026-11-27T14:38:19.098000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AAPL_2026-11-06.json",
+      "size": 34723,
+      "etag": "96d3fa72dd8506f0c66db433faab24ab",
+      "last_modified": "2026-11-27T14:38:19.275000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AAPL_2026-11-07.json",
+      "size": 11472,
+      "etag": "18db65cddc1fc7def11457fe9169df86",
+      "last_modified": "2026-11-27T14:38:19.320000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AAPL_2026-11-08.json",
+      "size": 5903,
+      "etag": "977b47df14239f6fe06328cb1b4e2c68",
+      "last_modified": "2026-11-27T14:38:19.403000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AAPL_2026-11-09.json",
+      "size": 40558,
+      "etag": "c8e83dd1ca9e5d26ca153c2574d01c86",
+      "last_modified": "2026-11-27T14:38:19.374000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AAPL_2026-11-10.json",
+      "size": 30517,
+      "etag": "9ee6e5b3d4be039b4ad924180c62f6b5",
+      "last_modified": "2026-11-27T14:38:19.425000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AAPL_2026-11-11.json",
+      "size": 28483,
+      "etag": "a9a35f48620f696242b183eb9d73583b",
+      "last_modified": "2026-11-27T14:38:19.451000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AAPL_2026-11-12.json",
+      "size": 56092,
+      "etag": "7278582e975d0388582dc8586ef38fa8",
+      "last_modified": "2026-11-27T14:38:19.449000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AAPL_2026-11-13.json",
+      "size": 38609,
+      "etag": "8f28d9a04f447a4702522a973dc481ce",
+      "last_modified": "2026-11-27T14:38:19.514000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AAPL_2026-11-14.json",
+      "size": 6960,
+      "etag": "0ac1ba9bb49003615221e89a9fbbafd1",
+      "last_modified": "2026-11-27T14:38:19.691000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AAPL_2026-11-15.json",
+      "size": 3531,
+      "etag": "bee0da61a31dc10c70e59c6460f63415",
+      "last_modified": "2026-11-27T14:38:19.718000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AAPL_2026-11-16.json",
+      "size": 31229,
+      "etag": "352f0f22d95e3229c2b02857abe24657",
+      "last_modified": "2026-11-27T14:38:19.751000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AAPL_2026-11-17.json",
+      "size": 34942,
+      "etag": "a066f30d01542006cb2af9362df03e3b",
+      "last_modified": "2026-11-27T14:38:19.812000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AAPL_2026-11-18.json",
+      "size": 36056,
+      "etag": "ed2d23900cb148617d5f518c9c22e2c2",
+      "last_modified": "2026-11-27T14:38:19.838000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AAPL_2026-11-19.json",
+      "size": 42675,
+      "etag": "afd30e20c3526888f402ee9fcecf364c",
+      "last_modified": "2026-11-27T14:38:19.912000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AAPL_2026-11-20.json",
+      "size": 42553,
+      "etag": "a4fed14ec290774a0ad1aba4863528ee",
+      "last_modified": "2026-11-27T14:38:19.849000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AAPL_2026-11-21.json",
+      "size": 10302,
+      "etag": "537256dcae11fdde5a3af88e795e1e75",
+      "last_modified": "2026-11-27T14:38:19.851000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AAPL_2026-11-22.json",
+      "size": 9859,
+      "etag": "af1dc2570c8cb425714df1517bca309a",
+      "last_modified": "2026-11-27T14:38:20.083000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AAPL_2026-11-23.json",
+      "size": 36395,
+      "etag": "2b87a89b7b30359c1c8d03fecb47b9c3",
+      "last_modified": "2026-11-27T14:38:20.109000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AAPL_2026-11-24.json",
+      "size": 32236,
+      "etag": "bd45d0b005b939bd9a503628366a0aa8",
+      "last_modified": "2026-11-27T14:38:20.095000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AAPL_2026-11-25.json",
+      "size": 28776,
+      "etag": "ceafb675c1d82cf49feed5dbc4042f74",
+      "last_modified": "2026-11-27T14:38:20.154000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AMD_2026-10-27.json",
+      "size": 30697,
+      "etag": "5dee782c639a5849f10317cf0d84a271",
+      "last_modified": "2026-11-27T14:38:20.186000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AMD_2026-10-28.json",
+      "size": 21634,
+      "etag": "3ee09828fc90b599e4b4d53d56e3410a",
+      "last_modified": "2026-11-27T14:38:20.197000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AMD_2026-10-29.json",
+      "size": 18940,
+      "etag": "4530b973efeb9d12c97b4f152185c1cf",
+      "last_modified": "2026-11-27T14:38:20.224000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AMD_2026-10-30.json",
+      "size": 33767,
+      "etag": "5f93e9537f04cbaddc709dd98b710636",
+      "last_modified": "2026-11-27T14:38:20.260000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AMD_2026-10-31.json",
+      "size": 5242,
+      "etag": "ad9d42e5276c019001f4a2c363eb8b4e",
+      "last_modified": "2026-11-27T14:38:20.423000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AMD_2026-11-01.json",
+      "size": 7048,
+      "etag": "2d9a4c29ea2a02438ff2492b1d5f0f7b",
+      "last_modified": "2026-11-27T14:38:20.451000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AMD_2026-11-02.json",
+      "size": 42402,
+      "etag": "f037d4aae627e61bb3f6d71e0217278f",
+      "last_modified": "2026-11-27T14:38:20.450000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AMD_2026-11-03.json",
+      "size": 72731,
+      "etag": "96981ecfb6d03885f755bb9ca37b0c54",
+      "last_modified": "2026-11-27T14:38:20.515000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AMD_2026-11-04.json",
+      "size": 79758,
+      "etag": "6d1fd7462a49655b4215991083baaa01",
+      "last_modified": "2026-11-27T14:38:20.534000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AMD_2026-11-05.json",
+      "size": 51844,
+      "etag": "9bf9d584061a1505d7897a0e8de6b792",
+      "last_modified": "2026-11-27T14:38:20.597000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AMD_2026-11-06.json",
+      "size": 55070,
+      "etag": "b63f2f368e95e9ca63ca943b7ebbf00d",
+      "last_modified": "2026-11-27T14:38:20.577000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AMD_2026-11-07.json",
+      "size": 10966,
+      "etag": "471703d11ab58753d93154bd490f4be7",
+      "last_modified": "2026-11-27T14:38:20.651000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AMD_2026-11-08.json",
+      "size": 7573,
+      "etag": "3a066aaf08d4be2b2f935b936236e16a",
+      "last_modified": "2026-11-27T14:38:20.778000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AMD_2026-11-09.json",
+      "size": 45873,
+      "etag": "561a6603d667c2b8069f8903aad1a160",
+      "last_modified": "2026-11-27T14:38:20.806000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AMD_2026-11-10.json",
+      "size": 52410,
+      "etag": "a3b79ed3313dbbdd212e9d8bdb0d6b14",
+      "last_modified": "2026-11-27T14:38:20.816000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AMD_2026-11-11.json",
+      "size": 45528,
+      "etag": "b4400106aa578f8d07a0f9b63b7bd461",
+      "last_modified": "2026-11-27T14:38:20.888000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AMD_2026-11-12.json",
+      "size": 76643,
+      "etag": "c46dab0fad902265fcb1ff71865ec516",
+      "last_modified": "2026-11-27T14:38:20.909000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AMD_2026-11-13.json",
+      "size": 56939,
+      "etag": "7dd127378325e7a08169154f66e6440a",
+      "last_modified": "2026-11-27T14:38:20.943000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AMD_2026-11-14.json",
+      "size": 6458,
+      "etag": "515119f06f42372c78b4ef82beaf5535",
+      "last_modified": "2026-11-27T14:38:20.995000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AMD_2026-11-15.json",
+      "size": 6218,
+      "etag": "f54cee1b89a9c236d1cd84ef4540164d",
+      "last_modified": "2026-11-27T14:38:21.028000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AMD_2026-11-16.json",
+      "size": 42061,
+      "etag": "93c4bbefc34958f6081a33d5d90731c9",
+      "last_modified": "2026-11-27T14:38:21.122000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AMD_2026-11-17.json",
+      "size": 50710,
+      "etag": "e6d66c1bdd4bf07be9b52985bc855d05",
+      "last_modified": "2026-11-27T14:38:21.194000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AMD_2026-11-18.json",
+      "size": 59202,
+      "etag": "75ae963fd728d34780b6397f5a7fec4b",
+      "last_modified": "2026-11-27T14:38:21.181000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AMD_2026-11-19.json",
+      "size": 66619,
+      "etag": "7db24d44c598363bab7a209549615989",
+      "last_modified": "2026-11-27T14:38:21.251000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AMD_2026-11-20.json",
+      "size": 59103,
+      "etag": "2f3ac02188e4fba78912b0fe974bd576",
+      "last_modified": "2026-11-27T14:38:21.272000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AMD_2026-11-21.json",
+      "size": 11081,
+      "etag": "66c9b9758403d7e2eeff52fe8c2bafd1",
+      "last_modified": "2026-11-27T14:38:21.324000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AMD_2026-11-22.json",
+      "size": 11312,
+      "etag": "f603af45144b76d873994b73ec68efff",
+      "last_modified": "2026-11-27T14:38:21.364000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AMD_2026-11-23.json",
+      "size": 53062,
+      "etag": "7ac839546d8cc412f159aa21a928444b",
+      "last_modified": "2026-11-27T14:38:21.406000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AMD_2026-11-24.json",
+      "size": 67367,
+      "etag": "837e9defea674aa3e0d0bbeb3af81c2a",
+      "last_modified": "2026-11-27T14:38:21.490000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/AMD_2026-11-25.json",
+      "size": 39536,
+      "etag": "54d5579ab36b841089d21cf1f3789eee",
+      "last_modified": "2026-11-27T14:38:21.549000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/NVDA_2026-10-27.json",
+      "size": 106103,
+      "etag": "775dadbdb7085a8444a036130d8c8a17",
+      "last_modified": "2026-11-27T14:38:21.576000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/NVDA_2026-10-28.json",
+      "size": 96759,
+      "etag": "1e06a49c093749ee6216394c0c9e63f8",
+      "last_modified": "2026-11-27T14:38:21.603000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/NVDA_2026-10-29.json",
+      "size": 99309,
+      "etag": "8bc6ed217b4bbd377453976a1d140408",
+      "last_modified": "2026-11-27T14:38:21.653000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/NVDA_2026-10-30.json",
+      "size": 97106,
+      "etag": "594f7adbb82037dedbd3fb9f92f0e463",
+      "last_modified": "2026-11-27T14:38:21.678000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/NVDA_2026-10-31.json",
+      "size": 54758,
+      "etag": "cc5a7661118ac8fca1b7849dda858e3b",
+      "last_modified": "2026-11-27T14:38:21.731000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/NVDA_2026-11-01.json",
+      "size": 58901,
+      "etag": "d636a10d94db0d4888e7926f6cb0f49d",
+      "last_modified": "2026-11-27T14:38:21.734000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/NVDA_2026-11-02.json",
+      "size": 100459,
+      "etag": "dc1e54e5b3012ec6e56a6e11d9ae63ba",
+      "last_modified": "2026-11-27T14:38:21.885000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/NVDA_2026-11-03.json",
+      "size": 101277,
+      "etag": "660a5f9d619af260805b4d0ce181c0e2",
+      "last_modified": "2026-11-27T14:38:21.910000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/NVDA_2026-11-04.json",
+      "size": 102837,
+      "etag": "30f38956b2505589e66cd5cdaef3b435",
+      "last_modified": "2026-11-27T14:38:21.956000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/NVDA_2026-11-05.json",
+      "size": 108074,
+      "etag": "36f2a083e02de11da9dc26520bb20cb2",
+      "last_modified": "2026-11-27T14:38:21.971000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/NVDA_2026-11-06.json",
+      "size": 126248,
+      "etag": "54db306d8957f0179fc0ebf72ed7e533",
+      "last_modified": "2026-11-27T14:38:22.017000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/NVDA_2026-11-07.json",
+      "size": 65193,
+      "etag": "93ce1b272f4a73efc774071edc3d29a7",
+      "last_modified": "2026-11-27T14:38:22.041000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/NVDA_2026-11-08.json",
+      "size": 61845,
+      "etag": "6bb6b03acaf7ccbc4cfcfd448c0c5f64",
+      "last_modified": "2026-11-27T14:38:22.098000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/NVDA_2026-11-09.json",
+      "size": 134057,
+      "etag": "a85be4e5ac4ac056141b8b67d3eeca41",
+      "last_modified": "2026-11-27T14:38:22.094000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/NVDA_2026-11-10.json",
+      "size": 128844,
+      "etag": "548d187569a972176f431c7524be6e40",
+      "last_modified": "2026-11-27T14:38:22.253000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/NVDA_2026-11-11.json",
+      "size": 133265,
+      "etag": "baa01d2f2da7a180c3b7f96b2ab91de6",
+      "last_modified": "2026-11-27T14:38:22.273000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/NVDA_2026-11-12.json",
+      "size": 136012,
+      "etag": "c6ef2a3e5b3c5cdb2ff7c768a8a4830c",
+      "last_modified": "2026-11-27T14:38:22.350000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/NVDA_2026-11-13.json",
+      "size": 139313,
+      "etag": "3647ca1d7717509800b88da657e108ee",
+      "last_modified": "2026-11-27T14:38:22.351000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/NVDA_2026-11-14.json",
+      "size": 73758,
+      "etag": "1a6da0ed35a018de2fe953519af48796",
+      "last_modified": "2026-11-27T14:38:22.378000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/NVDA_2026-11-15.json",
+      "size": 77543,
+      "etag": "e10ebf0bad8af7c9f502f3bcc4632253",
+      "last_modified": "2026-11-27T14:38:22.418000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/NVDA_2026-11-16.json",
+      "size": 140610,
+      "etag": "4680b875432779b4ab7dedd70d849fdf",
+      "last_modified": "2026-11-27T14:38:22.436000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/NVDA_2026-11-17.json",
+      "size": 135828,
+      "etag": "8ca4faefe7ca2be7306045218d382426",
+      "last_modified": "2026-11-27T14:38:22.499000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/NVDA_2026-11-18.json",
+      "size": 133844,
+      "etag": "a8c404ffbf64d82b80b325dcea5b8df8",
+      "last_modified": "2026-11-27T14:38:22.620000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/NVDA_2026-11-19.json",
+      "size": 135343,
+      "etag": "cd4e2664ac5a740318764fb1a6459bb9",
+      "last_modified": "2026-11-27T14:38:22.610000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/NVDA_2026-11-20.json",
+      "size": 136566,
+      "etag": "22d1a7016f6835d654287ad427a10a06",
+      "last_modified": "2026-11-27T14:38:22.729000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/NVDA_2026-11-21.json",
+      "size": 83193,
+      "etag": "6fdd5c4f68f49209aea2cb3b14c484ce",
+      "last_modified": "2026-11-27T14:38:22.848000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/NVDA_2026-11-22.json",
+      "size": 79092,
+      "etag": "1bfcd56a07bb2893bb097019c0c6b620",
+      "last_modified": "2026-11-27T14:38:22.757000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/NVDA_2026-11-23.json",
+      "size": 137082,
+      "etag": "94cb6ef593c8a17bee37788a7ec5fc34",
+      "last_modified": "2026-11-27T14:38:22.814000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/NVDA_2026-11-24.json",
+      "size": 141349,
+      "etag": "cf3abb43dca4645428be4d5f1c5f6500",
+      "last_modified": "2026-11-27T14:38:22.813000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/NVDA_2026-11-25.json",
+      "size": 137615,
+      "etag": "51519b42e9602560ca6b07ca02dbd5ba",
+      "last_modified": "2026-11-27T14:38:22.872000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/PLTR_2026-10-27.json",
+      "size": 10217,
+      "etag": "b03264d446e0e845c5756aaf180fb7a8",
+      "last_modified": "2026-11-27T14:38:22.973000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/PLTR_2026-10-28.json",
+      "size": 13046,
+      "etag": "e85092c814d7982b1a4c5c29faf1959c",
+      "last_modified": "2026-11-27T14:38:22.987000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/PLTR_2026-10-29.json",
+      "size": 10672,
+      "etag": "53646b259315e3d495c3f68005369cb6",
+      "last_modified": "2026-11-27T14:38:23.113000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/PLTR_2026-10-30.json",
+      "size": 8038,
+      "etag": "7347dc0e2aea0709f787d46586a08e78",
+      "last_modified": "2026-11-27T14:38:23.132000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/PLTR_2026-10-31.json",
+      "size": 4118,
+      "etag": "53baa552a065e110fc3fcbcf9c9089a3",
+      "last_modified": "2026-11-27T14:38:23.162000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/PLTR_2026-11-01.json",
+      "size": 12731,
+      "etag": "8d2e43cc86b5aa4c07760b501252bc64",
+      "last_modified": "2026-11-27T14:38:23.177000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/PLTR_2026-11-02.json",
+      "size": 46411,
+      "etag": "c5f0954fb347ef80cfc23c5e0e9358e4",
+      "last_modified": "2026-11-27T14:38:23.261000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/PLTR_2026-11-03.json",
+      "size": 68405,
+      "etag": "7115aa88f70f02b26d310701b97c6fdd",
+      "last_modified": "2026-11-27T14:38:23.227000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/PLTR_2026-11-04.json",
+      "size": 23961,
+      "etag": "f18ae21d4c202f6932d304267a2f22ad",
+      "last_modified": "2026-11-27T14:38:23.322000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/PLTR_2026-11-05.json",
+      "size": 17555,
+      "etag": "e7635afd875ad7cd206c0098f93d4bb0",
+      "last_modified": "2026-11-27T14:38:23.342000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/PLTR_2026-11-06.json",
+      "size": 15446,
+      "etag": "6790037b81dbd7c3aadb4300695e4a86",
+      "last_modified": "2026-11-27T14:38:23.459000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/PLTR_2026-11-07.json",
+      "size": 4652,
+      "etag": "944af376afff69b4fa2f8ac354db33db",
+      "last_modified": "2026-11-27T14:38:23.511000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/PLTR_2026-11-08.json",
+      "size": 3820,
+      "etag": "1b4574fb51613a9a51c6e25d591f1b6a",
+      "last_modified": "2026-11-27T14:38:23.542000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/PLTR_2026-11-09.json",
+      "size": 8816,
+      "etag": "74b30766c3879f464e0fa6a3acebf4dd",
+      "last_modified": "2026-11-27T14:38:23.523000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/PLTR_2026-11-10.json",
+      "size": 8948,
+      "etag": "f44d306b91179b4bfc5e3b4f3d358925",
+      "last_modified": "2026-11-27T14:38:23.588000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/PLTR_2026-11-11.json",
+      "size": 8846,
+      "etag": "63d0d62bccc1888e9deadce6603d76ad",
+      "last_modified": "2026-11-27T14:38:23.629000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/PLTR_2026-11-12.json",
+      "size": 14736,
+      "etag": "b44259bacf2f18763c37dd1eb86811d6",
+      "last_modified": "2026-11-27T14:38:23.692000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/PLTR_2026-11-13.json",
+      "size": 7228,
+      "etag": "3d4bc15e061f2f81106360a3297ba063",
+      "last_modified": "2026-11-27T14:38:23.693000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/PLTR_2026-11-14.json",
+      "size": 1339,
+      "etag": "4ef2636f30ed3a5bd797085646b10915",
+      "last_modified": "2026-11-27T14:38:23.817000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/PLTR_2026-11-15.json",
+      "size": 1685,
+      "etag": "03a8973f9de7ac26a2f0013023acf872",
+      "last_modified": "2026-11-27T14:38:23.877000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/PLTR_2026-11-16.json",
+      "size": 17036,
+      "etag": "847235ae85f0beca479bf489edb20219",
+      "last_modified": "2026-11-27T14:38:23.881000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/PLTR_2026-11-17.json",
+      "size": 12370,
+      "etag": "1176ec3f11159df8035e8ed7574d107c",
+      "last_modified": "2026-11-27T14:38:23.922000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/PLTR_2026-11-18.json",
+      "size": 10147,
+      "etag": "939b4a19056e128cb6c4c547e7555f99",
+      "last_modified": "2026-11-27T14:38:23.911000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/PLTR_2026-11-19.json",
+      "size": 9516,
+      "etag": "8780a0972a8647ba2f84e1450c936b3d",
+      "last_modified": "2026-11-27T14:38:24.054000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/PLTR_2026-11-20.json",
+      "size": 5862,
+      "etag": "7384787112056d1fe3876a19fe00e49d",
+      "last_modified": "2026-11-27T14:38:24.031000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/PLTR_2026-11-21.json",
+      "size": 2516,
+      "etag": "86b2819ce4ad522d23e21018f3d8ac68",
+      "last_modified": "2026-11-27T14:38:24.118000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/PLTR_2026-11-22.json",
+      "size": 3518,
+      "etag": "222388674057d669b012f78729181f98",
+      "last_modified": "2026-11-27T14:38:24.158000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/PLTR_2026-11-23.json",
+      "size": 9482,
+      "etag": "0dc3eb7bea1843d35c837372cd61cef8",
+      "last_modified": "2026-11-27T14:38:24.218000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/PLTR_2026-11-24.json",
+      "size": 12925,
+      "etag": "b739a5f6125f5365a9ee814af6ada588",
+      "last_modified": "2026-11-27T14:38:24.228000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/PLTR_2026-11-25.json",
+      "size": 13929,
+      "etag": "6d48f87b1f3003798fec60057759b365",
+      "last_modified": "2026-11-27T14:38:24.261000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/QQQ_2026-10-27.json",
+      "size": 18859,
+      "etag": "a0322ba00fe52dc77d11fb3f1a742703",
+      "last_modified": "2026-11-27T14:38:24.326000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/QQQ_2026-10-28.json",
+      "size": 18586,
+      "etag": "2893ca41ed0d234700255277e70b8ec6",
+      "last_modified": "2026-11-27T14:38:24.399000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/QQQ_2026-10-29.json",
+      "size": 19959,
+      "etag": "ddb1924d23b28593ee1244eff88dff66",
+      "last_modified": "2026-11-27T14:38:24.423000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/QQQ_2026-10-30.json",
+      "size": 20925,
+      "etag": "0953d8dd21f272ada1f3587c695a8521",
+      "last_modified": "2026-11-27T14:38:24.484000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/QQQ_2026-10-31.json",
+      "size": 5453,
+      "etag": "b1b83dd04e6a40e637914b14ebfa2725",
+      "last_modified": "2026-11-27T14:38:24.522000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/QQQ_2026-11-01.json",
+      "size": 5412,
+      "etag": "457cec090c3ad4243986f81860d7b6ac",
+      "last_modified": "2026-11-27T14:38:24.591000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/QQQ_2026-11-02.json",
+      "size": 23519,
+      "etag": "bac0a959c092fe7637e80a4ae41d8c69",
+      "last_modified": "2026-11-27T14:38:24.589000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/QQQ_2026-11-03.json",
+      "size": 34898,
+      "etag": "64093fc127502a74fbcba441629ad39e",
+      "last_modified": "2026-11-27T14:38:24.599000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/QQQ_2026-11-04.json",
+      "size": 25858,
+      "etag": "24858aae57cbf3e191869b439ef3493e",
+      "last_modified": "2026-11-27T14:38:24.699000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/QQQ_2026-11-05.json",
+      "size": 29745,
+      "etag": "3ecd4f42a773070249522ee808c410b0",
+      "last_modified": "2026-11-27T14:38:24.811000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/QQQ_2026-11-06.json",
+      "size": 40912,
+      "etag": "405350730ca5ccc6e9ad3bbc8abe71db",
+      "last_modified": "2026-11-27T14:38:24.780000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/QQQ_2026-11-07.json",
+      "size": 13805,
+      "etag": "d30adfa05b7aabc501f1fa1d43ab71e4",
+      "last_modified": "2026-11-27T14:38:24.858000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/QQQ_2026-11-08.json",
+      "size": 5381,
+      "etag": "8f9be567c3206464e255cb2792219f27",
+      "last_modified": "2026-11-27T14:38:24.909000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/QQQ_2026-11-09.json",
+      "size": 31262,
+      "etag": "5a6a66b3937064c4d8cc4a08143ef2a3",
+      "last_modified": "2026-11-27T14:38:24.925000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/QQQ_2026-11-10.json",
+      "size": 31326,
+      "etag": "ab5a06fc214e1c35eb348c72dd2d3db8",
+      "last_modified": "2026-11-27T14:38:24.961000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/QQQ_2026-11-11.json",
+      "size": 24855,
+      "etag": "ce0d407c9b89be17f8a054f2aaa969d5",
+      "last_modified": "2026-11-27T14:38:24.986000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/QQQ_2026-11-12.json",
+      "size": 33671,
+      "etag": "9a0d423cda0a559ef6e650f8ff3c959a",
+      "last_modified": "2026-11-27T14:38:25.079000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/QQQ_2026-11-13.json",
+      "size": 13951,
+      "etag": "b5415eb98b4937d05e2330f1ad8b4031",
+      "last_modified": "2026-11-27T14:38:25.150000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/QQQ_2026-11-14.json",
+      "size": 2,
+      "etag": "d751713988987e9331980363e24189ce",
+      "last_modified": "2026-11-27T14:38:25.216000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/QQQ_2026-11-15.json",
+      "size": 2,
+      "etag": "d751713988987e9331980363e24189ce",
+      "last_modified": "2026-11-27T14:38:25.206000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/QQQ_2026-11-16.json",
+      "size": 16616,
+      "etag": "af25809b25ba2a2a18bd0843020b11c8",
+      "last_modified": "2026-11-27T14:38:25.250000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/QQQ_2026-11-17.json",
+      "size": 21406,
+      "etag": "3e89ace6c43617b215448e85c8084ba3",
+      "last_modified": "2026-11-27T14:38:25.265000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/QQQ_2026-11-18.json",
+      "size": 19815,
+      "etag": "f001c7992daa1c53d11bd3af2670a289",
+      "last_modified": "2026-11-27T14:38:25.318000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/QQQ_2026-11-19.json",
+      "size": 28373,
+      "etag": "d773a19ce38dcbeef6b49c6188caf369",
+      "last_modified": "2026-11-27T14:38:25.413000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/QQQ_2026-11-20.json",
+      "size": 26366,
+      "etag": "461732272d039ddafde9bbb013f7bf70",
+      "last_modified": "2026-11-27T14:38:25.435000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/QQQ_2026-11-21.json",
+      "size": 8980,
+      "etag": "ffd04ceb6f9ff7b77ab99b2511dafeb9",
+      "last_modified": "2026-11-27T14:38:25.531000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/QQQ_2026-11-22.json",
+      "size": 4549,
+      "etag": "8af7ee8292ecc90e0975eff60669a915",
+      "last_modified": "2026-11-27T14:38:25.579000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/QQQ_2026-11-23.json",
+      "size": 31922,
+      "etag": "c48c41fc09c2622a80920fd8af31045a",
+      "last_modified": "2026-11-27T14:38:25.606000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/QQQ_2026-11-24.json",
+      "size": 28830,
+      "etag": "da39fe6afea059d56fbaebec2dec790d",
+      "last_modified": "2026-11-27T14:38:25.626000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/QQQ_2026-11-25.json",
+      "size": 31040,
+      "etag": "8e7a39a530a9cc78c08766bd909881d7",
+      "last_modified": "2026-11-27T14:38:25.628000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/SMH_2026-10-27.json",
+      "size": 4188,
+      "etag": "d95cc97162e6b11d198b38965254edd4",
+      "last_modified": "2026-11-27T14:38:25.686000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/SMH_2026-10-28.json",
+      "size": 3232,
+      "etag": "109b644424e1e68d254389a40386dcfa",
+      "last_modified": "2026-11-27T14:38:25.790000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/SMH_2026-10-29.json",
+      "size": 2300,
+      "etag": "15f52e50cf29e3240b15dfe4684c86b4",
+      "last_modified": "2026-11-27T14:38:25.806000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/SMH_2026-10-30.json",
+      "size": 6335,
+      "etag": "11f8b670f67a83145e79bf027f389291",
+      "last_modified": "2026-11-27T14:38:25.958000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/SMH_2026-10-31.json",
+      "size": 1510,
+      "etag": "94c0bb076d48b694d57505bf3507e9cd",
+      "last_modified": "2026-11-27T14:38:26.318000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/SMH_2026-11-01.json",
+      "size": 2,
+      "etag": "d751713988987e9331980363e24189ce",
+      "last_modified": "2026-11-27T14:38:26.007000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/SMH_2026-11-02.json",
+      "size": 4310,
+      "etag": "bd95f9699dfb2743305429c450f36079",
+      "last_modified": "2026-11-27T14:38:26.020000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/SMH_2026-11-03.json",
+      "size": 7673,
+      "etag": "22b1bd8e8efac036eb0ddb5a3ff34fd9",
+      "last_modified": "2026-11-27T14:38:26.107000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/SMH_2026-11-04.json",
+      "size": 6177,
+      "etag": "82d60ca5db0803937407b75e7d3cb034",
+      "last_modified": "2026-11-27T14:38:26.133000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/SMH_2026-11-05.json",
+      "size": 9379,
+      "etag": "5f43ce616b1b52c8458531b9d8314bf1",
+      "last_modified": "2026-11-27T14:38:26.172000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/SMH_2026-11-06.json",
+      "size": 13990,
+      "etag": "9e5abc3ab6353d7f28e86c2074e50250",
+      "last_modified": "2026-11-27T14:38:26.184000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/SMH_2026-11-07.json",
+      "size": 3975,
+      "etag": "75719bc12fc322762e129af82e95f478",
+      "last_modified": "2026-11-27T14:38:26.308000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/SMH_2026-11-08.json",
+      "size": 1671,
+      "etag": "e152251544d3d908ad19815f9b4a62d4",
+      "last_modified": "2026-11-27T14:38:26.358000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/SMH_2026-11-09.json",
+      "size": 8652,
+      "etag": "a178e7763a085f3e04f4f464f50fb469",
+      "last_modified": "2026-11-27T14:38:26.411000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/SMH_2026-11-10.json",
+      "size": 6132,
+      "etag": "620a46d5ce77a0828d72bb929e6602f8",
+      "last_modified": "2026-11-27T14:38:26.534000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/SMH_2026-11-11.json",
+      "size": 4786,
+      "etag": "91537f5b86662863149f810f9dcd0570",
+      "last_modified": "2026-11-27T14:38:26.531000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/SMH_2026-11-12.json",
+      "size": 8665,
+      "etag": "194005eace664ef0b13fd29b35634219",
+      "last_modified": "2026-11-27T14:38:26.563000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/SMH_2026-11-13.json",
+      "size": 4943,
+      "etag": "5db9ede0ca174de1b89e78c2f1f1da41",
+      "last_modified": "2026-11-27T14:38:26.580000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/SMH_2026-11-14.json",
+      "size": 2,
+      "etag": "d751713988987e9331980363e24189ce",
+      "last_modified": "2026-11-27T14:38:26.694000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/SMH_2026-11-15.json",
+      "size": 987,
+      "etag": "b36568d7374e6a832d08f9153a9a0e3b",
+      "last_modified": "2026-11-27T14:38:26.698000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/SMH_2026-11-16.json",
+      "size": 6142,
+      "etag": "d14011163e79420702626f546ff1ba51",
+      "last_modified": "2026-11-27T14:38:26.731000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/SMH_2026-11-17.json",
+      "size": 9943,
+      "etag": "5332c592ef034efa52332dbe80dae500",
+      "last_modified": "2026-11-27T14:38:26.849000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/SMH_2026-11-18.json",
+      "size": 8392,
+      "etag": "47d0d32308f4b52589dfeb3fa00102d4",
+      "last_modified": "2026-11-27T14:38:26.887000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/SMH_2026-11-19.json",
+      "size": 10348,
+      "etag": "df775facad5f4bd1024a1152b48ff85e",
+      "last_modified": "2026-11-27T14:38:26.902000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/SMH_2026-11-20.json",
+      "size": 8655,
+      "etag": "6ded10bec091ad91f0322e7f1386f9af",
+      "last_modified": "2026-11-27T14:38:26.935000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/SMH_2026-11-21.json",
+      "size": 2806,
+      "etag": "58ca28156c4b034c23ab35a8a71115d7",
+      "last_modified": "2026-11-27T14:38:26.971000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/SMH_2026-11-22.json",
+      "size": 757,
+      "etag": "efe185a0953ec53f915c78c3a552e774",
+      "last_modified": "2026-11-27T14:38:27.071000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/SMH_2026-11-23.json",
+      "size": 13581,
+      "etag": "b471aebe1d3bd50c85cf84a0bafa79c2",
+      "last_modified": "2026-11-27T14:38:27.063000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/SMH_2026-11-24.json",
+      "size": 11490,
+      "etag": "fd4c199cf0aa6548cf7369f94e9f6859",
+      "last_modified": "2026-11-27T14:38:27.132000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/SMH_2026-11-25.json",
+      "size": 10823,
+      "etag": "38ee3a97e003a9bd708b665e219a8c69",
+      "last_modified": "2026-11-27T14:38:27.209000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/TSLA_2026-10-27.json",
+      "size": 40239,
+      "etag": "7fd91aa2e6c6772788ba93dbaef98278",
+      "last_modified": "2026-11-27T14:38:27.242000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/TSLA_2026-10-28.json",
+      "size": 33385,
+      "etag": "a0bc5cfbb2f7f3956c57896c68c27719",
+      "last_modified": "2026-11-27T14:38:27.273000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/TSLA_2026-10-29.json",
+      "size": 25271,
+      "etag": "c9e0b532605e6a86fd1c6a786d57d4ec",
+      "last_modified": "2026-11-27T14:38:27.327000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/TSLA_2026-10-30.json",
+      "size": 28275,
+      "etag": "f67d4687cf6468c5a0512ed08cc7c3aa",
+      "last_modified": "2026-11-27T14:38:27.309000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/TSLA_2026-10-31.json",
+      "size": 5890,
+      "etag": "39259d5bd10e4685fc9a000b2accee7c",
+      "last_modified": "2026-11-27T14:38:27.440000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/TSLA_2026-11-01.json",
+      "size": 11687,
+      "etag": "1973b943c9c22309b3b165b4f6db9e33",
+      "last_modified": "2026-11-27T14:38:27.436000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/TSLA_2026-11-02.json",
+      "size": 37947,
+      "etag": "fba9265ab86b13437fda5b291fc78eb2",
+      "last_modified": "2026-11-27T14:38:27.462000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/TSLA_2026-11-03.json",
+      "size": 26090,
+      "etag": "17399a554c6913b834663ff4e73874cf",
+      "last_modified": "2026-11-27T14:38:27.557000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/TSLA_2026-11-04.json",
+      "size": 64134,
+      "etag": "e25f3399964a77d519c85228c1420e0e",
+      "last_modified": "2026-11-27T14:38:27.624000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/TSLA_2026-11-05.json",
+      "size": 39148,
+      "etag": "b94e92bacd180eed7c4d84c15d6caa3b",
+      "last_modified": "2026-11-27T14:38:27.659000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/TSLA_2026-11-06.json",
+      "size": 57482,
+      "etag": "33ed3f563b350e36735a021d9f361b09",
+      "last_modified": "2026-11-27T14:38:27.696000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/TSLA_2026-11-07.json",
+      "size": 15821,
+      "etag": "5229c17961b3e66ae762cb33dcae6c9b",
+      "last_modified": "2026-11-27T14:38:27.710000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/TSLA_2026-11-08.json",
+      "size": 9336,
+      "etag": "322cbe2ecffa0a3bfe09180a02e11084",
+      "last_modified": "2026-11-27T14:38:27.804000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/TSLA_2026-11-09.json",
+      "size": 39870,
+      "etag": "c101e1a1e36af832dde5b4eb7ca49d55",
+      "last_modified": "2026-11-27T14:38:27.838000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/TSLA_2026-11-10.json",
+      "size": 22353,
+      "etag": "9bb3aa81a5b623c3a57cca5d7e0a9981",
+      "last_modified": "2026-11-27T14:38:27.831000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/TSLA_2026-11-11.json",
+      "size": 27663,
+      "etag": "bf83927964c7f217abd6bb101229cf97",
+      "last_modified": "2026-11-27T14:38:27.963000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/TSLA_2026-11-12.json",
+      "size": 39435,
+      "etag": "6feed6485fab0b172c131c834d0deaaa",
+      "last_modified": "2026-11-27T14:38:27.997000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/TSLA_2026-11-13.json",
+      "size": 38380,
+      "etag": "4f3c0ed0972f7f32c40e04b8c0bd27b3",
+      "last_modified": "2026-11-27T14:38:28.022000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/TSLA_2026-11-14.json",
+      "size": 12725,
+      "etag": "9d43e6081a2fea87f90b4578e808bf4b",
+      "last_modified": "2026-11-27T14:38:28.082000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/TSLA_2026-11-15.json",
+      "size": 9353,
+      "etag": "ffb20c45ffdc9615c0ac33ad2a856011",
+      "last_modified": "2026-11-27T14:38:28.087000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/TSLA_2026-11-16.json",
+      "size": 38603,
+      "etag": "6e5b04eaf52ff0efd80283ce76c2de58",
+      "last_modified": "2026-11-27T14:38:28.187000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/TSLA_2026-11-17.json",
+      "size": 34946,
+      "etag": "99e56fa7c660114f446cd396b56e3df0",
+      "last_modified": "2026-11-27T14:38:28.250000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/TSLA_2026-11-18.json",
+      "size": 31440,
+      "etag": "35c9757b369c21afe078696da7432d02",
+      "last_modified": "2026-11-27T14:38:28.296000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/TSLA_2026-11-19.json",
+      "size": 35242,
+      "etag": "a3fdb71e0ecff385f9fa3df37deb3c6e",
+      "last_modified": "2026-11-27T14:38:28.334000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/TSLA_2026-11-20.json",
+      "size": 29532,
+      "etag": "05a2530c97a21e5e18b5321aefa0332c",
+      "last_modified": "2026-11-27T14:38:28.352000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/TSLA_2026-11-21.json",
+      "size": 10068,
+      "etag": "0fbf627220cccf08d1ea239064bb03d8",
+      "last_modified": "2026-11-27T14:38:28.390000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/TSLA_2026-11-22.json",
+      "size": 7086,
+      "etag": "d962d4c1f8804e5eec45dc27f861da7e",
+      "last_modified": "2026-11-27T14:38:28.477000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/TSLA_2026-11-23.json",
+      "size": 41671,
+      "etag": "0b3cd5cf02e8c82d6f229a486e262a34",
+      "last_modified": "2026-11-27T14:38:28.535000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/TSLA_2026-11-24.json",
+      "size": 40788,
+      "etag": "2a3eaa1536be2eee55fad9071f054be7",
+      "last_modified": "2026-11-27T14:38:28.568000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/TSLA_2026-11-25.json",
+      "size": 33128,
+      "etag": "23e356c276254dbd26fc1f302a4a721d",
+      "last_modified": "2026-11-27T14:38:28.607000+00:00"
+    },
+    {
+      "key": "raw/finnhub/20261126T163735417596Z/manifest.json",
+      "size": 122079,
+      "etag": "527b6bbc28e955ad2aa73228815a384a",
+      "last_modified": "2026-11-27T14:38:28.669000+00:00"
+    },
+    {
+      "key": "raw/gdelt/20261126T163923541656Z/20261119.export.CSV.zip",
+      "size": 8109734,
+      "etag": "9cbb3b031b04c82aef17331ef41d3886",
+      "last_modified": "2026-11-27T14:38:28.978000+00:00"
+    },
+    {
+      "key": "raw/gdelt/20261126T163923541656Z/20261120.export.CSV.zip",
+      "size": 7395331,
+      "etag": "9365f629c29fd0c367249028a6b7bf09",
+      "last_modified": "2026-11-27T14:38:29.150000+00:00"
+    },
+    {
+      "key": "raw/gdelt/20261126T163923541656Z/20261121.export.CSV.zip",
+      "size": 4320866,
+      "etag": "b2c5833e43bd1b426fa2cd471efef1b6",
+      "last_modified": "2026-11-27T14:38:29.194000+00:00"
+    },
+    {
+      "key": "raw/gdelt/20261126T163923541656Z/20261122.export.CSV.zip",
+      "size": 3416874,
+      "etag": "9ecec989ef7111c372e4db8729928089",
+      "last_modified": "2026-11-27T14:38:29.036000+00:00"
+    },
+    {
+      "key": "raw/gdelt/20261126T163923541656Z/20261123.export.CSV.zip",
+      "size": 6242990,
+      "etag": "701da858673cceb30487fd581cde59fc",
+      "last_modified": "2026-11-27T14:38:29.181000+00:00"
+    },
+    {
+      "key": "raw/gdelt/20261126T163923541656Z/20261124.export.CSV.zip",
+      "size": 7100959,
+      "etag": "a3bd3731f08f3c9ec770173142205e10",
+      "last_modified": "2026-11-27T14:38:29.149000+00:00"
+    },
+    {
+      "key": "raw/gdelt/20261126T163923541656Z/20261125.export.CSV.zip",
+      "size": 7351365,
+      "etag": "d8d1a7563253533081f08f488d5c61bf",
+      "last_modified": "2026-11-27T14:38:29.233000+00:00"
+    },
+    {
+      "key": "raw/gdelt/20261126T163923541656Z/manifest.json",
+      "size": 5210,
+      "etag": "129a9f9feec12765594ec052b13fe7c4",
+      "last_modified": "2026-11-27T14:38:29.033000+00:00"
+    },
+    {
+      "key": "raw/gdelt/20261126T163923541656Z/md5sums",
+      "size": 293116,
+      "etag": "e66bcacccaa3779b512e5d2bb3dc62d6",
+      "last_modified": "2026-11-27T14:38:29.385000+00:00"
+    },
+    {
+      "key": "raw/marketaux/20261126T163735442987Z/ASML.AS_p01.json",
+      "size": 3829,
+      "etag": "82eacc7b5818628cb3516fea71f7e498",
+      "last_modified": "2026-11-27T14:38:29.378000+00:00"
+    },
+    {
+      "key": "raw/marketaux/20261126T163735442987Z/ASML.AS_p02.json",
+      "size": 4232,
+      "etag": "7c35812b20c38bb953a4bbddc6ca5116",
+      "last_modified": "2026-11-27T14:38:29.436000+00:00"
+    },
+    {
+      "key": "raw/marketaux/20261126T163735442987Z/ASML.AS_p03.json",
+      "size": 2692,
+      "etag": "2ab08b63d1cf8cb5567410b3e6b30fd9",
+      "last_modified": "2026-11-27T14:38:29.523000+00:00"
+    },
+    {
+      "key": "raw/marketaux/20261126T163735442987Z/ITX.MC_p01.json",
+      "size": 62,
+      "etag": "7bcb408d36ec4724d35c9ae04e98b5de",
+      "last_modified": "2026-11-27T14:38:29.520000+00:00"
+    },
+    {
+      "key": "raw/marketaux/20261126T163735442987Z/NOVO-B.CO_p01.json",
+      "size": 62,
+      "etag": "7bcb408d36ec4724d35c9ae04e98b5de",
+      "last_modified": "2026-11-27T14:38:29.535000+00:00"
+    },
+    {
+      "key": "raw/marketaux/20261126T163735442987Z/RHM.DE_p01.json",
+      "size": 2839,
+      "etag": "365d38dda6a57c0abe4d48415a681ecc",
+      "last_modified": "2026-11-27T14:38:29.549000+00:00"
+    },
+    {
+      "key": "raw/marketaux/20261126T163735442987Z/SAN.MC_p01.json",
+      "size": 2489,
+      "etag": "fb0105ec83d11566446e3a30cba35dd7",
+      "last_modified": "2026-11-27T14:38:29.602000+00:00"
+    },
+    {
+      "key": "raw/marketaux/20261126T163735442987Z/SAP.DE_p01.json",
+      "size": 4467,
+      "etag": "38561710504fb1036a68cb2ab2c20c5d",
+      "last_modified": "2026-11-27T14:38:29.744000+00:00"
+    },
+    {
+      "key": "raw/marketaux/20261126T163735442987Z/SAP.DE_p02.json",
+      "size": 3956,
+      "etag": "86328359e4bffab04711430462d9797d",
+      "last_modified": "2026-11-27T14:38:29.734000+00:00"
+    },
+    {
+      "key": "raw/marketaux/20261126T163735442987Z/SAP.DE_p03.json",
+      "size": 4066,
+      "etag": "bf506fca3e38bedb8c7e77514249e3fc",
+      "last_modified": "2026-11-27T14:38:29.825000+00:00"
+    },
+    {
+      "key": "raw/marketaux/20261126T163735442987Z/manifest.json",
+      "size": 9692,
+      "etag": "978509937a5304e14c6d27fc37d99245",
+      "last_modified": "2026-11-27T14:38:29.895000+00:00"
+    },
+    {
+      "key": "raw/marketaux/20261126T163817873234Z/ASML.AS_p01.json",
+      "size": 4219,
+      "etag": "842810100b1c9d3a47bbb9452b9bce2b",
+      "last_modified": "2026-11-27T14:38:29.903000+00:00"
+    },
+    {
+      "key": "raw/marketaux/20261126T163817873234Z/ASML.AS_p02.json",
+      "size": 5016,
+      "etag": "d77f3c5fcdb4c500f00fc9b261ed0da6",
+      "last_modified": "2026-11-27T14:38:29.961000+00:00"
+    },
+    {
+      "key": "raw/marketaux/20261126T163817873234Z/ASML.AS_p03.json",
+      "size": 4526,
+      "etag": "53191c7ce7d0c2fc06ea256f1113168d",
+      "last_modified": "2026-11-27T14:38:29.930000+00:00"
+    },
+    {
+      "key": "raw/marketaux/20261126T163817873234Z/ASML.AS_p04.json",
+      "size": 4872,
+      "etag": "cabf3b529a078a1500b79e6c116bc505",
+      "last_modified": "2026-11-27T14:38:29.979000+00:00"
+    },
+    {
+      "key": "raw/marketaux/20261126T163817873234Z/ITX.MC_p01.json",
+      "size": 62,
+      "etag": "7bcb408d36ec4724d35c9ae04e98b5de",
+      "last_modified": "2026-11-27T14:38:30.093000+00:00"
+    },
+    {
+      "key": "raw/marketaux/20261126T163817873234Z/NOVO-B.CO_p01.json",
+      "size": 4204,
+      "etag": "f095a5e2aa5968011f3d6708337dfc9b",
+      "last_modified": "2026-11-27T14:38:30.173000+00:00"
+    },
+    {
+      "key": "raw/marketaux/20261126T163817873234Z/NOVO-B.CO_p02.json",
+      "size": 3913,
+      "etag": "a16566055d622083d156b9f8a4eeb09a",
+      "last_modified": "2026-11-27T14:38:30.267000+00:00"
+    },
+    {
+      "key": "raw/marketaux/20261126T163817873234Z/NOVO-B.CO_p03.json",
+      "size": 4951,
+      "etag": "d8e86aac1705d7add01c2e9a7cb46400",
+      "last_modified": "2026-11-27T14:38:30.272000+00:00"
+    },
+    {
+      "key": "raw/marketaux/20261126T163817873234Z/NOVO-B.CO_p04.json",
+      "size": 4336,
+      "etag": "11e053b0abc8cfc2e5b15b996998e09f",
+      "last_modified": "2026-11-27T14:38:30.285000+00:00"
+    },
+    {
+      "key": "raw/marketaux/20261126T163817873234Z/NOVO-B.CO_p05.json",
+      "size": 3800,
+      "etag": "c491cd2fb751b14fd893ec4c65a9eeb7",
+      "last_modified": "2026-11-27T14:38:30.308000+00:00"
+    },
+    {
+      "key": "raw/marketaux/20261126T163817873234Z/NOVO-B.CO_p06.json",
+      "size": 4387,
+      "etag": "6a10eeff82438bc0da58689559dae5d4",
+      "last_modified": "2026-11-27T14:38:30.380000+00:00"
+    },
+    {
+      "key": "raw/marketaux/20261126T163817873234Z/NOVO-B.CO_p07.json",
+      "size": 2744,
+      "etag": "69a9a9cb48e4ef73f1b0cddd67d4da86",
+      "last_modified": "2026-11-27T14:38:30.349000+00:00"
+    },
+    {
+      "key": "raw/marketaux/20261126T163817873234Z/RHM.DE_p01.json",
+      "size": 3896,
+      "etag": "97a141f109193a60806c665fc2d00dd5",
+      "last_modified": "2026-11-27T14:38:30.444000+00:00"
+    },
+    {
+      "key": "raw/marketaux/20261126T163817873234Z/SAN.MC_p01.json",
+      "size": 3215,
+      "etag": "28398de225acdbc059f2a6a7a9480f88",
+      "last_modified": "2026-11-27T14:38:30.536000+00:00"
+    },
+    {
+      "key": "raw/marketaux/20261126T163817873234Z/SAP.DE_p01.json",
+      "size": 6060,
+      "etag": "6d999a8c109fed27b3bdab410f1879af",
+      "last_modified": "2026-11-27T14:38:30.626000+00:00"
+    },
+    {
+      "key": "raw/marketaux/20261126T163817873234Z/SAP.DE_p02.json",
+      "size": 5004,
+      "etag": "fb5d648c8a449a4d86a70053a09c3a53",
+      "last_modified": "2026-11-27T14:38:30.647000+00:00"
+    },
+    {
+      "key": "raw/marketaux/20261126T163817873234Z/SAP.DE_p03.json",
+      "size": 5213,
+      "etag": "bd96302a1d4265fa3e0592c9968d0034",
+      "last_modified": "2026-11-27T14:38:30.645000+00:00"
+    },
+    {
+      "key": "raw/marketaux/20261126T163817873234Z/manifest.json",
+      "size": 16779,
+      "etag": "d8a322ba008545cfb0d98adc7b5bd6a6",
+      "last_modified": "2026-11-27T14:38:30.664000+00:00"
+    },
+    {
+      "key": "raw/yahoo/20261023T182525773928Z/AAPL.json",
+      "size": 16386,
+      "etag": "13fd14e5095464e8d5b01199aaab2d18",
+      "last_modified": "2026-11-27T14:38:30.715000+00:00"
+    },
+    {
+      "key": "raw/yahoo/20261023T182525773928Z/AMZN.json",
+      "size": 16486,
+      "etag": "20281e77040d515eab3fadf4c9522b0a",
+      "last_modified": "2026-11-27T14:38:30.741000+00:00"
+    },
+    {
+      "key": "raw/yahoo/20261023T182525773928Z/GOOGL.json",
+      "size": 16438,
+      "etag": "48e1fbc5324410efbe4128a8c73ad581",
+      "last_modified": "2026-11-27T14:38:30.794000+00:00"
+    },
+    {
+      "key": "raw/yahoo/20261023T182525773928Z/JPM.json",
+      "size": 16076,
+      "etag": "fc049d246eadbd1e49a4bb54d69507a8",
+      "last_modified": "2026-11-27T14:38:30.927000+00:00"
+    },
+    {
+      "key": "raw/yahoo/20261023T182525773928Z/META.json",
+      "size": 15657,
+      "etag": "8477096320b733ab47876ebe0f180ec0",
+      "last_modified": "2026-11-27T14:38:30.966000+00:00"
+    },
+    {
+      "key": "raw/yahoo/20261023T182525773928Z/MSFT.json",
+      "size": 16445,
+      "etag": "d3ffccc1210cd43abc3b91a47593ec3e",
+      "last_modified": "2026-11-27T14:38:30.979000+00:00"
+    },
+    {
+      "key": "raw/yahoo/20261023T182525773928Z/NFLX.json",
+      "size": 16306,
+      "etag": "0fbbaaa90b86cdae99498d7245b187da",
+      "last_modified": "2026-11-27T14:38:31.004000+00:00"
+    },
+    {
+      "key": "raw/yahoo/20261023T182525773928Z/NVDA.json",
+      "size": 16769,
+      "etag": "4f050aaca412feb4938c423d06d409e4",
+      "last_modified": "2026-11-27T14:38:31.054000+00:00"
+    },
+    {
+      "key": "raw/yahoo/20261023T182525773928Z/TSLA.json",
+      "size": 16278,
+      "etag": "0df65a0ec06532ee8459a82517927509",
+      "last_modified": "2026-11-27T14:38:31.082000+00:00"
+    },
+    {
+      "key": "raw/yahoo/20261023T182525773928Z/V.json",
+      "size": 16001,
+      "etag": "51a831e7d5fbe850eeffb11d7e6b1ddc",
+      "last_modified": "2026-11-27T14:38:31.109000+00:00"
+    },
+    {
+      "key": "raw/yahoo/20261023T182525773928Z/manifest.json",
+      "size": 4694,
+      "etag": "bb8eff519101776d7b0b9c676094d432",
+      "last_modified": "2026-11-27T14:38:31.158000+00:00"
+    },
+    {
+      "key": "raw/yahoo/20261126T150351205100Z/AAPL.json",
+      "size": 163959,
+      "etag": "25c884be6adfeac21eefbedf27b63cc3",
+      "last_modified": "2026-11-27T14:38:31.319000+00:00"
+    },
+    {
+      "key": "raw/yahoo/20261126T150351205100Z/AMD.json",
+      "size": 161184,
+      "etag": "3a9684b61957b816c74fad026bb76ae0",
+      "last_modified": "2026-11-27T14:38:31.317000+00:00"
+    },
+    {
+      "key": "raw/yahoo/20261126T150351205100Z/ASML.AS.json",
+      "size": 144794,
+      "etag": "d132099828b3732c64949026e0cc120b",
+      "last_modified": "2026-11-27T14:38:31.340000+00:00"
+    },
+    {
+      "key": "raw/yahoo/20261126T150351205100Z/ITX.MC.json",
+      "size": 164210,
+      "etag": "87601de6682b06de833c29872d9a5794",
+      "last_modified": "2026-11-27T14:38:31.383000+00:00"
+    },
+    {
+      "key": "raw/yahoo/20261126T150351205100Z/NOVO-B.CO.json",
+      "size": 142181,
+      "etag": "c56f300e44ee900a3bc1ae64941678d6",
+      "last_modified": "2026-11-27T14:38:31.436000+00:00"
+    },
+    {
+      "key": "raw/yahoo/20261126T150351205100Z/NVDA.json",
+      "size": 166691,
+      "etag": "0e2252a64e4a605c9e8bdac13302ab01",
+      "last_modified": "2026-11-27T14:38:31.447000+00:00"
+    },
+    {
+      "key": "raw/yahoo/20261126T150351205100Z/PLTR.json",
+      "size": 162527,
+      "etag": "189eabae5f3da327b607275abc0e5753",
+      "last_modified": "2026-11-27T14:38:31.469000+00:00"
+    },
+    {
+      "key": "raw/yahoo/20261126T150351205100Z/QQQ.json",
+      "size": 161086,
+      "etag": "c78a46e9c0a90c78f64df71254eb45ef",
+      "last_modified": "2026-11-27T14:38:31.679000+00:00"
+    },
+    {
+      "key": "raw/yahoo/20261126T150351205100Z/RHM.DE.json",
+      "size": 138952,
+      "etag": "ec12ad63ae082b52198701e2643206a6",
+      "last_modified": "2026-11-27T14:38:31.706000+00:00"
+    },
+    {
+      "key": "raw/yahoo/20261126T150351205100Z/SAN.MC.json",
+      "size": 169235,
+      "etag": "50d426ecdfd58791a36adc31b11c5bdc",
+      "last_modified": "2026-11-27T14:38:31.702000+00:00"
+    },
+    {
+      "key": "raw/yahoo/20261126T150351205100Z/SAP.DE.json",
+      "size": 160591,
+      "etag": "ece827f8d51ccdff847a4c52b2bc52b2",
+      "last_modified": "2026-11-27T14:38:31.687000+00:00"
+    },
+    {
+      "key": "raw/yahoo/20261126T150351205100Z/SMH.json",
+      "size": 162022,
+      "etag": "b8021913df9ab7721acc4461a058e872",
+      "last_modified": "2026-11-27T14:38:31.733000+00:00"
+    },
+    {
+      "key": "raw/yahoo/20261126T150351205100Z/TSLA.json",
+      "size": 160996,
+      "etag": "545ce908d5717f787be47e6a27ac07a9",
+      "last_modified": "2026-11-27T14:38:31.819000+00:00"
+    },
+    {
+      "key": "raw/yahoo/20261126T150351205100Z/manifest.json",
+      "size": 10151,
+      "etag": "4eb3e1e850812a358815c9df3fb2d1ff",
+      "last_modified": "2026-11-27T14:38:31.820000+00:00"
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "fecha": "2026-11-27",
+  "servicio": "Cloudflare R2",
+  "bucket": "lasalle-market-lake",
+  "ubicacion": {
+    "lake_uri": "s3a://lasalle-market-lake",
+    "raw": "raw/",
+    "clean": "clean/prices/",
+    "curated": "curated/features/",
+    "quarantine": "quarantine/prices/"
+  },
+  "escritura": {
+    "objetos_raw": 312,
+    "bytes_raw": 55934378,
+    "manifiestos": 11,
+    "ficheros_verificados_contra_manifiesto": 301,
+    "primera_subida": {
+      "subido": 312
+    },
+    "segundos_primera": 15.8,
+    "segunda_subida_idempotente": {
+      "ya_estaba": 312
+    },
+    "segundos_segunda": 4.77,
+    "huella_raw": "6ee55db16c2eeebe930eb6967c3861f04fbf48a654f47105cd8d22ea8d406f6a"
+  },
+  "bucket_tras_etl": {
+    "objetos": 395,
+    "bytes": 57592696,
+    "por_prefijo": {
+      "clean/prices/": {
+        "objetos": 74,
+        "bytes": 1632139
+      },
+      "curated/features/": {
+        "objetos": 7,
+        "bytes": 18956
+      },
+      "quarantine/prices/": {
+        "objetos": 2,
+        "bytes": 7223
+      },
+      "raw/alphavantage/": {
+        "objetos": 17,
+        "bytes": 358272
+      },
+      "raw/estudio/": {
+        "objetos": 9,
+        "bytes": 1286237
+      },
+      "raw/finnhub/": {
+        "objetos": 223,
+        "bytes": 7691726
+      },
+      "raw/gdelt/": {
+        "objetos": 9,
+        "bytes": 44236445
+      },
+      "raw/marketaux/": {
+        "objetos": 29,
+        "bytes": 125583
+      },
+      "raw/yahoo/": {
+        "objetos": 25,
+        "bytes": 2236115
+      }
+    }
+  },
+  "lectura_desde_etl": {
+    "raw_uri": "s3a://lasalle-market-lake/raw",
+    "lake_uri": "s3a://lasalle-market-lake",
+    "result": "warning",
+    "read": 19821,
+    "rejected": 1,
+    "superseded_rows": 426,
+    "clean": 19394,
+    "parquet_reread": 19394,
+    "quarantine_reread": 1,
+    "companies": 13,
+    "snapshot_date": "2026-11-25",
+    "outputs": {
+      "table_format": "delta",
+      "clean_path": "s3a://lasalle-market-lake/clean/prices",
+      "quarantine_path": "s3a://lasalle-market-lake/quarantine/prices",
+      "features_path": "s3a://lasalle-market-lake/curated/features",
+      "features_csv": "lake/curated/features.csv",
+      "features_csv_sha256": "67abc4d088089bdfbd781fe9c33ec9b91a7378f03fed0065a29a3f3e01148ad3"
+    },
+    "checks_todos_true": true,
+    "segundos_ejecucion_1": 257,
+    "segundos_ejecucion_2": 220,
+    "ejecucion_2_clean_this_run": {
+      "rows_upserted": 0,
+      "rows_deleted": 0,
+      "committed": false
+    },
+    "features_csv_sha256_igual_al_local": true
+  },
+  "recuperacion": {
+    "carpeta": ".work/recuperacion (vacía al empezar)",
+    "restaurar": {
+      "restaurado": 312
+    },
+    "segundos_restaurar": 9.89,
+    "huella_raw_restaurada": "6ee55db16c2eeebe930eb6967c3861f04fbf48a654f47105cd8d22ea8d406f6a",
+    "huella_raw_igual_a_la_subida": true,
+    "diff_r_raw_local_vs_restaurado": "sin diferencias (diff -r)",
+    "segundos_etl": 67,
+    "segundos_total_aprox": 76.9,
+    "result": "warning",
+    "read": 19821,
+    "clean": 19394,
+    "rejected": 1,
+    "features_csv_sha256": "67abc4d088089bdfbd781fe9c33ec9b91a7378f03fed0065a29a3f3e01148ad3",
+    "features_csv_sha256_igual_al_local": true
+  },
+  "huellas": {
+    "local_igual_r2": true,
+    "local_igual_recuperacion": true,
+    "raw_ficheros": 312,
+    "raw_coincide_con_manifiestos": true,
+    "clean_filas": 19394,
+    "clean_duplicados": 0,
+    "clean_contenido_sha256": "359a879334b0370f114d46f8c8a24a8deca8a0e191bb40314670dc2bcf0240ff",
+    "features_contenido_sha256": "cc7a3eaa13943f531d9b37c3f907561a6d6915738187d0273db37b3442580ba9",
+    "features_csv_sha256": "67abc4d088089bdfbd781fe9c33ec9b91a7378f03fed0065a29a3f3e01148ad3"
+  },
+  "secretos_en_evidencias": "ninguno (comprobado buscando los valores de R2_ACCOUNT_ID, R2_ACCESS_KEY_ID y R2_SECRET_ACCESS_KEY)",
+  "todo_correcto": true
+}

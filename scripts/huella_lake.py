@@ -14,6 +14,12 @@ Escribe un JSON con:
 * features (tabla Delta, versión actual): filas por snapshot_date y hash del contenido (sin etl_run_at), SHA de features.csv;
 * quality: los recuentos de reports/quality.json (sin marcas de tiempo).
 Dos ejecuciones seguidas del ETL sobre el mismo raw deben dar exactamente la misma huella.
+
+Con --lake s3a://<bucket> (servicio etl-r2) el raw, clean, la cuarentena y features se leen
+DEL BUCKET (los nombres del raw se dan como lake/raw/..., igual que en local, para poder
+comparar las dos huellas); features.csv y quality.json se leen de --root:
+
+    docker compose run --rm -T etl-r2 --master "local[1]" /workspace/scripts/huella_lake.py         --root /workspace/.work/r2/etl --lake s3a://<R2_BUCKET> --salida /workspace/.work/r2/huella.json
 """
 import argparse
 import hashlib
@@ -32,6 +38,30 @@ CAMPOS_QUALITY = ("result", "read", "passed", "rejected", "rejected_by_reason", 
 
 def sha256_fichero(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def huella_raw_remota(spark, lake):
+    """Huella del raw del bucket: se listan TODOS los objetos de <lake>/raw con el FileSystem de
+    Hadoop (también _fallidas, que el listado de Spark ocultaría) y Spark calcula su SHA-256."""
+    almacen = etl_spark.RawHadoop(spark, etl_spark.ruta_lake(lake, "raw"))
+    raiz = almacen._path(almacen.raiz)
+    iterador = almacen.fs.listFiles(raiz, True)
+    rutas = []
+    while iterador.hasNext():
+        rutas.append(str(iterador.next().getPath().toString()))
+    rutas.sort()
+    ficheros = dict(zip((almacen.nombre(r) for r in rutas), almacen.sha256(rutas)))
+    distintos = []
+    for ruta in rutas:
+        # Igual que huella_raw: solo lake/raw/<fuente>/<descarga>/manifest.json.
+        partes = almacen.nombre(ruta).split("/")
+        if len(partes) == 5 and partes[-1] == "manifest.json":
+            for entrada in json.loads(almacen.leer(ruta).decode("utf-8")).get("files", []):
+                nombre = almacen.nombre(almacen.junto_a(ruta, entrada["file"]))
+                if ficheros.get(nombre) != entrada.get("sha256"):
+                    distintos.append(nombre)
+    return {"ficheros": len(ficheros), "sha256": ficheros, "coinciden_con_manifiesto": not distintos,
+            "distintos_del_manifiesto": distintos}
 
 
 def huella_raw(root):
@@ -65,7 +95,7 @@ def huella_clean(spark, path):
 
 
 def huella_cuarentena(spark, path):
-    if not path.exists():
+    if not etl_spark._existe(spark, str(path)):
         return None
     df = spark.read.parquet(str(path))
     clave = ("ticker", "download_id", "date", "row_index")
@@ -75,8 +105,8 @@ def huella_cuarentena(spark, path):
             "contenido": hash_contenido(df, ("ingested_at",), clave)}
 
 
-def huella_features(spark, root):
-    df = etl_spark.leer_delta(spark, str(root / "lake/curated/features"))
+def huella_features(spark, root, lake):
+    df = etl_spark.leer_delta(spark, etl_spark.ruta_lake(lake, "curated/features"))
     por_foto = {str(r["snapshot_date"]): int(r["count"]) for r in df.groupBy("snapshot_date").count().collect()}
     csv_path = root / "lake/curated/features.csv"
     return {"filas_por_snapshot_date": por_foto,
@@ -98,15 +128,21 @@ def huella_quality(root):
 def main():
     parser = argparse.ArgumentParser(description="Huella del lake (reproceso idempotente).")
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument("--lake", help="URI del lake (s3a://<bucket>); por defecto <root>/lake")
     parser.add_argument("--salida", type=Path, required=True)
     args = parser.parse_args()
-    spark = etl_spark.crear_sesion(nombre="huella-lake", master="local[1]")
+    conf = {}
+    if args.lake:
+        import os
+        args.lake, conf, _ = etl_spark.configuracion_lake(dict(os.environ, LAKE_URI=args.lake))
+    lake = args.lake or str(args.root / "lake")
+    spark = etl_spark.crear_sesion(conf, nombre="huella-lake", master="local[1]")
     spark.sparkContext.setLogLevel("ERROR")
     try:
-        huella = {"raw": huella_raw(args.root),
-                  "clean": huella_clean(spark, args.root / "lake/clean/prices"),
-                  "quarantine": huella_cuarentena(spark, args.root / "lake/quarantine/prices"),
-                  "features": huella_features(spark, args.root),
+        huella = {"raw": huella_raw_remota(spark, lake) if args.lake else huella_raw(args.root),
+                  "clean": huella_clean(spark, etl_spark.ruta_lake(lake, "clean/prices")),
+                  "quarantine": huella_cuarentena(spark, etl_spark.ruta_lake(lake, "quarantine/prices")),
+                  "features": huella_features(spark, args.root, lake),
                   "quality": huella_quality(args.root)}
     finally:
         spark.stop()
