@@ -1,0 +1,1876 @@
+{
+  "generated_at": "2026-11-28T11:41:21+00:00",
+  "metodo": {
+    "universo": [
+      "NVDA",
+      "AMD",
+      "TSLA",
+      "PLTR",
+      "AAPL",
+      "SMH",
+      "QQQ",
+      "SAP.DE",
+      "ASML.AS",
+      "RHM.DE",
+      "SAN.MC",
+      "ITX.MC",
+      "NOVO-B.CO"
+    ],
+    "precio": "adj_close (close si al valor le falta adj_close)",
+    "fuente_precios": "lake/clean/prices (Delta)",
+    "ultima_sesion_comun": "2026-11-25",
+    "corte": "domingo; señales con la última sesión <= domingo (ventanas de Spark solo hacia atrás)",
+    "resolucion": "última sesión <= domingo + 7/28/91 días frente a la última <= domingo; acierto >= +10 %",
+    "train": "domingos con vencimiento <= 2024-12-31",
+    "test": "domingos >= 2025-01-01 ya vencidos",
+    "criterio_cambio": "mejora >= 5 puntos frente a R0 en train y en test, y z >= 1.64 en test (n efectivo = semanas / solape)",
+    "rejillas": {
+      "R0": [
+        {}
+      ],
+      "R1": [
+        {
+          "umbral": 0.05
+        },
+        {
+          "umbral": 0.1
+        },
+        {
+          "umbral": 0.15
+        }
+      ],
+      "R2": [
+        {}
+      ],
+      "R3": [
+        {
+          "k": 0.5
+        },
+        {
+          "k": 1.0
+        },
+        {
+          "k": 2.0
+        }
+      ],
+      "R4": [
+        {
+          "umbral": 0.1
+        },
+        {
+          "umbral": 0.15
+        },
+        {
+          "umbral": 0.2
+        }
+      ],
+      "R5": [
+        {}
+      ],
+      "R6": [
+        {
+          "umbral": 0.05,
+          "k": 0.5
+        },
+        {
+          "umbral": 0.05,
+          "k": 1.0
+        },
+        {
+          "umbral": 0.05,
+          "k": 2.0
+        },
+        {
+          "umbral": 0.1,
+          "k": 0.5
+        },
+        {
+          "umbral": 0.1,
+          "k": 1.0
+        },
+        {
+          "umbral": 0.1,
+          "k": 2.0
+        },
+        {
+          "umbral": 0.15,
+          "k": 0.5
+        },
+        {
+          "umbral": 0.15,
+          "k": 1.0
+        },
+        {
+          "umbral": 0.15,
+          "k": 2.0
+        }
+      ],
+      "VOL3": [
+        {}
+      ]
+    },
+    "resultados_trimestrales": {
+      "tickers": [
+        "AAPL",
+        "AMD",
+        "ASML.AS",
+        "NOVO-B.CO",
+        "NVDA",
+        "PLTR",
+        "SAN.MC",
+        "SAP.DE",
+        "TSLA"
+      ],
+      "fuentes": [
+        {
+          "ticker": "SAP.DE",
+          "simbolo": "SAP",
+          "fichero": "lake/raw/alphavantage/_fallidas/20261128T112456932971Z/SAP.DE.json",
+          "sha256": "129fa188af0738d4321dea87ea3729c16e2961b78e59c8733b31c8f6b6f0b72f",
+          "estado_descarga": "fallido"
+        },
+        {
+          "ticker": "ASML.AS",
+          "simbolo": "ASML",
+          "fichero": "lake/raw/alphavantage/_fallidas/20261128T112456932971Z/ASML.AS.json",
+          "sha256": "b127dff3dde63e453bbc492ec1395c3dac5b129c35a077c22a692303ebecee46",
+          "estado_descarga": "fallido"
+        },
+        {
+          "ticker": "SAN.MC",
+          "simbolo": "SAN",
+          "fichero": "lake/raw/alphavantage/_fallidas/20261128T112456932971Z/SAN.MC.json",
+          "sha256": "d0eaf483526eb568c121c7bc85a2d1cce9d3c6c856d162c84386b0c279f523ce",
+          "estado_descarga": "fallido"
+        },
+        {
+          "ticker": "NOVO-B.CO",
+          "simbolo": "NVO",
+          "fichero": "lake/raw/alphavantage/_fallidas/20261128T112456932971Z/NOVO-B.CO.json",
+          "sha256": "beec4ddc8f60ec0029e1018f395c5b7c4f3de0122699189538d142868111d857",
+          "estado_descarga": "fallido"
+        },
+        {
+          "ticker": "NVDA",
+          "simbolo": "NVDA",
+          "fichero": "lake/raw/alphavantage/_fallidas/20261128T112456932971Z/NVDA.json",
+          "sha256": "0018946de2dca3084139114cf8181b31899b32cc3199045b7c0e5cf5042ccf6f",
+          "estado_descarga": "fallido"
+        },
+        {
+          "ticker": "AMD",
+          "simbolo": "AMD",
+          "fichero": "lake/raw/alphavantage/_fallidas/20261128T112456932971Z/AMD.json",
+          "sha256": "ee00ff051d9c9819b8f68dc1f3e7f7658a49345be47a87d875ead04d99e3ea10",
+          "estado_descarga": "fallido"
+        },
+        {
+          "ticker": "TSLA",
+          "simbolo": "TSLA",
+          "fichero": "lake/raw/alphavantage/_fallidas/20261128T112456932971Z/TSLA.json",
+          "sha256": "69dffd521f8a2267848d1db71e56968db2d7efaebbd3b615db98ec8f74dd8187",
+          "estado_descarga": "fallido"
+        },
+        {
+          "ticker": "PLTR",
+          "simbolo": "PLTR",
+          "fichero": "lake/raw/alphavantage/_fallidas/20261128T112456932971Z/PLTR.json",
+          "sha256": "7e4e4583e143c31ac5797e85ae2597a676af4276290db0c862cd21e015b8e39f",
+          "estado_descarga": "fallido"
+        },
+        {
+          "ticker": "AAPL",
+          "simbolo": "AAPL",
+          "fichero": "lake/raw/alphavantage/_fallidas/20261128T112456932971Z/AAPL.json",
+          "sha256": "8a800c7bd671141f713417a56d040316ea91a87d206e24beb6d80395ecaf7d4a",
+          "estado_descarga": "fallido"
+        }
+      ]
+    }
+  },
+  "parametros_elegidos_en_train": {
+    "R0|1W": {},
+    "R1|1W": {
+      "umbral": 0.05
+    },
+    "R2|1W": {},
+    "R3|1W": {
+      "k": 2.0
+    },
+    "R4|1W": {
+      "umbral": 0.2
+    },
+    "R5|1W": {},
+    "R6|1W": {
+      "umbral": 0.1,
+      "k": 2.0
+    },
+    "VOL3|1W": {},
+    "R0|1M": {},
+    "R1|1M": {
+      "umbral": 0.05
+    },
+    "R2|1M": {},
+    "R3|1M": {
+      "k": 2.0
+    },
+    "R4|1M": {
+      "umbral": 0.2
+    },
+    "R5|1M": {},
+    "R6|1M": {
+      "umbral": 0.05,
+      "k": 2.0
+    },
+    "VOL3|1M": {},
+    "R0|3M": {},
+    "R1|3M": {
+      "umbral": 0.05
+    },
+    "R2|3M": {},
+    "R3|3M": {
+      "k": 2.0
+    },
+    "R4|3M": {
+      "umbral": 0.2
+    },
+    "R5|3M": {},
+    "R6|3M": {
+      "umbral": 0.05,
+      "k": 2.0
+    },
+    "VOL3|3M": {}
+  },
+  "resumen": [
+    {
+      "regla": "R0",
+      "nombre": "Regla común (strategy.py)",
+      "referencia": false,
+      "horizonte": "1W",
+      "periodo": "train",
+      "parametros": "{}",
+      "base_azar": 0.04142,
+      "vs_azar": 0.009862,
+      "vs_r0": 0.0,
+      "z_vs_r0": null,
+      "semanas": 195,
+      "selecciones": 585,
+      "aciertos": 30,
+      "tasa": 0.051282,
+      "ic95_inf": 0.036155,
+      "ic95_sup": 0.072264,
+      "ic95_solape_inf": 0.036155,
+      "ic95_solape_sup": 0.072264,
+      "rendimiento_medio": 0.008467,
+      "peor_medio": -0.030731,
+      "desde": "2021-04-04",
+      "hasta": "2024-12-22"
+    },
+    {
+      "regla": "R0",
+      "nombre": "Regla común (strategy.py)",
+      "referencia": false,
+      "horizonte": "1W",
+      "periodo": "test",
+      "parametros": "{}",
+      "base_azar": 0.05102,
+      "vs_azar": 0.013605,
+      "vs_r0": 0.0,
+      "z_vs_r0": null,
+      "semanas": 98,
+      "selecciones": 294,
+      "aciertos": 19,
+      "tasa": 0.064626,
+      "ic95_inf": 0.041759,
+      "ic95_sup": 0.098723,
+      "ic95_solape_inf": 0.041759,
+      "ic95_solape_sup": 0.098723,
+      "rendimiento_medio": 0.001702,
+      "peor_medio": -0.047509,
+      "desde": "2025-01-05",
+      "hasta": "2026-11-15"
+    },
+    {
+      "regla": "R1",
+      "nombre": "Rebote 1W (caída en 5 sesiones)",
+      "referencia": false,
+      "horizonte": "1W",
+      "periodo": "train",
+      "parametros": "{\"umbral\": 0.05}",
+      "base_azar": 0.04142,
+      "vs_azar": 0.026956,
+      "vs_r0": 0.017094,
+      "z_vs_r0": 1.975708,
+      "semanas": 195,
+      "selecciones": 585,
+      "aciertos": 40,
+      "tasa": 0.068376,
+      "ic95_inf": 0.050613,
+      "ic95_sup": 0.091771,
+      "ic95_solape_inf": 0.050613,
+      "ic95_solape_sup": 0.091771,
+      "rendimiento_medio": 0.009702,
+      "peor_medio": -0.034206,
+      "desde": "2021-04-04",
+      "hasta": "2024-12-22"
+    },
+    {
+      "regla": "R1",
+      "nombre": "Rebote 1W (caída en 5 sesiones)",
+      "referencia": false,
+      "horizonte": "1W",
+      "periodo": "test",
+      "parametros": "{\"umbral\": 0.05}",
+      "base_azar": 0.05102,
+      "vs_azar": 0.034014,
+      "vs_r0": 0.020408,
+      "z_vs_r0": 1.096576,
+      "semanas": 98,
+      "selecciones": 294,
+      "aciertos": 25,
+      "tasa": 0.085034,
+      "ic95_inf": 0.058259,
+      "ic95_sup": 0.122514,
+      "ic95_solape_inf": 0.058259,
+      "ic95_solape_sup": 0.122514,
+      "rendimiento_medio": 0.004026,
+      "peor_medio": -0.04231,
+      "desde": "2025-01-05",
+      "hasta": "2026-11-15"
+    },
+    {
+      "regla": "R2",
+      "nombre": "Momentum puro",
+      "referencia": false,
+      "horizonte": "1W",
+      "periodo": "train",
+      "parametros": "{}",
+      "base_azar": 0.04142,
+      "vs_azar": 0.009862,
+      "vs_r0": 0.0,
+      "z_vs_r0": null,
+      "semanas": 195,
+      "selecciones": 585,
+      "aciertos": 30,
+      "tasa": 0.051282,
+      "ic95_inf": 0.036155,
+      "ic95_sup": 0.072264,
+      "ic95_solape_inf": 0.036155,
+      "ic95_solape_sup": 0.072264,
+      "rendimiento_medio": 0.008147,
+      "peor_medio": -0.031961,
+      "desde": "2021-04-04",
+      "hasta": "2024-12-22"
+    },
+    {
+      "regla": "R2",
+      "nombre": "Momentum puro",
+      "referencia": false,
+      "horizonte": "1W",
+      "periodo": "test",
+      "parametros": "{}",
+      "base_azar": 0.05102,
+      "vs_azar": 0.017007,
+      "vs_r0": 0.003401,
+      "z_vs_r0": 1.0,
+      "semanas": 98,
+      "selecciones": 294,
+      "aciertos": 20,
+      "tasa": 0.068027,
+      "ic95_inf": 0.044465,
+      "ic95_sup": 0.102733,
+      "ic95_solape_inf": 0.044465,
+      "ic95_solape_sup": 0.102733,
+      "rendimiento_medio": 0.002687,
+      "peor_medio": -0.047461,
+      "desde": "2025-01-05",
+      "hasta": "2026-11-15"
+    },
+    {
+      "regla": "R3",
+      "nombre": "Premiar la volatilidad",
+      "referencia": false,
+      "horizonte": "1W",
+      "periodo": "train",
+      "parametros": "{\"k\": 2.0}",
+      "base_azar": 0.04142,
+      "vs_azar": 0.033794,
+      "vs_r0": 0.023932,
+      "z_vs_r0": 2.687639,
+      "semanas": 195,
+      "selecciones": 585,
+      "aciertos": 44,
+      "tasa": 0.075214,
+      "ic95_inf": 0.056503,
+      "ic95_sup": 0.099467,
+      "ic95_solape_inf": 0.056503,
+      "ic95_solape_sup": 0.099467,
+      "rendimiento_medio": 0.010255,
+      "peor_medio": -0.034318,
+      "desde": "2021-04-04",
+      "hasta": "2024-12-22"
+    },
+    {
+      "regla": "R3",
+      "nombre": "Premiar la volatilidad",
+      "referencia": false,
+      "horizonte": "1W",
+      "periodo": "test",
+      "parametros": "{\"k\": 2.0}",
+      "base_azar": 0.05102,
+      "vs_azar": 0.044218,
+      "vs_r0": 0.030612,
+      "z_vs_r0": 2.807248,
+      "semanas": 98,
+      "selecciones": 294,
+      "aciertos": 28,
+      "tasa": 0.095238,
+      "ic95_inf": 0.066715,
+      "ic95_sup": 0.134203,
+      "ic95_solape_inf": 0.066715,
+      "ic95_solape_sup": 0.134203,
+      "rendimiento_medio": 0.006087,
+      "peor_medio": -0.050894,
+      "desde": "2025-01-05",
+      "hasta": "2026-11-15"
+    },
+    {
+      "regla": "R4",
+      "nombre": "Régimen: caída de QQQ/SMH -> más castigados",
+      "referencia": false,
+      "horizonte": "1W",
+      "periodo": "train",
+      "parametros": "{\"umbral\": 0.2}",
+      "base_azar": 0.04142,
+      "vs_azar": 0.006443,
+      "vs_r0": -0.003419,
+      "z_vs_r0": -0.533541,
+      "semanas": 195,
+      "selecciones": 585,
+      "aciertos": 28,
+      "tasa": 0.047863,
+      "ic95_inf": 0.03332,
+      "ic95_sup": 0.068306,
+      "ic95_solape_inf": 0.03332,
+      "ic95_solape_sup": 0.068306,
+      "rendimiento_medio": 0.008455,
+      "peor_medio": -0.030467,
+      "desde": "2021-04-04",
+      "hasta": "2024-12-22"
+    },
+    {
+      "regla": "R4",
+      "nombre": "Régimen: caída de QQQ/SMH -> más castigados",
+      "referencia": false,
+      "horizonte": "1W",
+      "periodo": "test",
+      "parametros": "{\"umbral\": 0.2}",
+      "base_azar": 0.05102,
+      "vs_azar": 0.017007,
+      "vs_r0": 0.003401,
+      "z_vs_r0": 0.575376,
+      "semanas": 98,
+      "selecciones": 294,
+      "aciertos": 20,
+      "tasa": 0.068027,
+      "ic95_inf": 0.044465,
+      "ic95_sup": 0.102733,
+      "ic95_solape_inf": 0.044465,
+      "ic95_solape_sup": 0.102733,
+      "rendimiento_medio": 0.001286,
+      "peor_medio": -0.046848,
+      "desde": "2025-01-05",
+      "hasta": "2026-11-15"
+    },
+    {
+      "regla": "R5",
+      "nombre": "Semana/mes de resultados primero",
+      "referencia": false,
+      "horizonte": "1W",
+      "periodo": "train",
+      "parametros": "{}",
+      "base_azar": 0.04142,
+      "vs_azar": 0.030375,
+      "vs_r0": 0.020513,
+      "z_vs_r0": 2.595777,
+      "semanas": 195,
+      "selecciones": 585,
+      "aciertos": 42,
+      "tasa": 0.071795,
+      "ic95_inf": 0.053551,
+      "ic95_sup": 0.095626,
+      "ic95_solape_inf": 0.053551,
+      "ic95_solape_sup": 0.095626,
+      "rendimiento_medio": 0.012045,
+      "peor_medio": -0.034465,
+      "desde": "2021-04-04",
+      "hasta": "2024-12-22"
+    },
+    {
+      "regla": "R5",
+      "nombre": "Semana/mes de resultados primero",
+      "referencia": false,
+      "horizonte": "1W",
+      "periodo": "test",
+      "parametros": "{}",
+      "base_azar": 0.05102,
+      "vs_azar": 0.020408,
+      "vs_r0": 0.006803,
+      "z_vs_r0": 1.0,
+      "semanas": 98,
+      "selecciones": 294,
+      "aciertos": 21,
+      "tasa": 0.071429,
+      "ic95_inf": 0.04719,
+      "ic95_sup": 0.106723,
+      "ic95_solape_inf": 0.04719,
+      "ic95_solape_sup": 0.106723,
+      "rendimiento_medio": 0.001023,
+      "peor_medio": -0.050191,
+      "desde": "2025-01-05",
+      "hasta": "2026-11-15"
+    },
+    {
+      "regla": "R6",
+      "nombre": "Rebote 1W + volatilidad",
+      "referencia": false,
+      "horizonte": "1W",
+      "periodo": "train",
+      "parametros": "{\"k\": 2.0, \"umbral\": 0.1}",
+      "base_azar": 0.04142,
+      "vs_azar": 0.038922,
+      "vs_r0": 0.02906,
+      "z_vs_r0": 3.232395,
+      "semanas": 195,
+      "selecciones": 585,
+      "aciertos": 47,
+      "tasa": 0.080342,
+      "ic95_inf": 0.060954,
+      "ic95_sup": 0.105205,
+      "ic95_solape_inf": 0.060954,
+      "ic95_solape_sup": 0.105205,
+      "rendimiento_medio": 0.010417,
+      "peor_medio": -0.035567,
+      "desde": "2021-04-04",
+      "hasta": "2024-12-22"
+    },
+    {
+      "regla": "R6",
+      "nombre": "Rebote 1W + volatilidad",
+      "referencia": false,
+      "horizonte": "1W",
+      "periodo": "test",
+      "parametros": "{\"k\": 2.0, \"umbral\": 0.1}",
+      "base_azar": 0.05102,
+      "vs_azar": 0.061224,
+      "vs_r0": 0.047619,
+      "z_vs_r0": 3.282953,
+      "semanas": 98,
+      "selecciones": 294,
+      "aciertos": 33,
+      "tasa": 0.112245,
+      "ic95_inf": 0.081049,
+      "ic95_sup": 0.153444,
+      "ic95_solape_inf": 0.081049,
+      "ic95_solape_sup": 0.153444,
+      "rendimiento_medio": 0.009009,
+      "peor_medio": -0.047635,
+      "desde": "2025-01-05",
+      "hasta": "2026-11-15"
+    },
+    {
+      "regla": "VOL3",
+      "nombre": "Referencia: los 3 más volátiles",
+      "referencia": true,
+      "horizonte": "1W",
+      "periodo": "train",
+      "parametros": "{}",
+      "base_azar": 0.04142,
+      "vs_azar": 0.040631,
+      "vs_r0": 0.030769,
+      "z_vs_r0": 2.637456,
+      "semanas": 195,
+      "selecciones": 585,
+      "aciertos": 48,
+      "tasa": 0.082051,
+      "ic95_inf": 0.062444,
+      "ic95_sup": 0.107112,
+      "ic95_solape_inf": 0.062444,
+      "ic95_solape_sup": 0.107112,
+      "rendimiento_medio": 0.007133,
+      "peor_medio": -0.037972,
+      "desde": "2021-04-04",
+      "hasta": "2024-12-22"
+    },
+    {
+      "regla": "VOL3",
+      "nombre": "Referencia: los 3 más volátiles",
+      "referencia": true,
+      "horizonte": "1W",
+      "periodo": "test",
+      "parametros": "{}",
+      "base_azar": 0.05102,
+      "vs_azar": 0.044218,
+      "vs_r0": 0.030612,
+      "z_vs_r0": 2.226454,
+      "semanas": 98,
+      "selecciones": 294,
+      "aciertos": 28,
+      "tasa": 0.095238,
+      "ic95_inf": 0.066715,
+      "ic95_sup": 0.134203,
+      "ic95_solape_inf": 0.066715,
+      "ic95_solape_sup": 0.134203,
+      "rendimiento_medio": 0.005989,
+      "peor_medio": -0.052487,
+      "desde": "2025-01-05",
+      "hasta": "2026-11-15"
+    },
+    {
+      "regla": "AZAR",
+      "nombre": "Referencia: elegir al azar",
+      "referencia": true,
+      "horizonte": "1W",
+      "periodo": "train",
+      "base_azar": 0.04142,
+      "tasa": 0.04142,
+      "semanas": 195
+    },
+    {
+      "regla": "AZAR",
+      "nombre": "Referencia: elegir al azar",
+      "referencia": true,
+      "horizonte": "1W",
+      "periodo": "test",
+      "base_azar": 0.05102,
+      "tasa": 0.05102,
+      "semanas": 98
+    },
+    {
+      "regla": "R0",
+      "nombre": "Regla común (strategy.py)",
+      "referencia": false,
+      "horizonte": "1M",
+      "periodo": "train",
+      "parametros": "{}",
+      "base_azar": 0.195513,
+      "vs_azar": 0.03539,
+      "vs_r0": 0.0,
+      "z_vs_r0": null,
+      "semanas": 192,
+      "selecciones": 576,
+      "aciertos": 133,
+      "tasa": 0.230903,
+      "ic95_inf": 0.198338,
+      "ic95_sup": 0.267033,
+      "ic95_solape_inf": 0.169606,
+      "ic95_solape_sup": 0.306184,
+      "rendimiento_medio": 0.03428,
+      "peor_medio": -0.060156,
+      "desde": "2021-04-04",
+      "hasta": "2024-12-01"
+    },
+    {
+      "regla": "R0",
+      "nombre": "Regla común (strategy.py)",
+      "referencia": false,
+      "horizonte": "1M",
+      "periodo": "test",
+      "parametros": "{}",
+      "base_azar": 0.19919,
+      "vs_azar": 0.063968,
+      "vs_r0": 0.0,
+      "z_vs_r0": null,
+      "semanas": 95,
+      "selecciones": 285,
+      "aciertos": 75,
+      "tasa": 0.263158,
+      "ic95_inf": 0.215427,
+      "ic95_sup": 0.317189,
+      "ic95_solape_inf": 0.174812,
+      "ic95_solape_sup": 0.375818,
+      "rendimiento_medio": 0.034435,
+      "peor_medio": -0.073483,
+      "desde": "2025-01-05",
+      "hasta": "2026-10-25"
+    },
+    {
+      "regla": "R1",
+      "nombre": "Rebote 1W (caída en 5 sesiones)",
+      "referencia": false,
+      "horizonte": "1M",
+      "periodo": "train",
+      "parametros": "{\"umbral\": 0.05}",
+      "base_azar": 0.195513,
+      "vs_azar": 0.03539,
+      "vs_r0": 0.0,
+      "z_vs_r0": null,
+      "semanas": 192,
+      "selecciones": 576,
+      "aciertos": 133,
+      "tasa": 0.230903,
+      "ic95_inf": 0.198338,
+      "ic95_sup": 0.267033,
+      "ic95_solape_inf": 0.169606,
+      "ic95_solape_sup": 0.306184,
+      "rendimiento_medio": 0.03428,
+      "peor_medio": -0.060156,
+      "desde": "2021-04-04",
+      "hasta": "2024-12-01"
+    },
+    {
+      "regla": "R1",
+      "nombre": "Rebote 1W (caída en 5 sesiones)",
+      "referencia": false,
+      "horizonte": "1M",
+      "periodo": "test",
+      "parametros": "{\"umbral\": 0.05}",
+      "base_azar": 0.19919,
+      "vs_azar": 0.063968,
+      "vs_r0": 0.0,
+      "z_vs_r0": null,
+      "semanas": 95,
+      "selecciones": 285,
+      "aciertos": 75,
+      "tasa": 0.263158,
+      "ic95_inf": 0.215427,
+      "ic95_sup": 0.317189,
+      "ic95_solape_inf": 0.174812,
+      "ic95_solape_sup": 0.375818,
+      "rendimiento_medio": 0.034435,
+      "peor_medio": -0.073483,
+      "desde": "2025-01-05",
+      "hasta": "2026-10-25"
+    },
+    {
+      "regla": "R2",
+      "nombre": "Momentum puro",
+      "referencia": false,
+      "horizonte": "1M",
+      "periodo": "train",
+      "parametros": "{}",
+      "base_azar": 0.195513,
+      "vs_azar": 0.037126,
+      "vs_r0": 0.001736,
+      "z_vs_r0": 0.22314,
+      "semanas": 192,
+      "selecciones": 576,
+      "aciertos": 134,
+      "tasa": 0.232639,
+      "ic95_inf": 0.199974,
+      "ic95_sup": 0.268847,
+      "ic95_solape_inf": 0.171125,
+      "ic95_solape_sup": 0.308048,
+      "rendimiento_medio": 0.033712,
+      "peor_medio": -0.061104,
+      "desde": "2021-04-04",
+      "hasta": "2024-12-01"
+    },
+    {
+      "regla": "R2",
+      "nombre": "Momentum puro",
+      "referencia": false,
+      "horizonte": "1M",
+      "periodo": "test",
+      "parametros": "{}",
+      "base_azar": 0.19919,
+      "vs_azar": 0.063968,
+      "vs_r0": 0.0,
+      "z_vs_r0": null,
+      "semanas": 95,
+      "selecciones": 285,
+      "aciertos": 75,
+      "tasa": 0.263158,
+      "ic95_inf": 0.215427,
+      "ic95_sup": 0.317189,
+      "ic95_solape_inf": 0.174812,
+      "ic95_solape_sup": 0.375818,
+      "rendimiento_medio": 0.033969,
+      "peor_medio": -0.07336,
+      "desde": "2025-01-05",
+      "hasta": "2026-10-25"
+    },
+    {
+      "regla": "R3",
+      "nombre": "Premiar la volatilidad",
+      "referencia": false,
+      "horizonte": "1M",
+      "periodo": "train",
+      "parametros": "{\"k\": 2.0}",
+      "base_azar": 0.195513,
+      "vs_azar": 0.075321,
+      "vs_r0": 0.039931,
+      "z_vs_r0": 1.313587,
+      "semanas": 192,
+      "selecciones": 576,
+      "aciertos": 156,
+      "tasa": 0.270833,
+      "ic95_inf": 0.236148,
+      "ic95_sup": 0.308555,
+      "ic95_solape_inf": 0.204907,
+      "ic95_solape_sup": 0.34867,
+      "rendimiento_medio": 0.032181,
+      "peor_medio": -0.068864,
+      "desde": "2021-04-04",
+      "hasta": "2024-12-01"
+    },
+    {
+      "regla": "R3",
+      "nombre": "Premiar la volatilidad",
+      "referencia": false,
+      "horizonte": "1M",
+      "periodo": "test",
+      "parametros": "{\"k\": 2.0}",
+      "base_azar": 0.19919,
+      "vs_azar": 0.088529,
+      "vs_r0": 0.024561,
+      "z_vs_r0": 0.592871,
+      "semanas": 95,
+      "selecciones": 285,
+      "aciertos": 82,
+      "tasa": 0.287719,
+      "ic95_inf": 0.238258,
+      "ic95_sup": 0.342827,
+      "ic95_solape_inf": 0.195475,
+      "ic95_solape_sup": 0.401757,
+      "rendimiento_medio": 0.03752,
+      "peor_medio": -0.069265,
+      "desde": "2025-01-05",
+      "hasta": "2026-10-25"
+    },
+    {
+      "regla": "R4",
+      "nombre": "Régimen: caída de QQQ/SMH -> más castigados",
+      "referencia": false,
+      "horizonte": "1M",
+      "periodo": "train",
+      "parametros": "{\"umbral\": 0.2}",
+      "base_azar": 0.195513,
+      "vs_azar": 0.052751,
+      "vs_r0": 0.017361,
+      "z_vs_r0": 0.607087,
+      "semanas": 192,
+      "selecciones": 576,
+      "aciertos": 143,
+      "tasa": 0.248264,
+      "ic95_inf": 0.214729,
+      "ic95_sup": 0.285135,
+      "ic95_solape_inf": 0.18486,
+      "ic95_solape_sup": 0.32475,
+      "rendimiento_medio": 0.041514,
+      "peor_medio": -0.058515,
+      "desde": "2021-04-04",
+      "hasta": "2024-12-01"
+    },
+    {
+      "regla": "R4",
+      "nombre": "Régimen: caída de QQQ/SMH -> más castigados",
+      "referencia": false,
+      "horizonte": "1M",
+      "periodo": "test",
+      "parametros": "{\"umbral\": 0.2}",
+      "base_azar": 0.19919,
+      "vs_azar": 0.046424,
+      "vs_r0": -0.017544,
+      "z_vs_r0": -0.758934,
+      "semanas": 95,
+      "selecciones": 285,
+      "aciertos": 70,
+      "tasa": 0.245614,
+      "ic95_inf": 0.19924,
+      "ic95_sup": 0.298755,
+      "ic95_solape_inf": 0.160278,
+      "ic95_solape_sup": 0.357065,
+      "rendimiento_medio": 0.028991,
+      "peor_medio": -0.076264,
+      "desde": "2025-01-05",
+      "hasta": "2026-10-25"
+    },
+    {
+      "regla": "R5",
+      "nombre": "Semana/mes de resultados primero",
+      "referencia": false,
+      "horizonte": "1M",
+      "periodo": "train",
+      "parametros": "{}",
+      "base_azar": 0.195513,
+      "vs_azar": 0.064904,
+      "vs_r0": 0.029514,
+      "z_vs_r0": 1.20505,
+      "semanas": 192,
+      "selecciones": 576,
+      "aciertos": 150,
+      "tasa": 0.260417,
+      "ic95_inf": 0.226247,
+      "ic95_sup": 0.297761,
+      "ic95_solape_inf": 0.195625,
+      "ic95_solape_sup": 0.337659,
+      "rendimiento_medio": 0.033356,
+      "peor_medio": -0.068875,
+      "desde": "2021-04-04",
+      "hasta": "2024-12-01"
+    },
+    {
+      "regla": "R5",
+      "nombre": "Semana/mes de resultados primero",
+      "referencia": false,
+      "horizonte": "1M",
+      "periodo": "test",
+      "parametros": "{}",
+      "base_azar": 0.19919,
+      "vs_azar": 0.025371,
+      "vs_r0": -0.038596,
+      "z_vs_r0": -1.123181,
+      "semanas": 95,
+      "selecciones": 285,
+      "aciertos": 64,
+      "tasa": 0.224561,
+      "ic95_inf": 0.179961,
+      "ic95_sup": 0.276489,
+      "ic95_solape_inf": 0.143106,
+      "ic95_solape_sup": 0.334293,
+      "rendimiento_medio": 0.022034,
+      "peor_medio": -0.069626,
+      "desde": "2025-01-05",
+      "hasta": "2026-10-25"
+    },
+    {
+      "regla": "R6",
+      "nombre": "Rebote 1W + volatilidad",
+      "referencia": false,
+      "horizonte": "1M",
+      "periodo": "train",
+      "parametros": "{\"k\": 2.0, \"umbral\": 0.05}",
+      "base_azar": 0.195513,
+      "vs_azar": 0.075321,
+      "vs_r0": 0.039931,
+      "z_vs_r0": 1.313587,
+      "semanas": 192,
+      "selecciones": 576,
+      "aciertos": 156,
+      "tasa": 0.270833,
+      "ic95_inf": 0.236148,
+      "ic95_sup": 0.308555,
+      "ic95_solape_inf": 0.204907,
+      "ic95_solape_sup": 0.34867,
+      "rendimiento_medio": 0.032181,
+      "peor_medio": -0.068864,
+      "desde": "2021-04-04",
+      "hasta": "2024-12-01"
+    },
+    {
+      "regla": "R6",
+      "nombre": "Rebote 1W + volatilidad",
+      "referencia": false,
+      "horizonte": "1M",
+      "periodo": "test",
+      "parametros": "{\"k\": 2.0, \"umbral\": 0.05}",
+      "base_azar": 0.19919,
+      "vs_azar": 0.088529,
+      "vs_r0": 0.024561,
+      "z_vs_r0": 0.592871,
+      "semanas": 95,
+      "selecciones": 285,
+      "aciertos": 82,
+      "tasa": 0.287719,
+      "ic95_inf": 0.238258,
+      "ic95_sup": 0.342827,
+      "ic95_solape_inf": 0.195475,
+      "ic95_solape_sup": 0.401757,
+      "rendimiento_medio": 0.03752,
+      "peor_medio": -0.069265,
+      "desde": "2025-01-05",
+      "hasta": "2026-10-25"
+    },
+    {
+      "regla": "VOL3",
+      "nombre": "Referencia: los 3 más volátiles",
+      "referencia": true,
+      "horizonte": "1M",
+      "periodo": "train",
+      "parametros": "{}",
+      "base_azar": 0.195513,
+      "vs_azar": 0.108307,
+      "vs_r0": 0.072917,
+      "z_vs_r0": 1.874806,
+      "semanas": 192,
+      "selecciones": 576,
+      "aciertos": 175,
+      "tasa": 0.303819,
+      "ic95_inf": 0.267662,
+      "ic95_sup": 0.342576,
+      "ic95_solape_inf": 0.234607,
+      "ic95_solape_sup": 0.383228,
+      "rendimiento_medio": 0.032863,
+      "peor_medio": -0.074617,
+      "desde": "2021-04-04",
+      "hasta": "2024-12-01"
+    },
+    {
+      "regla": "VOL3",
+      "nombre": "Referencia: los 3 más volátiles",
+      "referencia": true,
+      "horizonte": "1M",
+      "periodo": "test",
+      "parametros": "{}",
+      "base_azar": 0.19919,
+      "vs_azar": 0.060459,
+      "vs_r0": -0.003509,
+      "z_vs_r0": -0.05988,
+      "semanas": 95,
+      "selecciones": 285,
+      "aciertos": 74,
+      "tasa": 0.259649,
+      "ic95_inf": 0.212181,
+      "ic95_sup": 0.31351,
+      "ic95_solape_inf": 0.171889,
+      "ic95_solape_sup": 0.372083,
+      "rendimiento_medio": 0.030638,
+      "peor_medio": -0.079947,
+      "desde": "2025-01-05",
+      "hasta": "2026-10-25"
+    },
+    {
+      "regla": "AZAR",
+      "nombre": "Referencia: elegir al azar",
+      "referencia": true,
+      "horizonte": "1M",
+      "periodo": "train",
+      "base_azar": 0.195513,
+      "tasa": 0.195513,
+      "semanas": 192
+    },
+    {
+      "regla": "AZAR",
+      "nombre": "Referencia: elegir al azar",
+      "referencia": true,
+      "horizonte": "1M",
+      "periodo": "test",
+      "base_azar": 0.19919,
+      "tasa": 0.19919,
+      "semanas": 95
+    },
+    {
+      "regla": "R0",
+      "nombre": "Regla común (strategy.py)",
+      "referencia": false,
+      "horizonte": "3M",
+      "periodo": "train",
+      "parametros": "{}",
+      "base_azar": 0.417402,
+      "vs_azar": 0.032507,
+      "vs_r0": 0.0,
+      "z_vs_r0": null,
+      "semanas": 183,
+      "selecciones": 549,
+      "aciertos": 247,
+      "tasa": 0.449909,
+      "ic95_inf": 0.408785,
+      "ic95_sup": 0.491729,
+      "ic95_solape_inf": 0.310031,
+      "ic95_solape_sup": 0.598182,
+      "rendimiento_medio": 0.121341,
+      "peor_medio": -0.059185,
+      "desde": "2021-04-04",
+      "hasta": "2024-09-29"
+    },
+    {
+      "regla": "R0",
+      "nombre": "Regla común (strategy.py)",
+      "referencia": false,
+      "horizonte": "3M",
+      "periodo": "test",
+      "parametros": "{}",
+      "base_azar": 0.416816,
+      "vs_azar": 0.079308,
+      "vs_r0": 0.0,
+      "z_vs_r0": null,
+      "semanas": 86,
+      "selecciones": 258,
+      "aciertos": 128,
+      "tasa": 0.496124,
+      "ic95_inf": 0.43562,
+      "ic95_sup": 0.556742,
+      "ic95_solape_inf": 0.296049,
+      "ic95_solape_sup": 0.697449,
+      "rendimiento_medio": 0.173917,
+      "peor_medio": -0.021225,
+      "desde": "2025-01-05",
+      "hasta": "2026-08-23"
+    },
+    {
+      "regla": "R1",
+      "nombre": "Rebote 1W (caída en 5 sesiones)",
+      "referencia": false,
+      "horizonte": "3M",
+      "periodo": "train",
+      "parametros": "{\"umbral\": 0.05}",
+      "base_azar": 0.417402,
+      "vs_azar": 0.032507,
+      "vs_r0": 0.0,
+      "z_vs_r0": null,
+      "semanas": 183,
+      "selecciones": 549,
+      "aciertos": 247,
+      "tasa": 0.449909,
+      "ic95_inf": 0.408785,
+      "ic95_sup": 0.491729,
+      "ic95_solape_inf": 0.310031,
+      "ic95_solape_sup": 0.598182,
+      "rendimiento_medio": 0.121341,
+      "peor_medio": -0.059185,
+      "desde": "2021-04-04",
+      "hasta": "2024-09-29"
+    },
+    {
+      "regla": "R1",
+      "nombre": "Rebote 1W (caída en 5 sesiones)",
+      "referencia": false,
+      "horizonte": "3M",
+      "periodo": "test",
+      "parametros": "{\"umbral\": 0.05}",
+      "base_azar": 0.416816,
+      "vs_azar": 0.079308,
+      "vs_r0": 0.0,
+      "z_vs_r0": null,
+      "semanas": 86,
+      "selecciones": 258,
+      "aciertos": 128,
+      "tasa": 0.496124,
+      "ic95_inf": 0.43562,
+      "ic95_sup": 0.556742,
+      "ic95_solape_inf": 0.296049,
+      "ic95_solape_sup": 0.697449,
+      "rendimiento_medio": 0.173917,
+      "peor_medio": -0.021225,
+      "desde": "2025-01-05",
+      "hasta": "2026-08-23"
+    },
+    {
+      "regla": "R2",
+      "nombre": "Momentum puro",
+      "referencia": false,
+      "horizonte": "3M",
+      "periodo": "train",
+      "parametros": "{}",
+      "base_azar": 0.417402,
+      "vs_azar": 0.028864,
+      "vs_r0": -0.003643,
+      "z_vs_r0": -0.393314,
+      "semanas": 183,
+      "selecciones": 549,
+      "aciertos": 245,
+      "tasa": 0.446266,
+      "ic95_inf": 0.405199,
+      "ic95_sup": 0.488079,
+      "ic95_solape_inf": 0.306794,
+      "ic95_solape_sup": 0.594744,
+      "rendimiento_medio": 0.122906,
+      "peor_medio": -0.058826,
+      "desde": "2021-04-04",
+      "hasta": "2024-09-29"
+    },
+    {
+      "regla": "R2",
+      "nombre": "Momentum puro",
+      "referencia": false,
+      "horizonte": "3M",
+      "periodo": "test",
+      "parametros": "{}",
+      "base_azar": 0.416816,
+      "vs_azar": 0.079308,
+      "vs_r0": 0.0,
+      "z_vs_r0": null,
+      "semanas": 86,
+      "selecciones": 258,
+      "aciertos": 128,
+      "tasa": 0.496124,
+      "ic95_inf": 0.43562,
+      "ic95_sup": 0.556742,
+      "ic95_solape_inf": 0.296049,
+      "ic95_solape_sup": 0.697449,
+      "rendimiento_medio": 0.173689,
+      "peor_medio": -0.021225,
+      "desde": "2025-01-05",
+      "hasta": "2026-08-23"
+    },
+    {
+      "regla": "R3",
+      "nombre": "Premiar la volatilidad",
+      "referencia": false,
+      "horizonte": "3M",
+      "periodo": "train",
+      "parametros": "{\"k\": 2.0}",
+      "base_azar": 0.417402,
+      "vs_azar": 0.065294,
+      "vs_r0": 0.032787,
+      "z_vs_r0": 0.518413,
+      "semanas": 183,
+      "selecciones": 549,
+      "aciertos": 265,
+      "tasa": 0.482696,
+      "ic95_inf": 0.441161,
+      "ic95_sup": 0.524471,
+      "ic95_solape_inf": 0.339483,
+      "ic95_solape_sup": 0.628809,
+      "rendimiento_medio": 0.121138,
+      "peor_medio": -0.071512,
+      "desde": "2021-04-04",
+      "hasta": "2024-09-29"
+    },
+    {
+      "regla": "R3",
+      "nombre": "Premiar la volatilidad",
+      "referencia": false,
+      "horizonte": "3M",
+      "periodo": "test",
+      "parametros": "{\"k\": 2.0}",
+      "base_azar": 0.416816,
+      "vs_azar": 0.090936,
+      "vs_r0": 0.011628,
+      "z_vs_r0": 0.201246,
+      "semanas": 86,
+      "selecciones": 258,
+      "aciertos": 131,
+      "tasa": 0.507752,
+      "ic95_inf": 0.447082,
+      "ic95_sup": 0.568194,
+      "ic95_solape_inf": 0.305818,
+      "ic95_solape_sup": 0.707188,
+      "rendimiento_medio": 0.191723,
+      "peor_medio": -0.017603,
+      "desde": "2025-01-05",
+      "hasta": "2026-08-23"
+    },
+    {
+      "regla": "R4",
+      "nombre": "Régimen: caída de QQQ/SMH -> más castigados",
+      "referencia": false,
+      "horizonte": "3M",
+      "periodo": "train",
+      "parametros": "{\"umbral\": 0.2}",
+      "base_azar": 0.417402,
+      "vs_azar": 0.058008,
+      "vs_r0": 0.025501,
+      "z_vs_r0": 0.410625,
+      "semanas": 183,
+      "selecciones": 549,
+      "aciertos": 261,
+      "tasa": 0.47541,
+      "ic95_inf": 0.433951,
+      "ic95_sup": 0.51721,
+      "ic95_solape_inf": 0.332888,
+      "ic95_solape_sup": 0.622053,
+      "rendimiento_medio": 0.13053,
+      "peor_medio": -0.03992,
+      "desde": "2021-04-04",
+      "hasta": "2024-09-29"
+    },
+    {
+      "regla": "R4",
+      "nombre": "Régimen: caída de QQQ/SMH -> más castigados",
+      "referencia": false,
+      "horizonte": "3M",
+      "periodo": "test",
+      "parametros": "{\"umbral\": 0.2}",
+      "base_azar": 0.416816,
+      "vs_azar": 0.044425,
+      "vs_r0": -0.034884,
+      "z_vs_r0": -0.714646,
+      "semanas": 86,
+      "selecciones": 258,
+      "aciertos": 119,
+      "tasa": 0.46124,
+      "ic95_inf": 0.401426,
+      "ic95_sup": 0.522192,
+      "ic95_solape_inf": 0.267287,
+      "ic95_solape_sup": 0.667684,
+      "rendimiento_medio": 0.158204,
+      "peor_medio": -0.042544,
+      "desde": "2025-01-05",
+      "hasta": "2026-08-23"
+    },
+    {
+      "regla": "R5",
+      "nombre": "Semana/mes de resultados primero",
+      "referencia": false,
+      "horizonte": "3M",
+      "periodo": "train",
+      "parametros": "{}",
+      "base_azar": 0.417402,
+      "vs_azar": 0.032507,
+      "vs_r0": 0.0,
+      "z_vs_r0": null,
+      "semanas": 183,
+      "selecciones": 549,
+      "aciertos": 247,
+      "tasa": 0.449909,
+      "ic95_inf": 0.408785,
+      "ic95_sup": 0.491729,
+      "ic95_solape_inf": 0.310031,
+      "ic95_solape_sup": 0.598182,
+      "rendimiento_medio": 0.121341,
+      "peor_medio": -0.059185,
+      "desde": "2021-04-04",
+      "hasta": "2024-09-29"
+    },
+    {
+      "regla": "R5",
+      "nombre": "Semana/mes de resultados primero",
+      "referencia": false,
+      "horizonte": "3M",
+      "periodo": "test",
+      "parametros": "{}",
+      "base_azar": 0.416816,
+      "vs_azar": 0.079308,
+      "vs_r0": 0.0,
+      "z_vs_r0": null,
+      "semanas": 86,
+      "selecciones": 258,
+      "aciertos": 128,
+      "tasa": 0.496124,
+      "ic95_inf": 0.43562,
+      "ic95_sup": 0.556742,
+      "ic95_solape_inf": 0.296049,
+      "ic95_solape_sup": 0.697449,
+      "rendimiento_medio": 0.173917,
+      "peor_medio": -0.021225,
+      "desde": "2025-01-05",
+      "hasta": "2026-08-23"
+    },
+    {
+      "regla": "R6",
+      "nombre": "Rebote 1W + volatilidad",
+      "referencia": false,
+      "horizonte": "3M",
+      "periodo": "train",
+      "parametros": "{\"k\": 2.0, \"umbral\": 0.05}",
+      "base_azar": 0.417402,
+      "vs_azar": 0.065294,
+      "vs_r0": 0.032787,
+      "z_vs_r0": 0.518413,
+      "semanas": 183,
+      "selecciones": 549,
+      "aciertos": 265,
+      "tasa": 0.482696,
+      "ic95_inf": 0.441161,
+      "ic95_sup": 0.524471,
+      "ic95_solape_inf": 0.339483,
+      "ic95_solape_sup": 0.628809,
+      "rendimiento_medio": 0.121138,
+      "peor_medio": -0.071512,
+      "desde": "2021-04-04",
+      "hasta": "2024-09-29"
+    },
+    {
+      "regla": "R6",
+      "nombre": "Rebote 1W + volatilidad",
+      "referencia": false,
+      "horizonte": "3M",
+      "periodo": "test",
+      "parametros": "{\"k\": 2.0, \"umbral\": 0.05}",
+      "base_azar": 0.416816,
+      "vs_azar": 0.090936,
+      "vs_r0": 0.011628,
+      "z_vs_r0": 0.201246,
+      "semanas": 86,
+      "selecciones": 258,
+      "aciertos": 131,
+      "tasa": 0.507752,
+      "ic95_inf": 0.447082,
+      "ic95_sup": 0.568194,
+      "ic95_solape_inf": 0.305818,
+      "ic95_solape_sup": 0.707188,
+      "rendimiento_medio": 0.191723,
+      "peor_medio": -0.017603,
+      "desde": "2025-01-05",
+      "hasta": "2026-08-23"
+    },
+    {
+      "regla": "VOL3",
+      "nombre": "Referencia: los 3 más volátiles",
+      "referencia": true,
+      "horizonte": "3M",
+      "periodo": "train",
+      "parametros": "{}",
+      "base_azar": 0.417402,
+      "vs_azar": 0.037971,
+      "vs_r0": 0.005464,
+      "z_vs_r0": 0.06666,
+      "semanas": 183,
+      "selecciones": 549,
+      "aciertos": 250,
+      "tasa": 0.455373,
+      "ic95_inf": 0.414169,
+      "ic95_sup": 0.497198,
+      "ic95_solape_inf": 0.3149,
+      "ic95_solape_sup": 0.603327,
+      "rendimiento_medio": 0.10892,
+      "peor_medio": -0.091937,
+      "desde": "2021-04-04",
+      "hasta": "2024-09-29"
+    },
+    {
+      "regla": "VOL3",
+      "nombre": "Referencia: los 3 más volátiles",
+      "referencia": true,
+      "horizonte": "3M",
+      "periodo": "test",
+      "parametros": "{}",
+      "base_azar": 0.416816,
+      "vs_azar": 0.021169,
+      "vs_r0": -0.05814,
+      "z_vs_r0": -0.523654,
+      "semanas": 86,
+      "selecciones": 258,
+      "aciertos": 113,
+      "tasa": 0.437984,
+      "ic95_inf": 0.378792,
+      "ic95_sup": 0.498997,
+      "ic95_solape_inf": 0.248571,
+      "ic95_solape_sup": 0.647383,
+      "rendimiento_medio": 0.137287,
+      "peor_medio": -0.079263,
+      "desde": "2025-01-05",
+      "hasta": "2026-08-23"
+    },
+    {
+      "regla": "AZAR",
+      "nombre": "Referencia: elegir al azar",
+      "referencia": true,
+      "horizonte": "3M",
+      "periodo": "train",
+      "base_azar": 0.417402,
+      "tasa": 0.417402,
+      "semanas": 183
+    },
+    {
+      "regla": "AZAR",
+      "nombre": "Referencia: elegir al azar",
+      "referencia": true,
+      "horizonte": "3M",
+      "periodo": "test",
+      "base_azar": 0.416816,
+      "tasa": 0.416816,
+      "semanas": 86
+    }
+  ],
+  "recomendacion": {
+    "1W": {
+      "mejor_en_train": "R6",
+      "parametros": "{\"k\": 2.0, \"umbral\": 0.1}",
+      "mejora_train": 0.02906,
+      "mejora_test": 0.047619,
+      "z_test": 3.282953,
+      "adoptar": false,
+      "regla_recomendada": "R0",
+      "robustez": {
+        "variantes": 9,
+        "variantes_mejoran_en_train_y_test": 9,
+        "anios": 6,
+        "anios_mejora": 5,
+        "tasa_por_anio": {
+          "2021": {
+            "R6": 0.042735042735042736,
+            "R0": 0.05128205128205128
+          },
+          "2022": {
+            "R6": 0.07692307692307693,
+            "R0": 0.03205128205128205
+          },
+          "2023": {
+            "R6": 0.10062893081761007,
+            "R0": 0.06289308176100629
+          },
+          "2024": {
+            "R6": 0.0915032679738562,
+            "R0": 0.058823529411764705
+          },
+          "2025": {
+            "R6": 0.11538461538461539,
+            "R0": 0.057692307692307696
+          },
+          "2026": {
+            "R6": 0.10869565217391304,
+            "R0": 0.07246376811594203
+          }
+        }
+      }
+    },
+    "1M": {
+      "mejor_en_train": "R3",
+      "parametros": "{\"k\": 2.0}",
+      "mejora_train": 0.039931,
+      "mejora_test": 0.024561,
+      "z_test": 0.592871,
+      "adoptar": false,
+      "regla_recomendada": "R0",
+      "robustez": {
+        "variantes": 3,
+        "variantes_mejoran_en_train_y_test": 2,
+        "anios": 6,
+        "anios_mejora": 5,
+        "tasa_por_anio": {
+          "2021": {
+            "R3": 0.20512820512820512,
+            "R0": 0.1794871794871795
+          },
+          "2022": {
+            "R3": 0.22435897435897437,
+            "R0": 0.23076923076923078
+          },
+          "2023": {
+            "R3": 0.2641509433962264,
+            "R0": 0.20125786163522014
+          },
+          "2024": {
+            "R3": 0.3819444444444444,
+            "R0": 0.3055555555555556
+          },
+          "2025": {
+            "R3": 0.33974358974358976,
+            "R0": 0.3076923076923077
+          },
+          "2026": {
+            "R3": 0.2248062015503876,
+            "R0": 0.20930232558139536
+          }
+        }
+      }
+    },
+    "3M": {
+      "mejor_en_train": "R3",
+      "parametros": "{\"k\": 2.0}",
+      "mejora_train": 0.032787,
+      "mejora_test": 0.011628,
+      "z_test": 0.201246,
+      "adoptar": false,
+      "regla_recomendada": "R0",
+      "robustez": {
+        "variantes": 3,
+        "variantes_mejoran_en_train_y_test": 3,
+        "anios": 6,
+        "anios_mejora": 4,
+        "tasa_por_anio": {
+          "2021": {
+            "R3": 0.47863247863247865,
+            "R0": 0.46153846153846156
+          },
+          "2022": {
+            "R3": 0.28846153846153844,
+            "R0": 0.2948717948717949
+          },
+          "2023": {
+            "R3": 0.5911949685534591,
+            "R0": 0.559748427672956
+          },
+          "2024": {
+            "R3": 0.5982905982905983,
+            "R0": 0.49572649572649574
+          },
+          "2025": {
+            "R3": 0.5705128205128205,
+            "R0": 0.5961538461538461
+          },
+          "2026": {
+            "R3": 0.4117647058823529,
+            "R0": 0.3431372549019608
+          }
+        }
+      }
+    }
+  },
+  "top3_actual": {
+    "fecha": "2026-11-25",
+    "por_regla": {
+      "R0": {
+        "1W": [
+          "PLTR",
+          "NOVO-B.CO",
+          "AAPL"
+        ],
+        "1M": [
+          "NOVO-B.CO",
+          "AAPL",
+          "ITX.MC"
+        ],
+        "3M": [
+          "AAPL",
+          "TSLA",
+          "SAP.DE"
+        ]
+      },
+      "R1": {
+        "1W": [
+          "AMD",
+          "ASML.AS",
+          "SMH"
+        ],
+        "1M": [
+          "NOVO-B.CO",
+          "AAPL",
+          "ITX.MC"
+        ],
+        "3M": [
+          "AAPL",
+          "TSLA",
+          "SAP.DE"
+        ]
+      },
+      "R2": {
+        "1W": [
+          "PLTR",
+          "NOVO-B.CO",
+          "AAPL"
+        ],
+        "1M": [
+          "NOVO-B.CO",
+          "AAPL",
+          "ITX.MC"
+        ],
+        "3M": [
+          "AAPL",
+          "TSLA",
+          "SAP.DE"
+        ]
+      },
+      "R3": {
+        "1W": [
+          "NVDA",
+          "PLTR",
+          "TSLA"
+        ],
+        "1M": [
+          "NVDA",
+          "AMD",
+          "TSLA"
+        ],
+        "3M": [
+          "AMD",
+          "NVDA",
+          "TSLA"
+        ]
+      },
+      "R4": {
+        "1W": [
+          "NVDA",
+          "AMD",
+          "RHM.DE"
+        ],
+        "1M": [
+          "NVDA",
+          "AMD",
+          "RHM.DE"
+        ],
+        "3M": [
+          "NVDA",
+          "AMD",
+          "RHM.DE"
+        ]
+      },
+      "R5": {
+        "1W": [
+          "PLTR",
+          "NOVO-B.CO",
+          "AAPL"
+        ],
+        "1M": [
+          "NOVO-B.CO",
+          "AAPL",
+          "ITX.MC"
+        ],
+        "3M": [
+          "AAPL",
+          "TSLA",
+          "SAP.DE"
+        ]
+      },
+      "R6": {
+        "1W": [
+          "AMD",
+          "ASML.AS",
+          "NVDA"
+        ],
+        "1M": [
+          "NVDA",
+          "AMD",
+          "TSLA"
+        ],
+        "3M": [
+          "AMD",
+          "NVDA",
+          "TSLA"
+        ]
+      },
+      "VOL3": {
+        "1W": [
+          "NVDA",
+          "AMD",
+          "SMH"
+        ],
+        "1M": [
+          "NVDA",
+          "AMD",
+          "SMH"
+        ],
+        "3M": [
+          "NVDA",
+          "AMD",
+          "SMH"
+        ]
+      },
+      "CANDIDATA": {
+        "1W": [
+          "AMD",
+          "ASML.AS",
+          "NVDA"
+        ],
+        "1M": [
+          "NOVO-B.CO",
+          "AAPL",
+          "ITX.MC"
+        ],
+        "3M": [
+          "AAPL",
+          "TSLA",
+          "SAP.DE"
+        ]
+      }
+    },
+    "contexto": {
+      "AAPL": {
+        "fecha_sesion": "2026-11-25",
+        "return_5": 0.008881,
+        "return_20": 0.03496,
+        "return_60": 0.094486,
+        "volatility_20": 0.017706,
+        "dd_max": -0.001937,
+        "tech_dd": -0.368435
+      },
+      "AMD": {
+        "fecha_sesion": "2026-11-25",
+        "return_5": -0.234108,
+        "return_20": -0.29806,
+        "return_60": -0.116577,
+        "volatility_20": 0.081811,
+        "dd_max": -0.374781,
+        "tech_dd": -0.368435
+      },
+      "ASML.AS": {
+        "fecha_sesion": "2026-11-25",
+        "return_5": -0.102475,
+        "return_20": -0.240333,
+        "return_60": -0.216272,
+        "volatility_20": 0.044156,
+        "dd_max": -0.340956,
+        "tech_dd": -0.368435
+      },
+      "ITX.MC": {
+        "fecha_sesion": "2026-11-25",
+        "return_5": -0.032008,
+        "return_20": 0.022329,
+        "return_60": 0.039077,
+        "volatility_20": 0.017065,
+        "dd_max": -0.047098,
+        "tech_dd": -0.368435
+      },
+      "QQQ": {
+        "fecha_sesion": "2026-11-25",
+        "return_5": -0.038786,
+        "return_20": -0.126349,
+        "return_60": -0.10323,
+        "volatility_20": 0.029277,
+        "dd_max": -0.165508,
+        "tech_dd": -0.368435
+      },
+      "SAN.MC": {
+        "fecha_sesion": "2026-11-25",
+        "return_5": -0.057519,
+        "return_20": -0.045952,
+        "return_60": -0.201608,
+        "volatility_20": 0.022648,
+        "dd_max": -0.216402,
+        "tech_dd": -0.368435
+      },
+      "SAP.DE": {
+        "fecha_sesion": "2026-11-25",
+        "return_5": -0.021143,
+        "return_20": -0.101231,
+        "return_60": 0.046186,
+        "volatility_20": 0.021132,
+        "dd_max": -0.305079,
+        "tech_dd": -0.368435
+      },
+      "NOVO-B.CO": {
+        "fecha_sesion": "2026-11-25",
+        "return_5": 0.010499,
+        "return_20": 0.075686,
+        "return_60": -0.090668,
+        "volatility_20": 0.022764,
+        "dd_max": -0.711348,
+        "tech_dd": -0.368435
+      },
+      "NVDA": {
+        "fecha_sesion": "2026-11-25",
+        "return_5": -0.010996,
+        "return_20": -0.306807,
+        "return_60": -0.312606,
+        "volatility_20": 0.084758,
+        "dd_max": -0.37594,
+        "tech_dd": -0.368435
+      },
+      "PLTR": {
+        "fecha_sesion": "2026-11-25",
+        "return_5": 0.044169,
+        "return_20": -0.168792,
+        "return_60": -0.090763,
+        "volatility_20": 0.044079,
+        "dd_max": -0.21746,
+        "tech_dd": -0.368435
+      },
+      "RHM.DE": {
+        "fecha_sesion": "2026-11-25",
+        "return_5": -0.011287,
+        "return_20": -0.272925,
+        "return_60": -0.325202,
+        "volatility_20": 0.043818,
+        "dd_max": -0.626274,
+        "tech_dd": -0.368435
+      },
+      "SMH": {
+        "fecha_sesion": "2026-11-25",
+        "return_5": -0.080689,
+        "return_20": -0.2558,
+        "return_60": -0.225157,
+        "volatility_20": 0.05736,
+        "dd_max": -0.368435,
+        "tech_dd": -0.368435
+      },
+      "TSLA": {
+        "fecha_sesion": "2026-11-25",
+        "return_5": -0.00933,
+        "return_20": -0.059571,
+        "return_60": 0.067539,
+        "volatility_20": 0.044634,
+        "dd_max": -0.224014,
+        "tech_dd": -0.368435
+      }
+    }
+  },
+  "comprobacion_features_csv": {
+    "snapshot_csv": [
+      "2026-11-25"
+    ],
+    "tickers_comparados": 13,
+    "max_diferencia_absoluta": 0.0
+  },
+  "advertencias": [
+    "Muestra pequeña: unas 190 semanas de ajuste y 95 de prueba (menos a 3M).",
+    "A 1M y 3M las selecciones de domingos consecutivos se solapan (4 y 13 semanas): no son independientes; el IC 'solape' usa n efectivo = selecciones / solape.",
+    "Los 3 valores de una misma semana están correlacionados (mismo mercado).",
+    "adj_close se recalcula retroactivamente con cada dividendo: pequeño sesgo respecto a lo que se veía ese día.",
+    "Sesgo de supervivencia: el universo se ha elegido hoy, sabiendo qué valores se han movido.",
+    "Las fechas de resultados son las reales (reportedDate): se suponen conocidas de antemano por el calendario; ITX.MC no tiene datos en Alpha Vantage y RHM.DE no se descargó.",
+    "Comparaciones múltiples: se prueban 7 reglas y varias rejillas; por eso se decide fuera de muestra."
+  ]
+}

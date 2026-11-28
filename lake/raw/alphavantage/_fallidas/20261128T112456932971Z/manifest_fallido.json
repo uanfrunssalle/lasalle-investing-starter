@@ -1,0 +1,198 @@
+{
+  "source": "Alpha Vantage",
+  "fuente": "alphavantage",
+  "dataset": "EARNINGS",
+  "run": "20261128T112456932971Z",
+  "created_at": "2026-11-28T11:25:13.153805+00:00",
+  "parametros": {
+    "function": "EARNINGS",
+    "tickers": [
+      "SAP.DE",
+      "ASML.AS",
+      "SAN.MC",
+      "NOVO-B.CO",
+      "ITX.MC",
+      "NVDA",
+      "AMD",
+      "TSLA",
+      "PLTR",
+      "AAPL"
+    ]
+  },
+  "files": [
+    {
+      "file": "SAP.DE.json",
+      "url": "https://www.alphavantage.co/query?function=EARNINGS&symbol=SAP&apikey=***",
+      "provider": "Alpha Vantage",
+      "downloaded_at": "2026-11-28T11:24:57.310350+00:00",
+      "sha256": "129fa188af0738d4321dea87ea3729c16e2961b78e59c8733b31c8f6b6f0b72f",
+      "bytes": 37655,
+      "ticker": "SAP.DE",
+      "simbolo_proveedor": "SAP",
+      "parametros": {
+        "function": "EARNINGS",
+        "symbol": "SAP"
+      },
+      "attempts": 1,
+      "quarters": 117,
+      "first_report": "1997-08-15",
+      "last_report": "2026-10-21"
+    },
+    {
+      "file": "ASML.AS.json",
+      "url": "https://www.alphavantage.co/query?function=EARNINGS&symbol=ASML&apikey=***",
+      "provider": "Alpha Vantage",
+      "downloaded_at": "2026-11-28T11:24:59.104365+00:00",
+      "sha256": "b127dff3dde63e453bbc492ec1395c3dac5b129c35a077c22a692303ebecee46",
+      "bytes": 35327,
+      "ticker": "ASML.AS",
+      "simbolo_proveedor": "ASML",
+      "parametros": {
+        "function": "EARNINGS",
+        "symbol": "ASML"
+      },
+      "attempts": 1,
+      "quarters": 109,
+      "first_report": "1996-08-14",
+      "last_report": "2026-10-14"
+    },
+    {
+      "file": "SAN.MC.json",
+      "url": "https://www.alphavantage.co/query?function=EARNINGS&symbol=SAN&apikey=***",
+      "provider": "Alpha Vantage",
+      "downloaded_at": "2026-11-28T11:25:00.887488+00:00",
+      "sha256": "d0eaf483526eb568c121c7bc85a2d1cce9d3c6c856d162c84386b0c279f523ce",
+      "bytes": 27345,
+      "ticker": "SAN.MC",
+      "simbolo_proveedor": "SAN",
+      "parametros": {
+        "function": "EARNINGS",
+        "symbol": "SAN"
+      },
+      "attempts": 1,
+      "quarters": 85,
+      "first_report": "1997-01-27",
+      "last_report": "2026-10-28"
+    },
+    {
+      "file": "NOVO-B.CO.json",
+      "url": "https://www.alphavantage.co/query?function=EARNINGS&symbol=NVO&apikey=***",
+      "provider": "Alpha Vantage",
+      "downloaded_at": "2026-11-28T11:25:02.675160+00:00",
+      "sha256": "beec4ddc8f60ec0029e1018f395c5b7c4f3de0122699189538d142868111d857",
+      "bytes": 30033,
+      "ticker": "NOVO-B.CO",
+      "simbolo_proveedor": "NVO",
+      "parametros": {
+        "function": "EARNINGS",
+        "symbol": "NVO"
+      },
+      "attempts": 1,
+      "quarters": 92,
+      "first_report": "2000-02-17",
+      "last_report": "2026-11-04"
+    },
+    {
+      "file": "NVDA.json",
+      "url": "https://www.alphavantage.co/query?function=EARNINGS&symbol=NVDA&apikey=***",
+      "provider": "Alpha Vantage",
+      "downloaded_at": "2026-11-28T11:25:06.154126+00:00",
+      "sha256": "0018946de2dca3084139114cf8181b31899b32cc3199045b7c0e5cf5042ccf6f",
+      "bytes": 35752,
+      "ticker": "NVDA",
+      "simbolo_proveedor": "NVDA",
+      "parametros": {
+        "function": "EARNINGS",
+        "symbol": "NVDA"
+      },
+      "attempts": 1,
+      "quarters": 111,
+      "first_report": "1999-05-18",
+      "last_report": "2026-11-17"
+    },
+    {
+      "file": "AMD.json",
+      "url": "https://www.alphavantage.co/query?function=EARNINGS&symbol=AMD&apikey=***",
+      "provider": "Alpha Vantage",
+      "downloaded_at": "2026-11-28T11:25:07.937367+00:00",
+      "sha256": "ee00ff051d9c9819b8f68dc1f3e7f7658a49345be47a87d875ead04d99e3ea10",
+      "bytes": 39570,
+      "ticker": "AMD",
+      "simbolo_proveedor": "AMD",
+      "parametros": {
+        "function": "EARNINGS",
+        "symbol": "AMD"
+      },
+      "attempts": 1,
+      "quarters": 123,
+      "first_report": "1996-04-09",
+      "last_report": "2026-11-03"
+    },
+    {
+      "file": "TSLA.json",
+      "url": "https://www.alphavantage.co/query?function=EARNINGS&symbol=TSLA&apikey=***",
+      "provider": "Alpha Vantage",
+      "downloaded_at": "2026-11-28T11:25:09.703010+00:00",
+      "sha256": "69dffd521f8a2267848d1db71e56968db2d7efaebbd3b615db98ec8f74dd8187",
+      "bytes": 21305,
+      "ticker": "TSLA",
+      "simbolo_proveedor": "TSLA",
+      "parametros": {
+        "function": "EARNINGS",
+        "symbol": "TSLA"
+      },
+      "attempts": 1,
+      "quarters": 66,
+      "first_report": "2010-08-05",
+      "last_report": "2026-10-21"
+    },
+    {
+      "file": "PLTR.json",
+      "url": "https://www.alphavantage.co/query?function=EARNINGS&symbol=PLTR&apikey=***",
+      "provider": "Alpha Vantage",
+      "downloaded_at": "2026-11-28T11:25:11.378438+00:00",
+      "sha256": "7e4e4583e143c31ac5797e85ae2597a676af4276290db0c862cd21e015b8e39f",
+      "bytes": 8419,
+      "ticker": "PLTR",
+      "simbolo_proveedor": "PLTR",
+      "parametros": {
+        "function": "EARNINGS",
+        "symbol": "PLTR"
+      },
+      "attempts": 1,
+      "quarters": 26,
+      "first_report": "2020-09-30",
+      "last_report": "2026-11-02"
+    },
+    {
+      "file": "AAPL.json",
+      "url": "https://www.alphavantage.co/query?function=EARNINGS&symbol=AAPL&apikey=***",
+      "provider": "Alpha Vantage",
+      "downloaded_at": "2026-11-28T11:25:13.153805+00:00",
+      "sha256": "8a800c7bd671141f713417a56d040316ea91a87d206e24beb6d80395ecaf7d4a",
+      "bytes": 39547,
+      "ticker": "AAPL",
+      "simbolo_proveedor": "AAPL",
+      "parametros": {
+        "function": "EARNINGS",
+        "symbol": "AAPL"
+      },
+      "attempts": 1,
+      "quarters": 123,
+      "first_report": "1996-04-17",
+      "last_report": "2026-11-02"
+    }
+  ],
+  "omitidos": [],
+  "avisos": [],
+  "total_bytes": 274953,
+  "status": "fallido",
+  "failures": [
+    {
+      "url": "https://www.alphavantage.co/query?function=EARNINGS&symbol=IDEXY&apikey=***",
+      "error": "NoReintentable: respuesta sin 'quarterlyEarnings' (símbolo sin datos)",
+      "ticker": "ITX.MC",
+      "simbolo_proveedor": "IDEXY"
+    }
+  ]
+}
