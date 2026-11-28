@@ -1,49 +1,49 @@
 {
-  "student": "Alumno de ejemplo",
-  "generated_at": "2026-10-23T18:36:06.228901+00:00",
+  "student": "Umbert Anfruns",
+  "generated_at": "2026-11-28T16:25:48.389359+00:00",
   "predictions": [
     {
-      "ticker": "V",
+      "ticker": "AMD",
       "horizon": "1W",
       "rank": 1
     },
     {
-      "ticker": "TSLA",
+      "ticker": "NVDA",
       "horizon": "1W",
       "rank": 2
     },
     {
-      "ticker": "AAPL",
+      "ticker": "RHM.DE",
       "horizon": "1W",
       "rank": 3
     },
     {
-      "ticker": "V",
+      "ticker": "SAN.MC",
       "horizon": "1M",
       "rank": 1
     },
     {
-      "ticker": "MSFT",
+      "ticker": "NOVO-B.CO",
       "horizon": "1M",
       "rank": 2
     },
     {
-      "ticker": "AAPL",
+      "ticker": "ITX.MC",
       "horizon": "1M",
       "rank": 3
     },
     {
-      "ticker": "MSFT",
+      "ticker": "TSLA",
       "horizon": "3M",
       "rank": 1
     },
     {
-      "ticker": "TSLA",
+      "ticker": "AAPL",
       "horizon": "3M",
       "rank": 2
     },
     {
-      "ticker": "V",
+      "ticker": "SAP.DE",
       "horizon": "3M",
       "rank": 3
     }

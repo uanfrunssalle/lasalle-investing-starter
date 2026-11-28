@@ -1,170 +1,263 @@
 {
-  "snapshot_date": "2026-10-22",
+  "snapshot_date": "2026-11-27",
   "universe": [
-    "AAPL",
-    "MSFT",
     "NVDA",
-    "META",
-    "GOOGL",
-    "AMZN",
+    "AMD",
     "TSLA",
-    "JPM",
-    "V",
-    "NFLX"
+    "PLTR",
+    "AAPL",
+    "SMH",
+    "QQQ",
+    "SAP.DE",
+    "ASML.AS",
+    "RHM.DE",
+    "SAN.MC",
+    "ITX.MC",
+    "NOVO-B.CO"
   ],
   "candidates": [
     {
-      "ticker": "V",
+      "ticker": "AMD",
       "horizon": "1W",
-      "score": 0.033702966973507206
-    },
-    {
-      "ticker": "TSLA",
-      "horizon": "1W",
-      "score": 0.027836385157793304
-    },
-    {
-      "ticker": "AAPL",
-      "horizon": "1W",
-      "score": 0.015557784853088978
-    },
-    {
-      "ticker": "JPM",
-      "horizon": "1W",
-      "score": 0.000766947698454974
-    },
-    {
-      "ticker": "AMZN",
-      "horizon": "1W",
-      "score": -0.02220170312678912
+      "score": 10.13215722638205
     },
     {
       "ticker": "NVDA",
       "horizon": "1W",
-      "score": -0.02761578062871596
+      "score": 0.41055599406564236
     },
     {
-      "ticker": "MSFT",
+      "ticker": "RHM.DE",
       "horizon": "1W",
-      "score": -0.03762550331134055
+      "score": 0.34357625648548334
     },
     {
-      "ticker": "GOOGL",
+      "ticker": "PLTR",
       "horizon": "1W",
-      "score": -0.07478404437460145
+      "score": 0.32611738734578016
     },
     {
-      "ticker": "NFLX",
+      "ticker": "TSLA",
       "horizon": "1W",
-      "score": -0.08191420514826739
+      "score": 0.27485477598748054
     },
     {
-      "ticker": "META",
+      "ticker": "SMH",
       "horizon": "1W",
-      "score": -0.1258203038472341
+      "score": 0.24543490702712778
     },
     {
-      "ticker": "V",
+      "ticker": "ASML.AS",
+      "horizon": "1W",
+      "score": 0.22320743912943852
+    },
+    {
+      "ticker": "SAN.MC",
+      "horizon": "1W",
+      "score": 0.16712671611481406
+    },
+    {
+      "ticker": "SAP.DE",
+      "horizon": "1W",
+      "score": 0.16271139991155406
+    },
+    {
+      "ticker": "NOVO-B.CO",
+      "horizon": "1W",
+      "score": 0.16004409740277792
+    },
+    {
+      "ticker": "QQQ",
+      "horizon": "1W",
+      "score": 0.14375924890606162
+    },
+    {
+      "ticker": "AAPL",
+      "horizon": "1W",
+      "score": 0.1050946526706884
+    },
+    {
+      "ticker": "ITX.MC",
+      "horizon": "1W",
+      "score": 0.09328272447266504
+    },
+    {
+      "ticker": "SAN.MC",
       "horizon": "1M",
-      "score": 0.12319022931976513
+      "score": 0.07129564052980457
     },
     {
-      "ticker": "MSFT",
+      "ticker": "NOVO-B.CO",
       "horizon": "1M",
-      "score": 0.04290229381957974
+      "score": 0.04894676808502333
+    },
+    {
+      "ticker": "ITX.MC",
+      "horizon": "1M",
+      "score": 0.04014890988191224
     },
     {
       "ticker": "AAPL",
       "horizon": "1M",
-      "score": 0.03398646989737705
-    },
-    {
-      "ticker": "AMZN",
-      "horizon": "1M",
-      "score": -0.0009991469925894865
-    },
-    {
-      "ticker": "JPM",
-      "horizon": "1M",
-      "score": -0.008209658160852621
+      "score": 0.023999585447047188
     },
     {
       "ticker": "TSLA",
       "horizon": "1M",
-      "score": -0.01454911201649677
+      "score": -0.019726570788818995
     },
     {
-      "ticker": "GOOGL",
+      "ticker": "SAP.DE",
       "horizon": "1M",
-      "score": -0.05618105171107573
+      "score": -0.0793493948026933
+    },
+    {
+      "ticker": "QQQ",
+      "horizon": "1M",
+      "score": -0.09747800583831975
+    },
+    {
+      "ticker": "PLTR",
+      "horizon": "1M",
+      "score": -0.13496463817673224
+    },
+    {
+      "ticker": "ASML.AS",
+      "horizon": "1M",
+      "score": -0.16308037825612376
+    },
+    {
+      "ticker": "SMH",
+      "horizon": "1M",
+      "score": -0.23116219390411358
+    },
+    {
+      "ticker": "RHM.DE",
+      "horizon": "1M",
+      "score": -0.24889742519101962
+    },
+    {
+      "ticker": "AMD",
+      "horizon": "1M",
+      "score": -0.2711888233897744
     },
     {
       "ticker": "NVDA",
       "horizon": "1M",
-      "score": -0.059587256458956364
-    },
-    {
-      "ticker": "NFLX",
-      "horizon": "1M",
-      "score": -0.07045507156785932
-    },
-    {
-      "ticker": "META",
-      "horizon": "1M",
-      "score": -0.17211128677175183
-    },
-    {
-      "ticker": "MSFT",
-      "horizon": "3M",
-      "score": 0.33066491372557966
+      "score": -0.31688034805547566
     },
     {
       "ticker": "TSLA",
       "horizon": "3M",
-      "score": 0.2499726907283294
-    },
-    {
-      "ticker": "V",
-      "horizon": "3M",
-      "score": 0.12089996605646584
-    },
-    {
-      "ticker": "NVDA",
-      "horizon": "3M",
-      "score": 0.11232933986240189
-    },
-    {
-      "ticker": "META",
-      "horizon": "3M",
-      "score": 0.10144154739733112
-    },
-    {
-      "ticker": "AMZN",
-      "horizon": "3M",
-      "score": 0.09968983463255712
+      "score": 0.10887265801196601
     },
     {
       "ticker": "AAPL",
       "horizon": "3M",
-      "score": 0.027028527578308616
+      "score": 0.09979280831062523
     },
     {
-      "ticker": "JPM",
+      "ticker": "SAP.DE",
       "horizon": "3M",
-      "score": -0.025944277522281126
+      "score": 0.04818480960903605
     },
     {
-      "ticker": "GOOGL",
+      "ticker": "ITX.MC",
       "horizon": "3M",
-      "score": -0.04029014131199043
+      "score": 0.032402031067271374
     },
     {
-      "ticker": "NFLX",
+      "ticker": "PLTR",
       "horizon": "3M",
-      "score": -0.09470643692856459
+      "score": 0.004487219220499421
+    },
+    {
+      "ticker": "NOVO-B.CO",
+      "horizon": "3M",
+      "score": -0.06676847380637904
+    },
+    {
+      "ticker": "QQQ",
+      "horizon": "3M",
+      "score": -0.08869445404363849
+    },
+    {
+      "ticker": "AMD",
+      "horizon": "3M",
+      "score": -0.09185372798679296
+    },
+    {
+      "ticker": "SAN.MC",
+      "horizon": "3M",
+      "score": -0.14873554331699596
+    },
+    {
+      "ticker": "ASML.AS",
+      "horizon": "3M",
+      "score": -0.19353969618515554
+    },
+    {
+      "ticker": "SMH",
+      "horizon": "3M",
+      "score": -0.21523573119061085
+    },
+    {
+      "ticker": "RHM.DE",
+      "horizon": "3M",
+      "score": -0.24624293921650905
+    },
+    {
+      "ticker": "NVDA",
+      "horizon": "3M",
+      "score": -0.34987040877725123
     }
   ],
-  "generated_at": "2026-10-23T18:36:06.228901+00:00",
-  "strategy_sha256": "f0adab01466351fcb624f1f726c5d0fac8e1e395fdd851da65d6c8beefd16098",
-  "features_sha256": "80afb7ae3242a187530db32f036c343cb3a43c68fbac62cc7821afbe3202f666"
+  "generated_at": "2026-11-28T16:25:48.389359+00:00",
+  "strategy_sha256": "2d6c61430d55e7f94290d17ca77cf61177f8f2fc715ecb3d33b7cd97964461ce",
+  "features_sha256": "39a7d7e97fd9314b80121647af59cf0619d035f5891a523a9d255850a3ca59b5",
+  "config_sha256": "3a304446ec1ad7e19e90b4e255656cfd8881a2992ac07d24587a4eb2a2e75af2",
+  "source_manifest": {
+    "path": "lake/raw/yahoo/20261023T182525773928Z/manifest.json",
+    "sha256": "78323f1a6c252858ab77798da38a4e8ec7c4d329e78b170343293efb9578b499"
+  },
+  "source_manifests": [
+    {
+      "path": "lake/raw/yahoo/20261023T182525773928Z/manifest.json",
+      "sha256": "78323f1a6c252858ab77798da38a4e8ec7c4d329e78b170343293efb9578b499"
+    },
+    {
+      "path": "lake/raw/yahoo/20261126T150351205100Z/manifest.json",
+      "sha256": "5cf043b06601a6d1813506275368c965162324ff03ba70ab2a0bcb95f5438fd8"
+    },
+    {
+      "path": "lake/raw/yahoo/20261128T162340649954Z/manifest.json",
+      "sha256": "a049aad3468701a1a05c7d3e79d0286eb62a496f148df5da57975372719f287a"
+    }
+  ],
+  "quality": {
+    "path": "reports/quality.json",
+    "sha256": "b46b4330c0226fb5ff39028d188b2f735471e5478bd2ae4364fe8f05512daee9",
+    "result": "warning",
+    "legacy_format": false,
+    "engine": "pyspark",
+    "generated_at": "2026-11-28T16:25:15.966662+00:00",
+    "features_check": "sha256",
+    "warnings": [
+      {
+        "code": "extreme_move",
+        "detail": "8 saltos diarios mayores del 25% (se conservan marcados; ver extreme_moves)",
+        "action": "MARCAR"
+      },
+      {
+        "code": "gaps",
+        "ticker": "NOVO-B.CO",
+        "detail": "NOVO-B.CO: 1 sesiones del mercado sin fila válida (2026-03-23)",
+        "action": "MARCAR"
+      }
+    ]
+  },
+  "code": {
+    "commit": "694e09645ca4cfb0c88c4122e90faa16a7f3e566",
+    "dirty": true
+  }
 }
