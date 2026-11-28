@@ -21,10 +21,19 @@ Salidas (Parquet, sobrescritas en cada ejecución a partir de TODO el raw: repro
                           estrategia ni en la publicación: se validará antes con el backtest.
 - reports/quality_eventos.json  leídas, rechazadas por motivo, duplicadas, escritas y releídas.
 
+Ubicación del lake: igual que etl_spark.py, la variable LAKE_URI (por defecto, la carpeta
+local lake/). Con LAKE_URI=s3a://<bucket> (servicio eventos-r2 de compose.yaml) el raw se lee
+DEL BUCKET (<bucket>/raw/<fuente>/..., listado con el FileSystem de Hadoop y SHA-256 calculado
+por Spark con binaryFile, como etl_spark.RawHadoop) y clean/curated de eventos se escriben en
+el bucket. Los ZIP de GDELT se descargan a la carpeta de trabajo local (.work/etl_eventos),
+se vuelve a comprobar su SHA-256 y se descomprimen allí, porque Spark no lee ZIP.
+reports/quality_eventos.json es siempre local.
+
 Este fichero debe seguir siendo compatible con Python 3.8.
 """
 import argparse
 import hashlib
+import io
 import json
 import shutil
 import sys
@@ -37,6 +46,7 @@ from pyspark.sql.types import (ArrayType, DoubleType, LongType, StringType, Stru
                                StructType)
 
 from common import ROOT, save_json, utc_now
+from etl_spark import RawLocal, almacen_raw, configuracion_lake, es_remoto, ruta_lake
 
 PAISES_CONFLICTO = ("IRN", "ISR", "USA", "RUS", "UKR", "CHN")
 CODIGOS_RAIZ_CONFLICTO = ("18", "19", "20")   # CAMEO: agredir, luchar, violencia masiva
@@ -106,36 +116,46 @@ def _relativa(path, base):
         return Path(path).as_posix()
 
 
-def buscar_entradas(raw_root, fuente, datasets, base=ROOT):
-    """Entradas de los manifiestos completos de una fuente, con el SHA-256 ya verificado."""
-    entradas, manifiestos = [], []
-    for manifest in sorted((Path(raw_root) / fuente).glob("*/manifest.json")):
-        if manifest.parent.name.startswith((".", "_")):
+def buscar_entradas(raw_root, fuente, datasets, base=ROOT, almacen=None):
+    """Entradas de los manifiestos completos de una fuente, con el SHA-256 ya verificado.
+
+    ``almacen``: etl_spark.RawLocal (carpeta; por defecto) o etl_spark.RawHadoop (URI s3a://
+    del bucket). ``raw_file`` es el linaje lógico (lake/raw/...) en los dos casos, así que
+    clean es idéntico venga el raw del disco o del bucket."""
+    almacen = almacen or RawLocal(raw_root, base)
+    candidatos, manifiestos = [], []
+    for carpeta in almacen.carpetas(fuente):
+        manifest = almacen.ruta(fuente, carpeta, "manifest.json")
+        if carpeta.startswith((".", "_")) or not almacen.existe(manifest):
             continue
-        documento = json.loads(manifest.read_text(encoding="utf-8"))
+        documento = json.loads(almacen.leer(manifest).decode("utf-8"))
         if documento.get("status") != "completo" or documento.get("dataset") not in datasets:
             continue
-        manifiestos.append({"manifest": _relativa(manifest, base), "dataset": documento["dataset"],
+        manifiestos.append({"manifest": almacen.nombre(manifest), "dataset": documento["dataset"],
                             "ficheros": len(documento.get("files", []))})
-        parametros = documento.get("parametros", {})
         for entrada in documento.get("files", []):
-            path = manifest.parent / entrada["file"]
-            if not path.exists():
-                raise EtlEventosBloqueado("Falta el fichero raw {}".format(_relativa(path, base)))
-            if hashlib.sha256(path.read_bytes()).hexdigest() != entrada["sha256"]:
-                raise EtlEventosBloqueado("SHA-256 distinto del manifest en {}".format(_relativa(path, base)))
-            consulta = entrada.get("parametros") or {}
-            entradas.append({
-                "path": str(path), "clave": "{}/{}".format(manifest.parent.name, entrada["file"]),
-                "dataset": documento["dataset"], "ticker": entrada.get("ticker"),
-                "provider_symbol": entrada.get("simbolo_proveedor"), "download_id": documento.get("run"),
-                "raw_file": _relativa(path, base), "raw_sha256": entrada["sha256"],
-                "downloaded_at": entrada.get("downloaded_at"), "tipo": entrada.get("tipo"),
-                "fecha": entrada.get("fecha"),
-                "ventana_desde": consulta.get("from") or (consulta.get("published_after") or "")[:10]
-                or parametros.get("from"),
-                "ventana_hasta": consulta.get("to") or (consulta.get("published_before") or "")[:10]
-                or parametros.get("to")})
+            path = almacen.junto_a(manifest, entrada["file"])
+            if not almacen.existe(path):
+                raise EtlEventosBloqueado("Falta el fichero raw {}".format(almacen.nombre(path)))
+            candidatos.append((carpeta, documento, entrada, path))
+    # SHA-256 de todos los ficheros de una vez (en el bucket lo calcula Spark sin copia local).
+    entradas = []
+    for (carpeta, documento, entrada, path), suma in zip(candidatos, almacen.sha256([c[3] for c in candidatos])):
+        if suma != entrada["sha256"]:
+            raise EtlEventosBloqueado("SHA-256 distinto del manifest en {}".format(almacen.nombre(path)))
+        parametros = documento.get("parametros", {})
+        consulta = entrada.get("parametros") or {}
+        entradas.append({
+            "path": almacen.para_spark(path), "clave": "{}/{}".format(carpeta, entrada["file"]),
+            "dataset": documento["dataset"], "ticker": entrada.get("ticker"),
+            "provider_symbol": entrada.get("simbolo_proveedor"), "download_id": documento.get("run"),
+            "raw_file": almacen.nombre(path), "raw_sha256": entrada["sha256"],
+            "downloaded_at": entrada.get("downloaded_at"), "tipo": entrada.get("tipo"),
+            "fecha": entrada.get("fecha"),
+            "ventana_desde": consulta.get("from") or (consulta.get("published_after") or "")[:10]
+            or parametros.get("from"),
+            "ventana_hasta": consulta.get("to") or (consulta.get("published_before") or "")[:10]
+            or parametros.get("to")})
     return entradas, manifiestos
 
 
@@ -273,13 +293,22 @@ def limpiar_resultados(df, universo):
 # GDELT
 # ---------------------------------------------------------------------------
 
-def extraer_gdelt(entradas, trabajo):
-    """Descomprime cada ZIP (ya verificado) en la carpeta de trabajo; Spark no lee ZIP."""
+def extraer_gdelt(entradas, trabajo, almacen=None):
+    """Descomprime cada ZIP (ya verificado) en la carpeta de trabajo local; Spark no lee ZIP.
+    Con el raw en el bucket, los bytes se leen con ``almacen`` (binaryFile) y se vuelve a
+    comprobar el SHA-256 antes de abrir el ZIP."""
     extraidos = []
     for entrada in entradas:
         destino = Path(trabajo) / entrada["download_id"]
         destino.mkdir(parents=True, exist_ok=True)
-        with zipfile.ZipFile(entrada["path"]) as archivo:
+        if almacen is not None and es_remoto(entrada["path"]):
+            contenido = almacen.leer(entrada["path"])
+            if hashlib.sha256(contenido).hexdigest() != entrada["raw_sha256"]:
+                raise EtlEventosBloqueado("SHA-256 distinto del manifest en {}".format(entrada["raw_file"]))
+            origen = io.BytesIO(contenido)
+        else:
+            origen = entrada["path"]
+        with zipfile.ZipFile(origen) as archivo:
             nombres = archivo.namelist()
             if len(nombres) != 1:
                 raise EtlEventosBloqueado("ZIP de GDELT inesperado: {}".format(entrada["raw_file"]))
@@ -408,9 +437,13 @@ def _escribir(df, path, particion=None):
 
 
 def run(raw_root=None, lake=None, informe_path=None, universo=None, snapshot=None, spark=None, config=None,
-        trabajo=None):
-    raw_root = Path(raw_root or ROOT / "lake/raw")
-    lake = Path(lake or ROOT / "lake")
+        trabajo=None, conf_lake=None):
+    """``lake``: carpeta o URI (s3a://<bucket>, file:///...). Sin ``raw_root``, con un lake
+    remoto el raw se lee de <lake>/raw; con el local, de lake/raw del repo (como etl_spark.run)."""
+    lake = str(lake) if lake else str(ROOT / "lake")
+    if not raw_root:
+        raw_root = ruta_lake(lake, "raw") if es_remoto(lake) else ROOT / "lake/raw"
+    raw_root = str(raw_root).rstrip("/") if es_remoto(raw_root) else Path(raw_root)
     informe_path = Path(informe_path or ROOT / "reports/quality_eventos.json")
     trabajo = Path(trabajo or ROOT / ".work/etl_eventos")
     if universo is None:
@@ -421,15 +454,19 @@ def run(raw_root=None, lake=None, informe_path=None, universo=None, snapshot=Non
                "universo": list(universo), "entradas": {}, "news": {}, "earnings": {}, "geo_events": {},
                "event_features": {},
                "filtro_geo": {"paises": list(PAISES_CONFLICTO), "codigos_raiz_cameo": list(CODIGOS_RAIZ_CONFLICTO),
-                              "regla": "EventRootCode en 18-20, actores de países distintos y al menos uno de la lista"}}
+                              "regla": "EventRootCode en 18-20, actores de países distintos y al menos uno de la lista"},
+               "lake_uri": lake if es_remoto(lake) else "lake"}
+    if es_remoto(raw_root):
+        informe["raw_uri"] = raw_root      # ubicación física del raw leído (sin credenciales)
     propia = spark is None
-    spark = spark or crear_sesion()
+    spark = spark or crear_sesion(conf_lake)
     try:
-        fh_news, m1 = buscar_entradas(raw_root, "finnhub", ("noticias",))
-        mx_news, m2 = buscar_entradas(raw_root, "marketaux", ("noticias",))
-        fh_res, m3 = buscar_entradas(raw_root, "finnhub", ("resultados",))
-        av_res, m4 = buscar_entradas(raw_root, "alphavantage", ("EARNINGS",))
-        gdelt, m5 = buscar_entradas(raw_root, "gdelt", ("events_v1_diario",))
+        almacen = almacen_raw(spark, raw_root, ROOT)       # carpeta local o bucket (s3a://)
+        fh_news, m1 = buscar_entradas(raw_root, "finnhub", ("noticias",), almacen=almacen)
+        mx_news, m2 = buscar_entradas(raw_root, "marketaux", ("noticias",), almacen=almacen)
+        fh_res, m3 = buscar_entradas(raw_root, "finnhub", ("resultados",), almacen=almacen)
+        av_res, m4 = buscar_entradas(raw_root, "alphavantage", ("EARNINGS",), almacen=almacen)
+        gdelt, m5 = buscar_entradas(raw_root, "gdelt", ("events_v1_diario",), almacen=almacen)
         gdelt = [e for e in gdelt if e.get("tipo") == "events"]
         informe["entradas"] = {"manifiestos": m1 + m2 + m3 + m4 + m5, "ficheros_verificados": {
             "finnhub_noticias": len(fh_news), "marketaux_noticias": len(mx_news), "finnhub_resultados": len(fh_res),
@@ -467,7 +504,7 @@ def run(raw_root=None, lake=None, informe_path=None, universo=None, snapshot=Non
             shutil.rmtree(str(trabajo))
         dias_gdelt = set()
         if gdelt:
-            extraidos = extraer_gdelt(gdelt, trabajo)
+            extraidos = extraer_gdelt(gdelt, trabajo, almacen)
             dias_gdelt = {date.fromisoformat(e["fecha"]) for e in gdelt if e.get("fecha")}
             bruto = leer_gdelt(spark, extraidos).cache()
             leidas = bruto.count()
@@ -484,18 +521,19 @@ def run(raw_root=None, lake=None, informe_path=None, universo=None, snapshot=Non
         n_features = features.count()
 
         # Escritura y relectura
-        destinos = {"news": (news, lake / "clean/news", "source", ("ticker", "url")),
-                    "earnings": (earnings, lake / "clean/earnings", None, ("ticker", "report_date", "source")),
-                    "event_features": (features, lake / "curated/event_features", None, ("ticker", "date"))}
+        destinos = {"news": (news, ruta_lake(lake, "clean/news"), "source", ("ticker", "url")),
+                    "earnings": (earnings, ruta_lake(lake, "clean/earnings"), None, ("ticker", "report_date", "source")),
+                    "event_features": (features, ruta_lake(lake, "curated/event_features"), None, ("ticker", "date"))}
         if gdelt:
-            destinos["geo_events"] = (geo, lake / "clean/geo_events", "date_added", ("event_id",))
+            destinos["geo_events"] = (geo, ruta_lake(lake, "clean/geo_events"), "date_added", ("event_id",))
         for nombre, (df, path, particion, claves) in destinos.items():
             _escribir(df, path, particion)
             releido = spark.read.parquet(str(path))
             n = releido.count()
             duplicados = n - releido.select(*claves).distinct().count()
             esperado = informe[nombre]["escritas"] if nombre != "event_features" else n_features
-            informe[nombre].update(path=_relativa(path, ROOT), releidas=n, duplicados_en_salida=duplicados)
+            informe[nombre].update(path=path if es_remoto(path) else _relativa(path, ROOT), releidas=n,
+                                   duplicados_en_salida=duplicados)
             if n != esperado or duplicados:
                 raise RuntimeError("Relectura de {} no cuadra: {} filas (esperadas {}), {} duplicados".format(
                     nombre, n, esperado, duplicados))
@@ -519,29 +557,38 @@ def run(raw_root=None, lake=None, informe_path=None, universo=None, snapshot=Non
             spark.stop()
 
 
-def crear_sesion():
-    return (SparkSession.builder.master("local[2]").appName("LaSalle-RA1-eventos")
-            .config("spark.sql.session.timeZone", "UTC")
-            .config("spark.sql.shuffle.partitions", "4")
-            .config("spark.driver.memory", "2g").getOrCreate())
+def crear_sesion(conf_lake=None):
+    """``conf_lake``: conf del conector s3a (etl_spark.configuracion_lake) si el lake es R2."""
+    builder = (SparkSession.builder.master("local[2]").appName("LaSalle-RA1-eventos")
+               .config("spark.sql.session.timeZone", "UTC")
+               .config("spark.sql.shuffle.partitions", "4")
+               .config("spark.driver.memory", "2g"))
+    for clave, valor in sorted((conf_lake or {}).items()):
+        builder = builder.config(clave, valor)
+    return builder.getOrCreate()
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--fecha", type=date.fromisoformat, help="Último día de event_features (por defecto, ayer UTC)")
-    parser.add_argument("--raw-root", type=Path)
-    parser.add_argument("--lake", type=Path)
+    parser.add_argument("--raw-root", help="carpeta raw o URI s3a://... (por defecto lake/raw; con "
+                                           "LAKE_URI=s3a://<bucket>, el raw del bucket: <LAKE_URI>/raw)")
+    parser.add_argument("--lake", help="carpeta o URI del lake (por defecto LAKE_URI o la carpeta lake/)")
     parser.add_argument("--informe", type=Path)
     args = parser.parse_args(argv)
     try:
-        informe = run(raw_root=args.raw_root, lake=args.lake, informe_path=args.informe, snapshot=args.fecha)
+        lake_uri, conf_lake, _ = configuracion_lake()
+        lake = args.lake or (lake_uri if es_remoto(lake_uri) else None)
+        informe = run(raw_root=args.raw_root, lake=lake, informe_path=args.informe, snapshot=args.fecha,
+                      conf_lake=conf_lake)
     except EtlEventosBloqueado as error:
         print("BLOQUEADO: {}".format(error), file=sys.stderr)
         return 2
     except Exception as error:
         print("ERROR: {}: {}".format(type(error).__name__, error), file=sys.stderr)
         return 1
-    print(json.dumps({k: informe[k] for k in ("result", "news", "earnings", "geo_events", "event_features")},
+    print(json.dumps({k: informe.get(k) for k in ("result", "lake_uri", "raw_uri", "news", "earnings", "geo_events",
+                                                  "event_features")},
                      ensure_ascii=False, indent=2, default=str))
     return 0
 

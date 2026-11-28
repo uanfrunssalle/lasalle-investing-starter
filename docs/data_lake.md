@@ -190,10 +190,11 @@ Las tablas de eventos usan el mismo esquema de linaje con `download_id` (= `run`
 ## 6. Cuarentena
 
 - **Qué entra:** las filas de precios que un control de `quality.py` decide **RECHAZAR**, con un único motivo en `reason` (el primero que falla en el orden `null_close`, `invalid_type`, `non_positive_price`, `future_date`, `non_session_date`, `out_of_range`, `incomplete_session`, `duplicate_key`).
-- **Qué no entra:** las filas **MARCADAS** (`ohlc_inconsistent`, `partial_ohlc`, `no_volume`, `extreme_move`) siguen en clean con la marca en `quality_flags`; los problemas de lote (**DETENER**: raw alterado, ticker sin datos o retrasado, historial insuficiente) no escriben nada y quedan en `stop_reasons` de `reports/quality.json`.
-- **Formato:** Parquet en `lake/quarantine/prices/download_id=<run>/`, mismas columnas que clean más `reason`. Sobrescritura completa en cada ejecución (es la cuarentena del reproceso de todo el raw: repetir no duplica) y relectura obligatoria (`quarantine_reread == rejected`).
+- **Qué no entra:** las filas **MARCADAS** (`ohlc_inconsistent`, `partial_ohlc`, `no_volume`, `extreme_move`, `discrepancia_fuentes`) siguen en clean con la marca en `quality_flags`; los problemas de lote (**DETENER**: raw alterado, ticker sin datos o retrasado, historial insuficiente) no escriben nada y quedan en `stop_reasons` de `reports/quality.json`.
+- **Formato:** Parquet en `<lake>/quarantine/prices/download_id=<run>/` (`lake/` local o `s3a://<R2_BUCKET>/` en R2: `quality.write_quarantine` acepta una carpeta o una URI), mismas columnas que clean más `reason`. Sobrescritura completa en cada ejecución (es la cuarentena del reproceso de todo el raw: repetir no duplica) y relectura obligatoria (`quarantine_reread == rejected`).
 - **Ejemplo real (26/11/2026):** 1 fila, `NOVO-B.CO` con `close` nulo (`null_close`).
 - **Uso:** revisar los rechazos sin perder el dato; si un rechazo resulta injusto, se cambia la regla en `quality.py` y se reprocesa (el raw sigue intacto).
+- **Discrepancia entre fuentes (`discrepancia_fuentes`, MARCAR):** si existe `reports/validacion_fuentes.json` (lo genera `validar_fuentes.py`), las (ticker, fecha) cuyo `close` no ajustado difiere más del 1 % entre Yahoo y Alpha Vantage se quedan en clean con esa marca y un aviso en `reports/quality.json`. No se rechazan: la diferencia puede ser un split, una corrección o un error de cualquiera de las dos fuentes y no se sabe cuál acierta. Sin el fichero, el control queda desactivado y lo dice `source_validation` de `quality.json`. Con la validación del 26/11/2026: 1.000 sesiones comparadas en 10 tickers, 0 discrepancias.
 
 ## 7. Convenciones de carpetas
 
@@ -235,25 +236,50 @@ Las tablas de eventos usan el mismo esquema de linaje con `download_id` (= `run`
 - **Cómo leerlas:** siempre con `spark.read.format("delta").load("lake/clean/prices")` (o `versionAsOf` para una versión anterior), ejecutando con el servicio `etl`, que lleva el paquete. **No** con `spark.read.parquet(...)`: la carpeta conserva los ficheros de versiones anteriores hasta que se ejecuta `VACUUM` (en `clean/prices` hay 142 `part-*.parquet` en disco y solo 71 vigentes), y leerlos sueltos duplicaría filas.
 - **Siguen en Parquet:** `quarantine/prices`, `clean/news`, `clean/earnings`, `clean/geo_events` y `curated/event_features` (comprobado: no tienen `_delta_log/`).
 
-Pendiente de completar:
+### 9.1 Política de `VACUUM`
 
-- [ ] Política de `VACUUM` (cuántas versiones o días se conservan) y su efecto en el número de ficheros en disco.
+`VACUUM` borra del disco (o del bucket) los ficheros Parquet que ya no forman parte de la versión actual y que se retiraron hace más de la retención indicada. Ahorra espacio, pero **las versiones que necesitan esos ficheros dejan de poder leerse con *time travel***. Por eso:
+
+- **Nunca es automático.** El ETL solo lo ejecuta con la opción explícita `--vacuum`; ni `docker compose run --rm etl` ni la actualización semanal lo hacen.
+- **Retención: 30 días** (`etl_spark.VACUUM_RETENCION_HORAS = 720`). Es el mismo plazo que Delta conserva el historial del `_delta_log` por defecto (`delta.logRetentionDuration = 30 days`): `VACUUM` no acorta el *time travel* que el propio log ya ofrece. Con una ejecución por semana, se pueden leer como mínimo las últimas 4 versiones semanales.
+- **Mínimo: 7 días.** Con `--vacuum-horas` menor de 168 el ETL se niega (igual que la comprobación de Delta `deletedFileRetentionDuration`); nunca se desactiva `spark.databricks.delta.retentionDurationCheck.enabled`.
+- **Se puede ver antes de borrar:** `vacuum_delta` ejecuta primero `VACUUM ... DRY RUN` y, si no hay nada que borrar, no lanza el `VACUUM` real (el historial no cambia). `--vacuum-dry-run` solo cuenta los ficheros. El resultado queda en `reports/quality.json` (clave `vacuum`).
+- **Por qué no se ejecuta ahora:** todas las versiones actuales son de noviembre de 2026 (menos de 30 días), así que no borraría nada. El tamaño tampoco lo justifica: `clean/prices` ocupa unos 4 MB en disco contando las versiones anteriores (143 `part-*.parquet`).
+
+```bash
+# Git Bash en Windows: MSYS_NO_PATHCONV=1 delante
+docker compose run --rm etl --master "local[2]" /workspace/etl_spark.py --vacuum --vacuum-dry-run   # solo cuenta
+docker compose run --rm etl --master "local[2]" /workspace/etl_spark.py --vacuum                    # 30 días
+```
 
 ## 10. Ubicación: local y nube
 
 - **Local (base obligatoria):** carpeta `lake/` dentro del repositorio. Docker monta el repositorio en `/workspace`, de modo que el ETL lee y escribe `/workspace/lake/...`. Todo el proyecto funciona sin nube.
 - **Nube (ampliación con puntos extra): Cloudflare R2**, almacenamiento de objetos compatible con S3, con cuota gratuita mensual permanente (10 GB) y sin coste de salida. Spark accede con el conector estándar `s3a` de Hadoop (`hadoop-aws 3.3.4`, la versión de Hadoop de Spark 3.5.6); solo cambia la ruta raíz del lake, no la lógica del ETL.
   - Bucket: el indicado en la variable `R2_BUCKET`. Credenciales en `.env` (`R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`), nunca en Git.
-  - Prefijos previstos (mismos nombres que en local, para que la ruta sea lo único que cambia):
+  - Prefijos (el bucket reproduce la carpeta `lake/` **en su raíz**: `LAKE_URI=s3a://<R2_BUCKET>`, sin prefijo `lake/`):
 
     ```text
-    s3a://<R2_BUCKET>/lake/raw/<fuente>/<run>/...          copia byte a byte del raw local (mismo SHA-256)
-    s3a://<R2_BUCKET>/lake/clean/prices/...                  tabla Delta
-    s3a://<R2_BUCKET>/lake/clean/{news,earnings,geo_events}/
-    s3a://<R2_BUCKET>/lake/quarantine/prices/
-    s3a://<R2_BUCKET>/lake/curated/features/                 tabla Delta
+    s3a://<R2_BUCKET>/raw/<fuente>/<run>/...              copia byte a byte del raw local (mismo SHA-256)
+    s3a://<R2_BUCKET>/clean/prices/...                    tabla Delta
+    s3a://<R2_BUCKET>/clean/{news,earnings,geo_events}/   Parquet (etl_eventos.py)
+    s3a://<R2_BUCKET>/quarantine/prices/
+    s3a://<R2_BUCKET>/curated/features/                   tabla Delta
+    s3a://<R2_BUCKET>/curated/event_features/             Parquet (etl_eventos.py)
     ```
 
   - En raw del bucket solo se añaden objetos; no se sobrescribe ni se borra ninguno.
   - `lake/curated/features.csv` y `reports/quality.json` se escriben siempre en **local** (así lo indica la documentación de `etl_spark.py`), para que la API y `publish.py` no dependan de la nube.
-  - **Estado:** la configuración `s3a` está preparada en `etl_spark.configuracion_lake` y en el servicio `etl-r2` de `compose.yaml` (`LAKE_URI=s3a://<R2_BUCKET>/lake`). La escritura, la lectura desde el ETL y la recuperación en el bucket real se documentarán con evidencias cuando se hayan ejecutado.
+  - **Estado: hecho.** El raw se sube con `uv run python storage.py subir` (verifica el SHA-256 de cada fichero contra su manifiesto antes y después de subirlo); `docker compose run --rm etl-r2` lee el raw **del bucket** y escribe allí las tablas Delta y la cuarentena; `docker compose run --rm eventos-r2` hace lo mismo con el ETL de eventos. La recuperación (bajar el raw del bucket y reproducir el ETL) está en `docs/recuperacion.md`. Evidencias: `docs/evidencias/2026-11-27_r2/` (precios) y `docs/evidencias/2026-11-28_eventos_r2/` (eventos).
+  - **Mismo resultado que en local:** el ETL de precios desde R2 da los mismos recuentos (19.821 leídas, 1 rechazada, 19.394 en clean) y el mismo SHA-256 de `features.csv` que en local.
+  - **Tiempos medidos (27/11/2026, Docker en Windows, `local[2]`):**
+
+    | Ejecución | Tiempo |
+    |---|---|
+    | ETL de precios con el lake local (`etl`) | ~60 s |
+    | ETL de precios desde R2 (`etl-r2`), primera vez (incluye bajar el conector s3a) | 257 s |
+    | ETL de precios desde R2 (`etl-r2`), segunda vez | 220 s |
+    | ETL de eventos con el lake local (`eventos`, 28/11/2026) | 75 s |
+    | ETL de eventos desde R2 (`eventos-r2`, 28/11/2026; mismos recuentos que en local) | 363 s |
+
+    R2 es unas 4 veces más lento que el disco: cada listado, cada `HEAD` y cada lectura de un objeto es una petición HTTP, y Delta hace muchas (lee el `_delta_log`, lista particiones y escribe con commits atómicos). Para un ETL semanal de unos minutos no es un problema; por eso el lake local sigue siendo el modo por defecto y R2 es la copia en la nube con lectura real desde el ETL.

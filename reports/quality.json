@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "engine": "pyspark",
-  "run_started_at": "2026-11-27T14:15:36.315674+00:00",
+  "run_started_at": "2026-11-28T12:49:00.583481+00:00",
   "max_lag_days": 5,
   "min_sessions": 61,
   "lake_uri": "lake",
@@ -125,7 +125,7 @@
       }
     },
     "features": {
-      "version": 3,
+      "version": 6,
       "operation": "WRITE",
       "metrics": {
         "numFiles": 1,
@@ -143,8 +143,8 @@
     "features_csv_sha256": "67abc4d088089bdfbd781fe9c33ec9b91a7378f03fed0065a29a3f3e01148ad3"
   },
   "quality_engine": "pyspark",
-  "checked_at": "2026-11-27T14:15:55.704375+00:00",
-  "run_date": "2026-11-27",
+  "checked_at": "2026-11-28T12:49:16.482720+00:00",
+  "run_date": "2026-11-28",
   "thresholds": {
     "extreme_move": 0.25,
     "min_sessions": 61,
@@ -173,7 +173,8 @@
       "ohlc_inconsistent",
       "partial_ohlc",
       "no_volume",
-      "extreme_move"
+      "extreme_move",
+      "discrepancia_fuentes"
     ],
     "actions": {
       "raw_missing": "DETENER",
@@ -191,6 +192,7 @@
       "partial_ohlc": "MARCAR",
       "no_volume": "MARCAR",
       "extreme_move": "MARCAR",
+      "discrepancia_fuentes": "MARCAR",
       "gaps": "MARCAR",
       "market_closure_long": "MARCAR",
       "ticker_lagging": "MARCAR",
@@ -225,11 +227,12 @@
     "ohlc_inconsistent": 0,
     "partial_ohlc": 0,
     "no_volume": 1,
-    "extreme_move": 4
+    "extreme_move": 4,
+    "discrepancia_fuentes": 0
   },
   "cut_date": "2026-11-25",
   "newest_date": "2026-11-25",
-  "snapshot_age_sessions": 1,
+  "snapshot_age_sessions": 2,
   "calendars": {
     "America/New_York": {
       "tickers": [
@@ -528,6 +531,27 @@
       "status": "ok"
     }
   ],
+  "source_validation": {
+    "enabled": true,
+    "file": "reports/validacion_fuentes.json",
+    "action": "MARCAR",
+    "generated_at": "2026-11-26T16:40:23.739585+00:00",
+    "threshold_pct": 1.0,
+    "price_compared": "close no ajustado",
+    "tickers_validated": 10,
+    "sessions_compared": 1000,
+    "discrepancies": 0,
+    "without_coverage": [
+      "ITX.MC",
+      "NOVO-B.CO",
+      "SAN.MC"
+    ],
+    "yahoo_manifests": [
+      "lake/raw/yahoo/20261126T150351205100Z/manifest.json"
+    ],
+    "detail": "0 (ticker, fecha) con diferencia de close Yahoo/Alpha Vantage > 1.0 %",
+    "flagged_rows": 0
+  },
   "extreme_moves": [
     {
       "ticker": "NVDA",
@@ -585,5 +609,5 @@
   ],
   "stop_reasons": [],
   "result": "warning",
-  "generated_at": "2026-11-27T14:16:32.100586+00:00"
+  "generated_at": "2026-11-28T12:49:52.039164+00:00"
 }

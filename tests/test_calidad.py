@@ -256,7 +256,8 @@ def test_recuentos_cuadran_en_fixture_corrupto():
         "future_date": "2026-03-04", "duplicate_key": "2026-01-15"}
     assert all(r["ticker"] == "FIXB" for r in rejected)
     assert s["deduplicated"] == 1 and s["duplicate_conflicts"] == 1
-    assert s["flagged_by_reason"] == {"ohlc_inconsistent": 1, "partial_ohlc": 0, "no_volume": 0, "extreme_move": 2}
+    assert s["flagged_by_reason"] == {"ohlc_inconsistent": 1, "partial_ohlc": 0, "no_volume": 0, "extreme_move": 2,
+                                   "discrepancia_fuentes": 0}
     assert s["checks"]["counts_balance"] is True
     assert {(x["code"], x.get("ticker")) for x in s["stop_reasons"]} == {
         ("insufficient_history", "FIXC"), ("currency_mismatch", "FIXD")}
@@ -321,3 +322,79 @@ def test_snapshot_real_solo_rechaza_el_cierre_nulo_conocido():
         ("NOVO-B.CO", "2026-03-23", "null_close")]
     assert not s["stop_reasons"] and s["result"] == "warning"
     assert [t["ticker"] for t in s["tickers"] if t["missing_sessions"]] == ["NOVO-B.CO"]
+
+
+# --- discrepancia_fuentes (Yahoo frente a Alpha Vantage) -------------------------
+
+def validacion(tmp_path, discrepancias, umbral=1.0):
+    """reports/validacion_fuentes.json mínimo con el formato de validar_fuentes.py."""
+    path = tmp_path / "validacion_fuentes.json"
+    path.write_text(json.dumps({
+        "generated_at": "2026-03-04T10:00:00+00:00", "umbral_pct": umbral, "precio_comparado": "close no ajustado",
+        "resumen": {"tickers_validados": 1, "sesiones_comparadas": 10, "discrepancias": len(discrepancias),
+                    "sin_cobertura": ["ZZZ"]},
+        "por_ticker": {"AAA": {"yahoo_manifest": "lake/raw/yahoo/D1/manifest.json"}},
+        "discrepancias": [{"ticker": t, "date": d, "close_yahoo": 100.0, "close_alphavantage": 102.0,
+                           "diff_pct": 2.0} for t, d in discrepancias]}), encoding="utf-8")
+    return path
+
+
+def test_discrepancia_entre_fuentes_marca_sin_rechazar(tmp_path):
+    dias = laborables("2026-01-01", 5)
+    path = validacion(tmp_path, [("AAA", dias[2].isoformat()), ("BBB", dias[0].isoformat())])
+    ok, rejected, s = q.apply_checks_rows(serie("AAA", dias), ctx(source_validation=path))
+    assert len(ok) == 5 and not rejected
+    marcadas = [r["date"] for r in ok if "discrepancia_fuentes" in r["quality_flags"]]
+    assert marcadas == [dias[2]]                     # BBB no está en los datos: no marca nada
+    assert s["flagged_by_reason"]["discrepancia_fuentes"] == 1
+    v = s["source_validation"]
+    assert v["enabled"] is True and v["discrepancies"] == 2 and v["flagged_rows"] == 1
+    assert v["threshold_pct"] == 1.0 and v["action"] == "MARCAR" and v["without_coverage"] == ["ZZZ"]
+    assert v["yahoo_manifests"] == ["lake/raw/yahoo/D1/manifest.json"] and "_keys" not in v
+    aviso = [w for w in s["warnings"] if w["code"] == "discrepancia_fuentes"]
+    assert len(aviso) == 1 and aviso[0]["action"] == "MARCAR"
+    json.dumps(q.build_quality_report(s), allow_nan=False)
+
+
+def test_validacion_sin_discrepancias_no_avisa(tmp_path):
+    _, _, s = q.apply_checks_rows(serie("AAA", laborables("2026-01-01", 5)),
+                                  ctx(source_validation=validacion(tmp_path, [])))
+    assert s["source_validation"]["enabled"] is True and s["source_validation"]["flagged_rows"] == 0
+    assert not any(w["code"] in ("discrepancia_fuentes", "control_disabled") for w in s["warnings"])
+
+
+def test_sin_fichero_de_validacion_el_control_queda_desactivado(tmp_path):
+    for fuente in (None, tmp_path / "no_existe.json"):
+        _, _, s = q.apply_checks_rows(serie("AAA", laborables("2026-01-01", 5)), ctx(source_validation=fuente))
+        v = s["source_validation"]
+        assert v["enabled"] is False and "desactivado" in v["detail"]
+        assert s["flagged_by_reason"]["discrepancia_fuentes"] == 0
+        assert not any(w["code"] in ("discrepancia_fuentes", "control_disabled") for w in s["warnings"])
+
+
+def test_fichero_de_validacion_ilegible_desactiva_con_aviso(tmp_path):
+    path = tmp_path / "validacion_fuentes.json"
+    path.write_text("{no es json", encoding="utf-8")
+    _, _, s = q.apply_checks_rows(serie("AAA", laborables("2026-01-01", 5)), ctx(source_validation=path))
+    assert s["source_validation"]["enabled"] is False and "_error" not in s["source_validation"]
+    assert any(w["code"] == "control_disabled" and "discrepancia_fuentes" in w["detail"] for w in s["warnings"])
+
+
+VALIDACION_REAL = Path(__file__).resolve().parents[1] / "reports/validacion_fuentes.json"
+
+
+@pytest.mark.skipif(not VALIDACION_REAL.exists(), reason="reports/validacion_fuentes.json no disponible")
+def test_validacion_real_se_interpreta():
+    v = q.load_source_validation(VALIDACION_REAL)
+    documento = json.loads(VALIDACION_REAL.read_text(encoding="utf-8"))
+    assert v["enabled"] is True and v["file"] == "reports/validacion_fuentes.json"
+    assert v["discrepancies"] == len(documento["discrepancias"]) and v["threshold_pct"] == documento["umbral_pct"]
+
+
+# --- Rutas del lake (carpeta o URI) -------------------------------------------
+
+def test_lake_path_acepta_carpeta_y_uri(tmp_path):
+    assert q.lake_path("s3a://lasalle-market-lake", "quarantine", "prices") == "s3a://lasalle-market-lake/quarantine/prices"
+    assert q.lake_path("s3a://bucket/pref/", "quarantine/prices") == "s3a://bucket/pref/quarantine/prices"
+    assert q.lake_path("file:///tmp/lake", "quarantine", "prices") == "file:///tmp/lake/quarantine/prices"
+    assert Path(q.lake_path(tmp_path, "quarantine", "prices")) == tmp_path / "quarantine" / "prices"

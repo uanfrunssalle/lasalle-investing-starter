@@ -155,3 +155,37 @@ def test_parquet_heredado_se_convierte_sin_huerfanos(spark, requiere_delta, tmp_
     assert etl.es_delta(spark, ruta)
     assert [h["operation"] for h in etl.historial_delta(spark, ruta)] == ["CONVERT"]
     assert etl.leer_delta(spark, ruta).count() == etl.leer_delta(spark, ruta, version=0).count() == 2
+
+
+# ------------------------------ VACUUM (política: 30 días, nunca automático) ------------------------------
+
+def test_vacuum_rechaza_retenciones_menores_de_7_dias():
+    with pytest.raises(ValueError, match="time travel"):
+        etl.vacuum_delta(None, "lake/clean/prices", horas=24)
+    assert etl.VACUUM_RETENCION_HORAS == 720 and etl.VACUUM_MINIMO_HORAS == 168
+
+
+def test_cli_vacuum_es_opcional_y_valida_horas(capsys):
+    with pytest.raises(SystemExit) as salida:
+        etl.main(["--vacuum", "--vacuum-horas", "48"])
+    assert salida.value.code == 2 and "--vacuum-horas" in capsys.readouterr().err
+
+
+def test_vacuum_30_dias_no_rompe_el_time_travel_reciente(spark, requiere_delta, tmp_path):
+    ruta = str(tmp_path / "clean")
+    v0 = [("AAA", date(2026, 1, 2), 10.0, "d1"), ("BBB", date(2026, 1, 2), 20.0, "d1")]
+    etl.escribir_clean_delta(spark, precios(spark, v0, datetime(2026, 3, 1, tzinfo=timezone.utc)), ruta)
+    v1 = [("AAA", date(2026, 1, 2), 10.5, "d2")]          # MERGE: reescribe y retira ficheros de la v0
+    etl.escribir_clean_delta(spark, precios(spark, v1, datetime(2026, 3, 2, tzinfo=timezone.utc)), ruta)
+    ficheros = sorted(p.name for p in Path(ruta).rglob("*.parquet"))
+    prueba = etl.vacuum_delta(spark, ruta, dry_run=True)
+    assert prueba == {"retain_hours": 720, "dry_run": True, "files_to_delete": 0, "sample": []}
+    real = etl.vacuum_delta(spark, ruta)
+    assert real == {"retain_hours": 720, "dry_run": False, "files_deleted": 0, "sample": []}
+    # Los ficheros retirados hace menos de 30 días siguen ahí: la versión 0 se puede leer.
+    assert sorted(p.name for p in Path(ruta).rglob("*.parquet")) == ficheros
+    assert {(r.ticker, r.close) for r in etl.leer_delta(spark, ruta, version=0).collect()} == {("AAA", 10.0), ("BBB", 20.0)}
+    # Sin nada que borrar no se ejecuta el VACUUM real: el historial no cambia.
+    assert [h["operation"] for h in etl.historial_delta(spark, ruta)] == ["MERGE", "WRITE"]
+    with pytest.raises(ValueError, match="No es una tabla Delta"):
+        etl.vacuum_delta(spark, str(tmp_path / "no_delta"))

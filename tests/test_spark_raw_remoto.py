@@ -81,3 +81,23 @@ def test_run_con_lake_remoto_lee_el_raw_del_lake(spark, requiere_delta, tmp_path
     csv_path = salida / "lake/curated/features.csv"
     calidad = json.loads((salida / "reports/quality.json").read_text(encoding="utf-8"))
     assert calidad["outputs"]["features_csv_sha256"] == hashlib.sha256(csv_path.read_bytes()).hexdigest()
+
+
+def test_run_con_vacuum_y_sin_validacion_de_fuentes(spark, requiere_delta, tmp_path):
+    """--vacuum (30 días) tras escribir en el lake URI: no borra nada reciente y queda en
+    quality.json. Sin reports/validacion_fuentes.json el control discrepancia_fuentes consta
+    como desactivado y no cambia el resultado."""
+    lake = tmp_path / "bucket"
+    escribir_descarga(lake / "raw", "20260101T000000Z", {t: serie(sesiones(70)) for t in UNIVERSO},
+                      "2026-06-01T00:00:00+00:00")
+    salida = tmp_path / "salida"
+    for _ in range(2):
+        informe = etl.run(output_root=salida, universo=UNIVERSO, spark=spark, lake_uri=_uri(lake),
+                          vacuum={"horas": etl.VACUUM_RETENCION_HORAS})
+    assert informe["vacuum"]["clean"] == {"retain_hours": 720, "dry_run": False, "files_deleted": 0, "sample": []}
+    assert informe["vacuum"]["features"]["files_deleted"] == 0
+    v = informe["source_validation"]
+    assert v["enabled"] is False and "desactivado" in v["detail"]
+    assert not any(w["code"] == "discrepancia_fuentes" for w in informe["warnings"])
+    calidad = json.loads((salida / "reports/quality.json").read_text(encoding="utf-8"))
+    assert calidad["vacuum"] == informe["vacuum"]

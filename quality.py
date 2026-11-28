@@ -5,6 +5,9 @@ Cada control tiene una acción explícita:
 * RECHAZAR: la fila va a cuarentena con una columna ``reason`` (un solo motivo por fila:
   el primero que falla en el orden de ``REASONS``).
 * MARCAR: la fila se queda en clean con ``quality_flags`` o se emite un aviso (``warnings``).
+  ``discrepancia_fuentes`` marca las (ticker, fecha) en las que el close de Yahoo y el de
+  Alpha Vantage difieren más del 1 % según reports/validacion_fuentes.json (validar_fuentes.py);
+  sin ese fichero el control queda desactivado y lo dice ``source_validation`` del resumen.
 * DEDUPLICAR: dentro de una misma descarga, por (ticker, date) se conserva la barra con el
   ``ts_utc`` más reciente (y después la de mayor ``row_index``, si existe); las demás se
   rechazan con ``duplicate_key``. La sustitución ENTRE descargas la hace el ETL después.
@@ -54,7 +57,8 @@ Integración en etl_spark.py (para el ETL)
 
     # en escribir(), antes de clean (después de saber que no hay bloqueo):
     informe["quarantine_reread"] = quality.write_quarantine(rechazadas, lake)
-    #   -> <lake>/quarantine/prices/ (Parquet, partición download_id, overwrite completo)
+    #   -> <lake>/quarantine/prices/ (Parquet, partición download_id, overwrite completo);
+    #      lake puede ser una carpeta o una URI (s3a://<bucket> en R2, file:///...)
 
     # en run(): guardar ``resumen`` (o None si se paró antes, p. ej. SHA-256) y en el finally
     # sustituir save_json(...) por:
@@ -87,7 +91,7 @@ REASONS = (
     "incomplete_session",  # barra del mismo día de la descarga, descargada antes del cierre
     "duplicate_key",       # (ticker, download_id, date) repetida: pierde la barra más antigua
 )
-FLAGS = ("ohlc_inconsistent", "partial_ohlc", "no_volume", "extreme_move")
+FLAGS = ("ohlc_inconsistent", "partial_ohlc", "no_volume", "extreme_move", "discrepancia_fuentes")
 PRICE_COLUMNS = ("open", "high", "low", "close", "adj_close")
 NUMERIC_COLUMNS = PRICE_COLUMNS + ("volume",)
 
@@ -122,7 +126,7 @@ ACTIONS = {
     "future_date": "RECHAZAR", "non_session_date": "RECHAZAR", "out_of_range": "RECHAZAR",
     "incomplete_session": "RECHAZAR", "duplicate_key": "DEDUPLICAR",
     "ohlc_inconsistent": "MARCAR", "partial_ohlc": "MARCAR", "no_volume": "MARCAR",
-    "extreme_move": "MARCAR", "gaps": "MARCAR", "market_closure_long": "MARCAR",
+    "extreme_move": "MARCAR", "discrepancia_fuentes": "MARCAR", "gaps": "MARCAR", "market_closure_long": "MARCAR",
     "ticker_lagging": "MARCAR", "snapshot_stale": "MARCAR (DETENER con strict_freshness)",
     "currency_subunit": "MARCAR", "timezone_mismatch": "MARCAR", "control_disabled": "MARCAR",
     "ticker_missing": "DETENER", "insufficient_history": "DETENER", "too_many_gaps": "DETENER",
@@ -213,13 +217,16 @@ def make_context(ctx=None, **overrides):
     """Normaliza el contexto. Claves: tickers (universo esperado), run_date (date de la
     ejecución; por defecto hoy en UTC), cut_date (opcional; por defecto el corte común =
     mínimo de las últimas sesiones), thresholds (sobrescribe THRESHOLDS), strict_freshness
-    (snapshot antiguo => detener) y calendar_groups ({ticker: clave de mercado})."""
+    (snapshot antiguo => detener), calendar_groups ({ticker: clave de mercado}) y
+    source_validation (ruta de reports/validacion_fuentes.json; sin ella o si el fichero no
+    existe, el control discrepancia_fuentes queda desactivado y así consta en el resumen)."""
     ctx = dict(ctx or {})
     ctx.update(overrides)
     thresholds = dict(THRESHOLDS)
     thresholds.update(ctx.get("thresholds") or {})
     tickers = ctx.get("tickers")
     return {
+        "source_validation": load_source_validation(ctx.get("source_validation")),
         "tickers": [str(t).strip().upper() for t in tickers] if tickers else None,
         "run_date": _as_date(ctx.get("run_date")) or datetime.now(timezone.utc).date(),
         "cut_date": _as_date(ctx.get("cut_date")),
@@ -227,6 +234,65 @@ def make_context(ctx=None, **overrides):
         "strict_freshness": bool(ctx.get("strict_freshness", False)),
         "calendar_groups": dict(ctx.get("calendar_groups") or {}),
     }
+
+
+def load_source_validation(source):
+    """Control ``discrepancia_fuentes`` (MARCAR): lee reports/validacion_fuentes.json, el
+    informe de validar_fuentes.py que compara el close NO ajustado de Yahoo con el de Alpha
+    Vantage, y devuelve las claves (ticker, fecha de sesión) cuya diferencia supera el umbral
+    del informe (1 %). Esas filas se quedan en clean con la marca ``discrepancia_fuentes``: una
+    diferencia puede ser un split, una corrección o un error de cualquiera de las dos fuentes
+    y no se sabe cuál tiene razón, así que no se rechaza.
+
+    ``source``: None, ruta del JSON o un resultado anterior de esta función. Sin ruta o sin
+    fichero, el control queda desactivado (``enabled: False`` con el motivo). Un fichero que
+    no se puede interpretar también lo desactiva y además genera un aviso ``control_disabled``.
+    Las claves internas (``_keys``, ``_error``) no se escriben en quality.json."""
+    if isinstance(source, dict) and "enabled" in source:
+        return source
+    info = {"enabled": False, "file": None, "action": ACTIONS["discrepancia_fuentes"]}
+    if source is None:
+        info["detail"] = "sin fichero de validación cruzada: control desactivado"
+        return info
+    path = Path(source)
+    info["file"] = _display_path(path)
+    if not path.is_file():
+        info["detail"] = f"no existe {path.name} (validar_fuentes.py no se ha ejecutado): control desactivado"
+        return info
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        keys = sorted({(str(d["ticker"]).strip().upper(), _as_date(d["date"]).isoformat())
+                       for d in doc.get("discrepancias", [])})
+        resumen = doc.get("resumen") or {}
+        info.update(
+            enabled=True, generated_at=doc.get("generated_at"), threshold_pct=doc.get("umbral_pct"),
+            price_compared=doc.get("precio_comparado"), tickers_validated=resumen.get("tickers_validados"),
+            sessions_compared=resumen.get("sesiones_comparadas"), discrepancies=len(keys),
+            without_coverage=list(resumen.get("sin_cobertura") or []),
+            yahoo_manifests=sorted({v.get("yahoo_manifest") for v in (doc.get("por_ticker") or {}).values()
+                                    if isinstance(v, dict) and v.get("yahoo_manifest")}),
+            detail=f"{len(keys)} (ticker, fecha) con diferencia de close Yahoo/Alpha Vantage "
+                   f"> {doc.get('umbral_pct')} %")
+        info["_keys"] = keys
+    except (ValueError, KeyError, TypeError, AttributeError) as error:
+        info.update(enabled=False, detail=f"{path.name} no se puede interpretar ({type(error).__name__}): "
+                                          "control desactivado")
+        info["_error"] = True
+    return info
+
+
+def _display_path(path):
+    """Ruta relativa al repo si está dentro (quality.json no guarda rutas absolutas locales)."""
+    try:
+        return Path(path).resolve().relative_to(Path(__file__).resolve().parent).as_posix()
+    except ValueError:
+        return Path(path).as_posix()
+
+
+def _source_keys(ctx):
+    """Claves 'TICKER|AAAA-MM-DD' con discrepancia entre fuentes (vacío si el control está desactivado)."""
+    validation = ctx.get("source_validation") or {}
+    return ["{}|{}".format(t, d) for t, d in validation.get("_keys", [])] if validation.get("enabled") else []
 
 
 # ---------------------------------------------------------------------------
@@ -272,8 +338,9 @@ def row_reason(row, ctx):
     return None
 
 
-def row_flags(row, ctx):
-    """Marcas de una fila válida (sin extreme_move, que depende de la sesión anterior)."""
+def row_flags(row, ctx, source_keys=frozenset()):
+    """Marcas de una fila válida (sin extreme_move, que depende de la sesión anterior).
+    ``source_keys``: claves de _source_keys (control discrepancia_fuentes)."""
     tol = ctx["thresholds"]["ohlc_tolerance"]
     o, h, l, c = row.get("open"), row.get("high"), row.get("low"), row["close"]
     flags = []
@@ -285,6 +352,8 @@ def row_flags(row, ctx):
         flags.append("partial_ohlc")
     if not row.get("volume"):
         flags.append("no_volume")
+    if source_keys and "{}|{}".format(row.get("ticker"), _as_date(row["date"]).isoformat()) in source_keys:
+        flags.append("discrepancia_fuentes")
     return flags
 
 
@@ -321,10 +390,11 @@ def apply_checks_rows(rows, ctx=None):
                     conflicts += 1
 
     ok, rejected = [], []
+    source_keys = frozenset(_source_keys(ctx))
     for row, _, position in annotated:
         reason = final_reason[position]
         if reason is None:
-            row["quality_flags"] = row_flags(row, ctx)
+            row["quality_flags"] = row_flags(row, ctx, source_keys)
             ok.append(row)
         else:
             row["reason"] = reason
@@ -562,6 +632,17 @@ def build_summary(ctx, read, passed, rejected, reason_counts, flag_counts, flagg
         warnings.append({"code": "extreme_move",
                          "detail": f"{len(extremes)} saltos diarios mayores del {th['extreme_move']:.0%} "
                                    f"(se conservan marcados; ver extreme_moves)"})
+    validation = dict(ctx.get("source_validation") or load_source_validation(None))
+    if validation.pop("_error", False):
+        warnings.append({"code": "control_disabled", "detail": f"discrepancia_fuentes: {validation['detail']}"})
+    validation.pop("_keys", None)
+    if validation["enabled"]:
+        validation["flagged_rows"] = int(flag_counts.get("discrepancia_fuentes", 0))
+        if validation["flagged_rows"]:
+            warnings.append({"code": "discrepancia_fuentes",
+                             "detail": f"{validation['flagged_rows']} filas con el close de Yahoo y el de Alpha "
+                                       f"Vantage separados más del {validation['threshold_pct']} % (se conservan "
+                                       f"marcadas; ver reports/validacion_fuentes.json)"})
     warnings.extend(coverage["warnings"])
     stops = list(coverage["stop_reasons"])
     balance = read == passed + rejected and rejected == sum(reason_counts.values())
@@ -593,6 +674,7 @@ def build_summary(ctx, read, passed, rejected, reason_counts, flag_counts, flagg
         "currencies": coverage["currencies"],
         "calendars": coverage["calendars"],
         "tickers": coverage["tickers"],
+        "source_validation": validation,
         "extreme_moves": [{"ticker": t, "date": d.isoformat(), "move": round(m, 6)}
                           for t, d, m in extremes[:EXTREME_SAMPLE_SIZE]],
         "rejected_sample": rejected_sample,
@@ -683,12 +765,17 @@ def apply_checks(df, ctx=None):
             & ((h < l) | (c < lo) | (c > hi) | (o.isNotNull() & ((o < lo) | (o > hi)))))
     partial = any_of([F.col(k).isNull() for k in ("open", "high", "low", "adj_close")])
     no_volume = F.col("volume").isNull() | (F.col("volume") == 0)
+    # discrepancia_fuentes: (ticker, fecha) presentes en reports/validacion_fuentes.json.
+    source_keys = _source_keys(ctx)
+    discrepancy = (F.concat_ws("|", F.col("ticker"), F.date_format("date", "yyyy-MM-dd")).isin(*source_keys)
+                   if source_keys else F.lit(False))
     series = Window.partitionBy("ticker", "download_id").orderBy("date")
     valid = base.filter(F.col("reason").isNull()).withColumn("_move", c / F.lag("close").over(series) - 1)
     flags = F.array_compact(F.array(
         F.when(ohlc, F.lit("ohlc_inconsistent")), F.when(partial, F.lit("partial_ohlc")),
         F.when(no_volume, F.lit("no_volume")),
-        F.when(F.abs(F.col("_move")) > th["extreme_move"], F.lit("extreme_move"))))
+        F.when(F.abs(F.col("_move")) > th["extreme_move"], F.lit("extreme_move")),
+        F.when(discrepancy, F.lit("discrepancia_fuentes"))))
     valid = valid.withColumn("quality_flags", flags).cache()
 
     df_ok = valid.select(*columns, "quality_flags").cache()
@@ -737,12 +824,21 @@ def apply_checks(df, ctx=None):
     return df_ok, df_rejected, summary
 
 
+def lake_path(lake, *parts):
+    """``<lake>/<parts...>`` para una carpeta local o una URI (``s3a://``, ``file://``...).
+    Con una URI no se usa pathlib: ``Path("s3a://b")`` colapsaría la doble barra."""
+    if "://" in str(lake):
+        return "/".join([str(lake).rstrip("/")] + [p.strip("/") for p in parts])
+    return str(Path(lake).joinpath(*parts))
+
+
 def write_quarantine(df_rejected, lake_dir):
     """Escribe la cuarentena en ``<lake>/quarantine/prices/`` (Parquet, partición download_id)
     con sobrescritura completa (la cuarentena es la de este reproceso de todo el raw, igual
     que clean: repetir la ejecución no duplica nada). Relee y devuelve el recuento; si no
-    coincide, lanza ValueError. Se escribe aunque esté vacía (0 rechazadas es demostrable)."""
-    path = str(Path(lake_dir) / "quarantine" / "prices")
+    coincide, lanza ValueError. Se escribe aunque esté vacía (0 rechazadas es demostrable).
+    ``lake_dir``: carpeta local o URI de Hadoop (``s3a://<bucket>`` en R2, ``file:///...``)."""
+    path = lake_path(lake_dir, "quarantine", "prices")
     expected = df_rejected.count()
     df_rejected.write.mode("overwrite").partitionBy("download_id").parquet(path)
     spark = df_rejected.sparkSession

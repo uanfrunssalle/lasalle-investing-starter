@@ -13,8 +13,8 @@ Fases:
    (quality.apply_checks: rechazar, marcar, deduplicar dentro de una descarga o detener),
    deduplicación entre descargas (gana la más reciente), corte común para todos los
    mercados y cálculo de las señales.
-3. Escritura (solo si nada pide detener): cuarentena en lake/quarantine/prices (Parquet,
-   quality.write_quarantine), clean/prices como tabla Delta Lake particionada por (year, month)
+3. Escritura (solo si nada pide detener): cuarentena en <lake>/quarantine/prices (Parquet,
+   quality.write_quarantine, también sobre la URI del bucket), clean/prices como tabla Delta Lake particionada por (year, month)
    y actualizada con MERGE por (ticker, date), curated/features como tabla Delta particionada
    por snapshot_date (replaceWhere de la fotografía de esta ejecución) y features.csv para el
    publicador. Todo se relee (desde Delta) y se comprueba.
@@ -22,7 +22,8 @@ Fases:
 Delta Lake (io.delta:delta-spark_2.12, ver DELTA_PAQUETE) se carga con --packages en
 compose.yaml; la primera ejecución necesita red para descargarlo (caché Ivy en .work/ivy).
 Cada escritura es una versión nueva del _delta_log: DESCRIBE HISTORY y versionAsOf
-(time travel) se muestran con scripts/delta_historial.py.
+(time travel) se muestran con scripts/delta_historial.py. VACUUM nunca es automático: solo
+con --vacuum y conservando 30 días (VACUUM_RETENCION_HORAS; docs/data_lake.md).
 
 Ubicación del lake: variable LAKE_URI (por defecto, la carpeta local lake/). Con
 LAKE_URI=s3a://<bucket> se configura el conector s3a para Cloudflare R2 (ver
@@ -473,10 +474,12 @@ def calcular_features(prices, snapshot_date, run_started_at):
 
 
 def procesar(spark, raw_root, universo, run_started_at, informe, base=ROOT, max_retraso=MAX_RETRASO_DIAS,
-             estado=None):
+             estado=None, validacion_fuentes=None):
     """Extracción + transformación sin escribir nada. Rellena ``informe`` paso a paso para
     que quality.json tenga los recuentos aunque la ejecución se detenga a medias, y deja en
-    ``estado`` el resumen de calidad ("resumen") y las filas rechazadas ("rechazadas")."""
+    ``estado`` el resumen de calidad ("resumen") y las filas rechazadas ("rechazadas").
+    ``validacion_fuentes``: reports/validacion_fuentes.json para el control
+    discrepancia_fuentes (MARCAR); None o un fichero que no existe => control desactivado."""
     estado = {} if estado is None else estado
     almacen = almacen_raw(spark, raw_root, base)       # carpeta local o bucket (s3a://)
     manifiestos, ignoradas = buscar_manifiestos(raw_root, almacen)
@@ -497,7 +500,8 @@ def procesar(spark, raw_root, universo, run_started_at, informe, base=ROOT, max_
     # Controles de calidad (quality.py): una acción por control. Las rechazadas irán a la
     # cuarentena; si algo pide DETENER, no se escribe nada (ni clean, ni curated, ni features.csv).
     contexto = {"tickers": list(universo), "run_date": run_started_at.date(),
-                "thresholds": {"max_lag_days": max_retraso, "min_sessions": MIN_SESIONES}}
+                "thresholds": {"max_lag_days": max_retraso, "min_sessions": MIN_SESIONES},
+                "source_validation": validacion_fuentes}
     ok, rechazadas, resumen = quality.apply_checks(filas, contexto)
     estado["resumen"], estado["rechazadas"] = resumen, rechazadas
     informe["read"] = resumen["read"]
@@ -657,6 +661,39 @@ def ultima_operacion(spark, ruta):
     return {"version": ultima["version"], "operation": ultima["operation"], "metrics": ultima["metrics"]}
 
 
+# Política de VACUUM (docs/data_lake.md, apartado "VACUUM"): nunca automática. Solo con
+# --vacuum y conservando 30 días, el mismo periodo que delta.logRetentionDuration (el
+# historial del _delta_log que Delta guarda por defecto): VACUUM no acorta el time travel que
+# el propio log ya ofrece. Menos de 7 días (el mínimo de la comprobación de Delta,
+# deletedFileRetentionDuration) se rechaza aquí: rompería el time travel de la última semana.
+VACUUM_RETENCION_HORAS = 30 * 24
+VACUUM_MINIMO_HORAS = 7 * 24
+
+
+def vacuum_delta(spark, ruta, horas=VACUUM_RETENCION_HORAS, dry_run=False):
+    """VACUUM de una tabla Delta que conserva los ficheros retirados hace menos de ``horas``.
+
+    Primero se ejecuta VACUUM ... DRY RUN para saber qué ficheros se borrarían; si no hay
+    ninguno (o ``dry_run``), no se borra nada. Así se puede enseñar el efecto antes de
+    aplicarlo. Devuelve {"retain_hours", "dry_run", "files_deleted" o "files_to_delete",
+    "sample"}; ``sample`` son hasta 5 nombres de fichero (sin la ruta del bucket)."""
+    horas = int(horas)
+    if horas < VACUUM_MINIMO_HORAS:
+        raise ValueError("VACUUM con menos de {} horas rompería el time travel de la última semana; "
+                         "la política del proyecto es {} horas (30 días).".format(VACUUM_MINIMO_HORAS,
+                                                                                VACUUM_RETENCION_HORAS))
+    exigir_delta(spark)
+    if not es_delta(spark, ruta):
+        raise ValueError("No es una tabla Delta: {}".format(ruta))
+    consulta = "VACUUM delta.`{}` RETAIN {} HOURS".format(ruta, horas)
+    candidatos = sorted(str(f[0]) for f in spark.sql(consulta + " DRY RUN").collect())
+    if candidatos and not dry_run:
+        spark.sql(consulta)
+    clave = "files_to_delete" if dry_run else "files_deleted"
+    return {"retain_hours": horas, "dry_run": bool(dry_run), clave: len(candidatos),
+            "sample": [c.rsplit("/", 1)[-1] for c in candidatos[:5]]}
+
+
 def convertir_parquet_heredado(spark, ruta, particiones):
     """Migración única: si ``ruta`` tiene el Parquet de antes de Delta (sin _delta_log), se
     convierte en sitio con CONVERT TO DELTA (no reescribe los datos; queda como versión 0 del
@@ -741,22 +778,6 @@ def escribir_features_delta(spark, features, ruta, snapshot):
 # Escritura
 # ---------------------------------------------------------------------------
 
-def escribir_cuarentena(rechazadas, lake):
-    """Cuarentena en <lake>/quarantine/prices. Con un lake local se usa
-    quality.write_quarantine; esa función construye la ruta con pathlib (colapsaría
-    's3a://'), así que con un bucket se hace aquí exactamente lo mismo sobre la URI:
-    Parquet particionado por download_id, sobrescritura completa y relectura."""
-    if not es_remoto(lake):
-        return quality.write_quarantine(rechazadas, lake)
-    ruta = ruta_lake(lake, "quarantine/prices")
-    esperadas = rechazadas.count()
-    rechazadas.write.mode("overwrite").partitionBy("download_id").parquet(ruta)
-    releidas = rechazadas.sparkSession.read.schema(rechazadas.schema).parquet(ruta).count()
-    if releidas != esperadas:
-        raise ValueError(f"La cuarentena releída tiene {releidas} filas; se esperaban {esperadas}.")
-    return int(releidas)
-
-
 def escribir(spark, prices, features, filas_f, rechazadas, lake, informe, salida_local=None):
     """``lake``: carpeta o URI de las tablas Delta. ``salida_local``: carpeta lake/ local donde
     va features.csv (lo lee publish.py); por defecto, la misma que ``lake``."""
@@ -765,8 +786,8 @@ def escribir(spark, prices, features, filas_f, rechazadas, lake, informe, salida
     clean_path = ruta_lake(lake, "clean/prices")
     features_path = ruta_lake(lake, "curated/features")
     # Cuarentena: filas rechazadas con su motivo (Parquet, sobrescritura completa: el reproceso
-    # de todo el raw no duplica nada), en el mismo lake que clean (carpeta o bucket), y releída.
-    informe["quarantine_reread"] = escribir_cuarentena(rechazadas, lake)
+    # de todo el raw no duplica nada), en el mismo lake que clean (carpeta o URI del bucket), y releída.
+    informe["quarantine_reread"] = quality.write_quarantine(rechazadas, lake)
     informe["checks"]["quarantine_reread_matches"] = informe["quarantine_reread"] == informe["rejected"]
     if not informe["checks"]["quarantine_reread_matches"]:
         raise ValueError(f"La cuarentena releída tiene {informe['quarantine_reread']} filas; "
@@ -836,8 +857,13 @@ def crear_sesion(conf_lake=None, nombre="LaSalle-RA1", master="local[2]"):
 
 
 def run(raw_root=None, output_root=None, config=None, universo=None, spark=None, max_retraso=MAX_RETRASO_DIAS,
-        lake_uri=None, conf_lake=None):
+        lake_uri=None, conf_lake=None, validacion_fuentes=None, vacuum=None):
     """Ejecuta el ETL completo y devuelve el informe escrito en reports/quality.json.
+
+    ``validacion_fuentes``: JSON de validar_fuentes.py para el control discrepancia_fuentes
+    (por defecto <output_root>/reports/validacion_fuentes.json; si no existe, desactivado).
+    ``vacuum``: None (por defecto: no se hace VACUUM) o {"horas": int, "dry_run": bool}; se
+    aplica a clean/prices y curated/features solo si la escritura ha ido bien.
 
     ``lake_uri``: dónde van las tablas Delta (por defecto <output_root>/lake; main() lo toma
     de LAKE_URI). reports/quality.json se escribe SIEMPRE con quality.build_quality_report,
@@ -868,10 +894,19 @@ def run(raw_root=None, output_root=None, config=None, universo=None, spark=None,
             spark = crear_sesion(conf_lake)
             spark.sparkContext.setLogLevel("ERROR")
         spark.conf.set("spark.sql.session.timeZone", "UTC")
+        if validacion_fuentes is None:
+            validacion_fuentes = output_root / "reports/validacion_fuentes.json"
         prices, features, filas_f = procesar(spark, raw_root, universo, run_started_at, informe,
-                                             base=output_root, max_retraso=max_retraso, estado=estado)
+                                             base=output_root, max_retraso=max_retraso, estado=estado,
+                                             validacion_fuentes=validacion_fuentes)
         escribir(spark, prices, features, filas_f, estado["rechazadas"], lake, informe,
                  salida_local=output_root / "lake")
+        if vacuum:
+            horas = vacuum.get("horas", VACUUM_RETENCION_HORAS)
+            informe["vacuum"] = {nombre: vacuum_delta(spark, ruta_lake(lake, relativa), horas,
+                                                      dry_run=vacuum.get("dry_run", False))
+                                 for nombre, relativa in (("clean", "clean/prices"),
+                                                          ("features", "curated/features"))}
     except EtlBloqueado as error:
         if not error.registrado:
             informe["stop_reasons"].append({"code": error.codigo, "detail": str(error)})
@@ -896,11 +931,26 @@ def main(argv=None):
                                            "con LAKE_URI=s3a://<bucket>, el raw del bucket: <LAKE_URI>/raw)")
     parser.add_argument("--output-root", type=Path, help="raíz de salida para lake/ y reports/ (por defecto el repo)")
     parser.add_argument("--config", type=Path, help="config.toml con el universo")
+    parser.add_argument("--validacion-fuentes", type=Path, default=ROOT / "reports/validacion_fuentes.json",
+                        help="JSON de validar_fuentes.py para el control discrepancia_fuentes "
+                             "(por defecto reports/validacion_fuentes.json; si no existe, el control se desactiva)")
+    parser.add_argument("--vacuum", action="store_true",
+                        help="después de escribir, VACUUM de clean/prices y curated/features conservando "
+                             "--vacuum-horas (no se hace nunca sin esta opción)")
+    parser.add_argument("--vacuum-horas", type=int, default=VACUUM_RETENCION_HORAS,
+                        help=f"retención del VACUUM en horas (por defecto {VACUUM_RETENCION_HORAS} = 30 días; "
+                             f"mínimo {VACUUM_MINIMO_HORAS})")
+    parser.add_argument("--vacuum-dry-run", action="store_true",
+                        help="con --vacuum: solo cuenta los ficheros que se borrarían")
     args = parser.parse_args(argv)
+    if args.vacuum_horas < VACUUM_MINIMO_HORAS:
+        parser.error(f"--vacuum-horas debe ser al menos {VACUUM_MINIMO_HORAS} (7 días)")
+    vacuum = {"horas": args.vacuum_horas, "dry_run": args.vacuum_dry_run} if args.vacuum else None
     try:
         lake_uri, conf_lake, _ = configuracion_lake()
         remoto = lake_uri if es_remoto(lake_uri) else None   # sin LAKE_URI: <output_root>/lake
-        informe = run(args.raw_root, args.output_root, args.config, lake_uri=remoto, conf_lake=conf_lake)
+        informe = run(args.raw_root, args.output_root, args.config, lake_uri=remoto, conf_lake=conf_lake,
+                      validacion_fuentes=args.validacion_fuentes, vacuum=vacuum)
     except EtlBloqueado as error:
         print(f"ETL bloqueado (result=blocked; no se escribe clean, curated ni features.csv): {error}",
               file=sys.stderr)
@@ -911,7 +961,9 @@ def main(argv=None):
     resumen = {k: informe.get(k) for k in (
         "result", "read", "passed", "rejected", "rejected_by_reason", "flagged_by_reason", "superseded_rows",
         "clean", "parquet_reread", "quarantine_reread", "companies", "snapshot_date", "features_reread",
-        "features_history_snapshots", "delta")}
+        "features_history_snapshots", "delta", "vacuum")}
+    resumen["source_validation"] = {k: (informe.get("source_validation") or {}).get(k)
+                                    for k in ("enabled", "discrepancies", "flagged_rows", "detail")}
     resumen["warnings"] = [w["code"] for w in informe.get("warnings", [])]
     print(json.dumps(resumen, ensure_ascii=False, indent=2))
     return 0

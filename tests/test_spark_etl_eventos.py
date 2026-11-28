@@ -170,3 +170,36 @@ def test_etl_eventos_se_detiene_si_el_raw_esta_alterado(spark, raw, tmp_path):
         ejecutar(spark, raw, tmp_path)
     assert not (tmp_path / "lake").exists()
     assert json.loads((tmp_path / "quality_eventos.json").read_text(encoding="utf-8"))["result"] == "blocked"
+
+
+def test_etl_eventos_con_lake_en_uri_igual_que_en_carpeta(spark, requiere_escritura_spark, raw, tmp_path):
+    """Con el lake en una URI de Hadoop (file:// aquí, s3a://<bucket> en R2) y sin raw_root, el
+    raw se lee de <lake>/raw con RawHadoop (SHA-256 con binaryFile, ZIP de GDELT bajado y
+    verificado) y las tablas se escriben en la URI. Mismos recuentos y mismas filas que en local."""
+    import shutil
+
+    import etl_eventos
+
+    local = ejecutar(spark, raw, tmp_path)
+    bucket = tmp_path / "bucket"
+    shutil.copytree(str(raw), str(bucket / "raw"))
+    uri = bucket.resolve().as_uri()
+    remoto = etl_eventos.run(lake=uri, informe_path=tmp_path / "quality_eventos_r2.json", universo=UNIVERSO,
+                             snapshot=SNAPSHOT, spark=spark, trabajo=tmp_path / "trabajo_r2")
+    assert remoto["result"] == "ok" and remoto["lake_uri"] == uri and remoto["raw_uri"] == uri + "/raw"
+    assert local["lake_uri"] == "lake" and "raw_uri" not in local
+    assert remoto["entradas"]["ficheros_verificados"] == local["entradas"]["ficheros_verificados"]
+    assert all(m["manifest"].startswith("lake/raw/") for m in remoto["entradas"]["manifiestos"])
+    rutas = {"news": "clean/news", "earnings": "clean/earnings", "geo_events": "clean/geo_events",
+             "event_features": "curated/event_features"}
+    for nombre, relativa in rutas.items():
+        for clave in ("leidas", "rechazadas", "escritas", "releidas", "duplicados_en_salida", "filas"):
+            assert remoto[nombre].get(clave) == local[nombre].get(clave), (nombre, clave)
+        assert remoto[nombre]["path"] == uri + "/" + relativa and (bucket / relativa).is_dir()
+        # Mismas filas (raw_file es el linaje lógico lake/raw/... en el bucket; aquí el local está fuera del repo).
+        a = spark.read.parquet(str(tmp_path / "lake" / relativa))
+        b = spark.read.parquet(uri + "/" + relativa)
+        columnas = [c for c in a.columns if c != "raw_file"]
+        assert a.select(*columnas).exceptAll(b.select(*columnas)).count() == 0
+        assert b.select(*columnas).exceptAll(a.select(*columnas)).count() == 0
+    assert not (tmp_path / "trabajo_r2").exists()            # la copia local de los ZIP se borra al final

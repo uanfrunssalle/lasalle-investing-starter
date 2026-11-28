@@ -1,0 +1,89 @@
+{
+  "fecha": "2026-11-28",
+  "comando_local": "docker compose run --rm eventos --master local[2] --driver-memory 2g /workspace/etl_eventos.py --fecha 2026-11-25 --lake /workspace/.work/eventos_local/lake --informe /workspace/.work/eventos_local/quality_eventos.json",
+  "comando_r2": "docker compose run --rm eventos-r2 --fecha 2026-11-25 --informe /workspace/.work/r2/quality_eventos.json",
+  "lake_uri_r2": "s3a://lasalle-market-lake",
+  "raw_uri_r2": "s3a://lasalle-market-lake/raw",
+  "result": {
+    "local": "ok",
+    "r2": "ok"
+  },
+  "tiempo_s": {
+    "local": 75,
+    "r2": 363
+  },
+  "ficheros_verificados": {
+    "finnhub_noticias": 210,
+    "marketaux_noticias": 27,
+    "finnhub_resultados": 11,
+    "alphavantage_earnings": 0,
+    "gdelt_events": 7
+  },
+  "ficheros_verificados_iguales": true,
+  "tablas": {
+    "news": {
+      "local": {
+        "leidas": 13743,
+        "rechazadas": {},
+        "escritas": 13720,
+        "releidas": 13720,
+        "duplicados_en_salida": 0
+      },
+      "r2": {
+        "leidas": 13743,
+        "rechazadas": {},
+        "escritas": 13720,
+        "releidas": 13720,
+        "duplicados_en_salida": 0
+      },
+      "iguales": true
+    },
+    "earnings": {
+      "local": {
+        "leidas": 28,
+        "rechazadas": {},
+        "escritas": 28,
+        "releidas": 28,
+        "duplicados_en_salida": 0
+      },
+      "r2": {
+        "leidas": 28,
+        "rechazadas": {},
+        "escritas": 28,
+        "releidas": 28,
+        "duplicados_en_salida": 0
+      },
+      "iguales": true
+    },
+    "geo_events": {
+      "local": {
+        "leidas": 713859,
+        "rechazadas": {},
+        "escritas": 7232,
+        "releidas": 7232,
+        "duplicados_en_salida": 0
+      },
+      "r2": {
+        "leidas": 713859,
+        "rechazadas": {},
+        "escritas": 7232,
+        "releidas": 7232,
+        "duplicados_en_salida": 0
+      },
+      "iguales": true
+    },
+    "event_features": {
+      "local": {
+        "releidas": 390,
+        "duplicados_en_salida": 0,
+        "filas": 390
+      },
+      "r2": {
+        "releidas": 390,
+        "duplicados_en_salida": 0,
+        "filas": 390
+      },
+      "iguales": true
+    }
+  }
+}

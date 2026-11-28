@@ -77,3 +77,26 @@ services:
       - .:/workspace
     entrypoint: ["/opt/spark/bin/spark-submit"]
     command: ["--master", "local[2]", "--driver-memory", "2g", "/workspace/etl_eventos.py"]
+  # Mismo ETL de eventos con el lake en Cloudflare R2 (igual que etl-r2): lee el raw de
+  # finnhub/marketaux/alphavantage/gdelt DEL BUCKET y escribe allí clean/{news,earnings,geo_events}
+  # y curated/event_features. Solo necesita el conector s3a (las tablas de eventos son Parquet).
+  # Los ZIP de GDELT se bajan a .work/etl_eventos para descomprimirlos (Spark no lee ZIP).
+  # Uso: docker compose run --rm eventos-r2
+  #      (añade al final, p. ej., --informe /workspace/.work/r2/quality_eventos.json --fecha 2026-11-25)
+  eventos-r2:
+    image: apache/spark:3.5.6
+    user: "0:0"
+    working_dir: /workspace
+    environment:
+      SPARK_LOCAL_IP: 127.0.0.1
+      PYTHONPATH: /workspace
+      LAKE_URI: s3a://${R2_BUCKET:-}
+      R2_ACCOUNT_ID: ${R2_ACCOUNT_ID:-}
+      AWS_ACCESS_KEY_ID: ${R2_ACCESS_KEY_ID:-}
+      AWS_SECRET_ACCESS_KEY: ${R2_SECRET_ACCESS_KEY:-}
+    volumes:
+      - .:/workspace
+    entrypoint: ["/opt/spark/bin/spark-submit",
+                 "--packages", "org.apache.hadoop:hadoop-aws:3.3.4,com.amazonaws:aws-java-sdk-bundle:1.12.262",
+                 "--conf", "spark.jars.ivy=/workspace/.work/ivy",
+                 "--master", "local[2]", "--driver-memory", "2g", "/workspace/etl_eventos.py"]

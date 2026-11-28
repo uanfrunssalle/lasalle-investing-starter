@@ -5,6 +5,7 @@ rechazadas. Requieren pyspark y Java; la escritura de Parquet, además, Linux o 
 
     docker compose run --rm tests
 """
+import json
 from datetime import date
 from pathlib import Path
 
@@ -84,3 +85,30 @@ def test_spark_cuarentena_parquet_idempotente(spark, requiere_escritura_spark, t
     assert sorted(r.reason for r in leido.select("reason").collect()) == sorted(q.REASONS)
     vacia = rejected.limit(0)
     assert q.write_quarantine(vacia, tmp_path / "vacio") == 0
+
+
+def test_spark_equivale_a_python_con_discrepancia_entre_fuentes(spark, tmp_path):
+    rows = q.read_raw_rows(q.find_manifests(FIXTURES / "raw_ok"))
+    fechas = sorted({(r["ticker"], r["date"]) for r in rows})
+    elegidas = [fechas[3], fechas[-1]]
+    path = tmp_path / "validacion_fuentes.json"
+    path.write_text(json.dumps({"umbral_pct": 1.0, "resumen": {}, "discrepancias": [
+        {"ticker": t, "date": d.isoformat()} for t, d in elegidas]}), encoding="utf-8")
+    ctx = {"tickers": ["FIXA", "FIXB", "FIXE"], "run_date": RUN_DATE, "source_validation": path}
+    ok_py, _, s_py = q.apply_checks_rows(rows, ctx)
+    ok_sp, _, s_sp = q.apply_checks(_df(spark, rows), ctx)
+    assert {k: v for k, v in s_sp.items() if k not in IGNORAR} == {k: v for k, v in s_py.items() if k not in IGNORAR}
+    marcadas = sorted((r["ticker"], r["date"]) for r in ok_sp.collect() if "discrepancia_fuentes" in r["quality_flags"])
+    assert marcadas == sorted(elegidas) and s_sp["source_validation"]["flagged_rows"] == 2
+    assert s_sp["result"] == "warning"
+
+
+def test_spark_cuarentena_en_uri(spark, requiere_escritura_spark, tmp_path):
+    """write_quarantine con una URI (file:// aquí, s3a://<bucket> en R2): misma ruta y relectura."""
+    rows = q.read_raw_rows(q.find_manifests(FIXTURES / "raw_corrupto"))
+    _, rejected, s = q.apply_checks(_df(spark, rows), {"run_date": RUN_DATE})
+    uri = (tmp_path / "bucket").resolve().as_uri()
+    assert q.write_quarantine(rejected, uri) == s["rejected"] == 8
+    assert q.write_quarantine(rejected, uri + "/") == 8      # reproceso y barra final: no duplica
+    assert (tmp_path / "bucket/quarantine/prices").is_dir()
+    assert spark.read.parquet(uri + "/quarantine/prices").count() == 8

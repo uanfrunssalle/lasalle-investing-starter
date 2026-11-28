@@ -1,0 +1,60 @@
+:: loading settings :: url = jar:file:/opt/spark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+{
+  "result": "ok",
+  "lake_uri": "s3a://lasalle-market-lake",
+  "raw_uri": "s3a://lasalle-market-lake/raw",
+  "news": {
+    "leidas": 13743,
+    "rechazadas": {},
+    "duplicadas_url": 23,
+    "escritas": 13720,
+    "por_fuente": {
+      "finnhub": 13675,
+      "marketaux": 45
+    },
+    "path": "s3a://lasalle-market-lake/clean/news",
+    "releidas": 13720,
+    "duplicados_en_salida": 0
+  },
+  "earnings": {
+    "leidas": 28,
+    "rechazadas": {},
+    "duplicadas": 0,
+    "escritas": 28,
+    "por_fuente": {
+      "finnhub": 28
+    },
+    "path": "s3a://lasalle-market-lake/clean/earnings",
+    "releidas": 28,
+    "duplicados_en_salida": 0
+  },
+  "geo_events": {
+    "leidas": 713859,
+    "rechazadas": {},
+    "no_relevantes": 706627,
+    "duplicadas_id": 0,
+    "escritas": 7232,
+    "dias_con_fichero": [
+      "2026-11-19",
+      "2026-11-20",
+      "2026-11-21",
+      "2026-11-22",
+      "2026-11-23",
+      "2026-11-24",
+      "2026-11-25"
+    ],
+    "path": "s3a://lasalle-market-lake/clean/geo_events",
+    "releidas": 7232,
+    "duplicados_en_salida": 0
+  },
+  "event_features": {
+    "path": "s3a://lasalle-market-lake/curated/event_features",
+    "releidas": 390,
+    "duplicados_en_salida": 0,
+    "filas": 390,
+    "tickers": 13,
+    "desde": "2026-10-27",
+    "hasta": "2026-11-25",
+    "uso": "solo análisis; pendiente de validar en backtest"
+  }
+}
