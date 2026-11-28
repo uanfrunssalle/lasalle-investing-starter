@@ -1,0 +1,72 @@
+{
+  "url": "https://lasalle-investing-starter.vercel.app",
+  "comprobado_en_utc": "2026-11-28T17:19:43Z",
+  "peticiones": [
+    {
+      "ruta": "/api/predictions",
+      "status": 200,
+      "ms": 366,
+      "content_type": "application/json"
+    },
+    {
+      "ruta": "/api/health",
+      "status": 200,
+      "ms": 227,
+      "content_type": "application/json"
+    },
+    {
+      "ruta": "/api/predictions",
+      "status": 200,
+      "ms": 230,
+      "content_type": "application/json"
+    },
+    {
+      "ruta": "/api/health",
+      "status": 200,
+      "ms": 228,
+      "content_type": "application/json"
+    },
+    {
+      "ruta": "/api/predictions",
+      "status": 200,
+      "ms": 229,
+      "content_type": "application/json"
+    },
+    {
+      "ruta": "/api/health",
+      "status": 200,
+      "ms": 244,
+      "content_type": "application/json"
+    },
+    {
+      "ruta": "/api/predictions",
+      "status": 200,
+      "ms": 209,
+      "content_type": "application/json"
+    },
+    {
+      "ruta": "/api/health",
+      "status": 200,
+      "ms": 247,
+      "content_type": "application/json"
+    },
+    {
+      "ruta": "/api/predictions",
+      "status": 200,
+      "ms": 220,
+      "content_type": "application/json"
+    },
+    {
+      "ruta": "/api/health",
+      "status": 200,
+      "ms": 217,
+      "content_type": "application/json"
+    }
+  ],
+  "identico_a_artifacts_predictions_json": true,
+  "predicciones": 9,
+  "student": "Umbert Anfruns",
+  "generated_at": "2026-11-28T16:25:48.389359+00:00",
+  "ms_max": 366,
+  "docs_status": 200
+}
