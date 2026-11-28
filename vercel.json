@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "app.py": {
+      "includeFiles": "artifacts/predictions.json",
+      "excludeFiles": "{lake/**,reports/**,tests/**,scripts/**,docs/**,.work/**,.env,.env.*,spark-warehouse/**}"
+    }
+  }
+}

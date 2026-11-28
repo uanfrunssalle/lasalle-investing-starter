@@ -1,0 +1,10 @@
+# Vercel solo necesita la API y el artefacto publicado. Lista de permitidos: se ignora todo lo
+# de la raíz salvo lo indicado con "!". Así no se sube nada de lake/, reports/, tests/ ni .env.
+# Si app.py empieza a importar otro módulo local, añádelo aquí (tests/test_despliegue.py lo comprueba).
+/*
+!app.py
+!common.py
+!pyproject.toml
+!uv.lock
+!vercel.json
+!artifacts

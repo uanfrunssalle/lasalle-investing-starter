@@ -1,0 +1,231 @@
+# Ciclo semanal: descarga -> ETL Spark -> calidad -> publicación -> commit -> Vercel redespliega.
+#
+# DESACTIVADO por defecto. Solo publica si la variable de repositorio PUBLICACION_ACTIVA vale
+# 'true' (Settings > Secrets and variables > Actions > Variables). Sin ella:
+#   - las ejecuciones programadas no hacen nada (el job "decidir" termina en verde y se salta el resto);
+#   - "Run workflow" con ensayo=true ejecuta todo el ciclo sin commit ni push (prueba segura).
+# Pasos para activarlo y secretos opcionales: docs/despliegue.md.
+#
+# Horario (UTC): sábado 08:00 y reintento el domingo 12:00, muy antes del cierre de la
+# plataforma (domingo 21:59 UTC). El reintento del domingo no hace nada si ya se publicó
+# desde el sábado. Si algo falla (descarga, ETL, calidad bloqueada, push o verificación de la
+# API), el workflow queda en rojo y GitHub avisa por correo.
+name: Publicación semanal
+
+on:
+  schedule:
+    - cron: "0 8 * * 6"    # sábado 08:00 UTC
+    - cron: "0 12 * * 0"   # domingo 12:00 UTC (reintento)
+  workflow_dispatch:
+    inputs:
+      ensayo:
+        description: "Ensayo: ejecuta todo el ciclo pero NO hace commit ni push"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publicacion-semanal
+  cancel-in-progress: false
+
+env:
+  CRON_REINTENTO: "0 12 * * 0"
+  INICIO_HISTORICO: "2021-01-01"   # mismo histórico que la descarga del 26/11/2026 y el backtest
+
+jobs:
+  decidir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      ejecutar: ${{ steps.decision.outputs.ejecutar }}
+      publicar: ${{ steps.decision.outputs.publicar }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Decidir si se ejecuta y si se publica
+        id: decision
+        env:
+          EVENTO: ${{ github.event_name }}
+          CRON: ${{ github.event.schedule }}
+          ENSAYO: ${{ inputs.ensayo }}
+          ACTIVA: ${{ vars.PUBLICACION_ACTIVA }}
+        run: |
+          ejecutar=false; publicar=false
+          if [ "$EVENTO" = "workflow_dispatch" ]; then
+            if [ "$ENSAYO" = "true" ]; then
+              ejecutar=true
+              echo "Ensayo manual: se ejecuta el ciclo completo sin commit ni push."
+            elif [ "$ACTIVA" = "true" ]; then
+              ejecutar=true; publicar=true
+            else
+              echo "::error::Publicación pedida, pero la variable PUBLICACION_ACTIVA no vale 'true'."
+              exit 1
+            fi
+          elif [ "$ACTIVA" != "true" ]; then
+            echo "Publicación semanal desactivada (PUBLICACION_ACTIVA != 'true'): no se hace nada."
+          elif [ "$CRON" = "$CRON_REINTENTO" ] && python3 - <<'EOF'
+          import json, sys
+          from datetime import datetime, timedelta, timezone
+          generado = datetime.fromisoformat(json.load(open("artifacts/predictions.json"))["generated_at"].replace("Z", "+00:00"))
+          sabado = datetime.now(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0) - timedelta(days=1)
+          print(f"Última publicación: {generado.isoformat()} (sábado de esta semana: {sabado.date()})")
+          sys.exit(0 if generado >= sabado else 1)
+          EOF
+          then
+            echo "El sábado ya se publicó: el reintento del domingo no hace nada."
+          else
+            ejecutar=true; publicar=true
+          fi
+          echo "ejecutar=$ejecutar" >> "$GITHUB_OUTPUT"
+          echo "publicar=$publicar" >> "$GITHUB_OUTPUT"
+          echo "Decisión: ejecutar=$ejecutar, publicar=$publicar"
+
+  ciclo:
+    needs: decidir
+    if: needs.decidir.outputs.ejecutar == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: write   # solo para el commit de la publicación
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: astral-sh/setup-uv@v10
+        with:
+          enable-cache: true
+
+      # download.py, publish.py y strategy.py solo usan la biblioteca estándar: sin pyspark ni boto3.
+      - name: Instalar dependencias (uv.lock, sin grupo dev)
+        run: uv sync --locked --no-dev --python 3.11
+
+      - name: Descargar precios de Yahoo hasta ayer (UTC)
+        id: descarga
+        run: |
+          listar() { find lake/raw/yahoo -mindepth 1 -maxdepth 1 -type d ! -name '_*' ! -name '.*' -printf '%f\n' | sort; }
+          listar > /tmp/antes.txt
+          uv run --no-sync python download.py --start "$INICIO_HISTORICO"
+          listar > /tmp/despues.txt
+          nueva=$(comm -13 /tmp/antes.txt /tmp/despues.txt)
+          if [ "$(printf '%s\n' "$nueva" | grep -c .)" -ne 1 ]; then
+            echo "::error::Se esperaba exactamente una carpeta raw nueva y hay: '${nueva}'."
+            exit 1
+          fi
+          test -f "lake/raw/yahoo/$nueva/manifest.json"
+          echo "carpeta=lake/raw/yahoo/$nueva" >> "$GITHUB_OUTPUT"
+          echo "Raw nuevo: lake/raw/yahoo/$nueva"
+
+      # Caché del jar de Delta Lake que spark-submit descarga de Maven Central (--packages).
+      - name: Caché Ivy (Delta Lake)
+        uses: actions/cache@v6
+        with:
+          path: .work/ivy
+          key: ivy-${{ hashFiles('compose.yaml') }}
+
+      # Mismo contenedor que en local (apache/spark:3.5.6, Python 3.8, Java 17): el ETL se
+      # prueba así (docker compose run --rm tests) y no depende del Java del runner.
+      - name: ETL Spark (raw -> clean -> curated + controles de calidad)
+        run: |
+          set +e
+          docker compose run --rm etl
+          estado=$?
+          # El contenedor escribe como root: se devuelve la propiedad al usuario del runner
+          # (también si el ETL falla, para que la caché y los pasos siguientes puedan leer).
+          sudo chown -R "$(id -u):$(id -g)" .
+          exit $estado
+
+      # publish.py comprueba reports/quality.json (control C26): si la calidad es 'blocked' o
+      # 'error', o no corresponde a features.csv, termina con código != 0 y no escribe nada.
+      - name: Publicar (artifacts/predictions.json)
+        id: publicar
+        run: uv run --no-sync python publish.py
+
+      - name: Resumen
+        if: always()
+        env:
+          PUBLICADO: ${{ steps.publicar.outcome }}
+        run: |
+          uv run --no-sync python - <<'EOF' >> "$GITHUB_STEP_SUMMARY" || true
+          import json, os
+          from pathlib import Path
+          calidad = json.loads(Path("reports/quality.json").read_text(encoding="utf-8"))
+          print("## Publicación semanal\n")
+          print(f"- Calidad: **{calidad.get('result')}**, fecha de corte {calidad.get('snapshot_date')}, "
+                f"{len(calidad.get('warnings') or [])} avisos")
+          if os.environ.get("PUBLICADO") != "success":
+              print("- **No se ha publicado**: se conserva el último artifacts/predictions.json.")
+              raise SystemExit(0)
+          pred = json.loads(Path("artifacts/predictions.json").read_text(encoding="utf-8"))
+          print(f"- predictions.json: {pred['student']}, generated_at {pred['generated_at']}\n")
+          print("| Horizonte | 1 | 2 | 3 |\n|---|---|---|---|")
+          for h in ("1W", "1M", "3M"):
+              fila = sorted((p for p in pred["predictions"] if p["horizon"] == h), key=lambda p: p["rank"])
+              print(f"| {h} | " + " | ".join(p["ticker"] for p in fila) + " |")
+          EOF
+
+      - name: Guardar salidas del ciclo
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: ciclo-semanal-${{ github.run_id }}
+          path: |
+            reports/quality.json
+            reports/selection.json
+            lake/curated/features.csv
+            artifacts/predictions.json
+            lake/raw/yahoo/*/manifest.json
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Commit y push de la publicación
+        if: needs.decidir.outputs.publicar == 'true'
+        env:
+          CARPETA: ${{ steps.descarga.outputs.carpeta }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "$CARPETA" lake/curated/features.csv reports/quality.json reports/selection.json artifacts/predictions.json
+          if git diff --cached --quiet; then
+            echo "::error::No hay cambios que publicar."
+            exit 1
+          fi
+          corte=$(python3 -c "import json; print(json.load(open('reports/quality.json'))['snapshot_date'])")
+          git commit -m "Publicación semanal: datos hasta ${corte} ($(basename "$CARPETA"))"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+          git status --short
+
+      # Solo si Vercel bloquea los commits del bot (ver docs/despliegue.md): un Deploy Hook
+      # fuerza el redespliegue de la rama. Sin el secreto, este paso no hace nada.
+      - name: Deploy Hook de Vercel (opcional)
+        if: needs.decidir.outputs.publicar == 'true'
+        env:
+          VERCEL_DEPLOY_HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$VERCEL_DEPLOY_HOOK_URL" ]; then
+            echo "Sin VERCEL_DEPLOY_HOOK_URL: Vercel redespliega con el push."
+            exit 0
+          fi
+          curl -fsS -X POST "$VERCEL_DEPLOY_HOOK_URL" -o /dev/null
+          echo "Deploy Hook llamado."
+
+      # Comprueba que la URL pública ya sirve ESTA publicación (mismo generated_at). Si Vercel
+      # no ha redesplegado en 10 minutos, el workflow queda en rojo y GitHub avisa.
+      - name: Verificar la API pública (opcional, variable URL_API)
+        if: needs.decidir.outputs.publicar == 'true' && vars.URL_API != ''
+        env:
+          URL_API: ${{ vars.URL_API }}
+        run: |
+          esperado=$(python3 -c "import json; print(json.load(open('artifacts/predictions.json'))['generated_at'])")
+          for intento in $(seq 1 20); do
+            servido=$(curl -fsS --max-time 8 "${URL_API%/}/api/predictions" \
+              | python3 -c "import json,sys; print(json.load(sys.stdin)['generated_at'])" || true)
+            if [ "$servido" = "$esperado" ]; then
+              echo "La API pública sirve la publicación nueva ($esperado)."
+              exit 0
+            fi
+            echo "Intento $intento: la API sirve '${servido}', se espera '${esperado}'. Reintento en 30 s."
+            sleep 30
+          done
+          echo "::error::La API pública no sirve la publicación nueva después de 10 minutos."
+          exit 1
