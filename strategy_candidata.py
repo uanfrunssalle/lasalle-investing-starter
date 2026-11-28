@@ -1,4 +1,4 @@
-"""Regla R6 del backtest (D5). ADOPTADA el 28/11/2026 en strategy.py (1W); se conserva para los tests del backtest.
+"""Regla R6 del backtest. ADOPTADA el 28/11/2026 en strategy.py (1W); se conserva para los tests del backtest.
 
 Misma firma que strategy.score(row, horizon) y solo usa columnas que ya tiene features.csv
 (return_5 y volatility_20), así que adoptarla consistiría en copiar esta función a strategy.py.

@@ -140,6 +140,7 @@ Cada precio se queda en la moneda de su bolsa: no se convierte nada a euros.
 | `raw/` | La respuesta original de cada descarga, sin tocar, y su manifiesto | JSON |
 | `quarantine/` | Las filas rechazadas, con el motivo | Parquet |
 | `clean/prices/` | Una fila por ticker y día, limpia y con su origen | **Delta Lake**, partición `year/month` |
+| `clean/prices.csv` | Copia ligera de clean para mirarla sin Spark: cierre, moneda y de qué fichero raw y posición sale cada fila | CSV |
 | `curated/features/` | Las señales de cada ticker en la fecha de corte | **Delta Lake**, partición `snapshot_date` |
 | `curated/features.csv` | Copia de la última fotografía, la que lee `publish.py` | CSV |
 
@@ -244,7 +245,14 @@ La Action [`check.yml`](.github/workflows/check.yml) pasa los tests en cada camb
 
 ## 10. Lake en la nube (Cloudflare R2)
 
-Ampliación opcional (puntos extra). El bucket privado `lasalle-market-lake` tiene la misma estructura que `lake/`.
+Ampliación opcional (puntos extra). El bucket privado **`lasalle-market-lake`** tiene la misma estructura que `lake/`, con un prefijo por zona:
+
+| Prefijo en el bucket | Contenido |
+|---|---|
+| `raw/<fuente>/<descarga>/<TICKER>.json` | Originales, p. ej. `raw/yahoo/20261128T162340649954Z/NVDA.json`, con su `manifest.json` |
+| `clean/prices/` | Tabla Delta de precios limpios |
+| `curated/features/` | Tabla Delta de señales |
+| `quarantine/prices/` | Filas rechazadas |
 
 Necesita en `.env`: `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` y `R2_BUCKET`.
 
@@ -313,7 +321,7 @@ reports/             informes (calidad, selección, backtest)
 artifacts/           predictions.json, lo que sirve la API
 ```
 
-`prepare.py`, `lake/clean/prices.csv` y [`DATOS.md`](DATOS.md) vienen del repositorio de partida del curso y se conservan como referencia.
+`prepare.py` y [`DATOS.md`](DATOS.md) vienen del repositorio de partida del curso y se conservan como referencia.
 
 ## 15. Versión v1 y evidencias
 

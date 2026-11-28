@@ -77,7 +77,9 @@ def test_run_con_lake_remoto_lee_el_raw_del_lake(spark, requiere_delta, tmp_path
     assert informe["rejected"] == informe["quarantine_reread"] == 1
     assert informe["outputs"]["quarantine_path"] == _uri(lake) + "/quarantine/prices"
     assert (lake / "quarantine/prices").is_dir() and (lake / "clean/prices/_delta_log").is_dir()
-    assert (lake / "curated/features/_delta_log").is_dir() and not (salida / "lake/clean").exists()
+    assert (lake / "curated/features/_delta_log").is_dir()
+    # En local solo quedan los CSV ligeros (como features.csv); la tabla Delta clean vive en el lake.
+    assert not (salida / "lake/clean/prices").exists() and (salida / "lake/clean/prices.csv").is_file()
     csv_path = salida / "lake/curated/features.csv"
     calidad = json.loads((salida / "reports/quality.json").read_text(encoding="utf-8"))
     assert calidad["outputs"]["features_csv_sha256"] == hashlib.sha256(csv_path.read_bytes()).hexdigest()

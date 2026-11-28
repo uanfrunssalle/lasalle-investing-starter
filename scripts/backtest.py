@@ -1,6 +1,6 @@
 """Backtest semanal "point-in-time" de reglas simples de selección (sin modelos ni ML).
 
-Pregunta (decisión D5): ¿la regla común de strategy.py es la mejor opción sencilla para acertar
+Pregunta: ¿la regla común de strategy.py es la mejor opción sencilla para acertar
 el +10 % de la plataforma, o hay una regla simple que acierte más en años no usados para elegirla?
 
     # Docker (misma imagen que el ETL, Python 3.8, Delta con --packages):

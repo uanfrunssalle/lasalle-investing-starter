@@ -256,6 +256,13 @@ def test_run_escribe_relee_y_conserva_historial(spark, requiere_delta, tmp_path,
         assert campo in calidad
     assert calidad["schema_version"] == 2
     assert calidad["outputs"]["features_csv_sha256"] == hashlib.sha256(csv_path.read_bytes()).hexdigest()
+    # clean/prices.csv: una fila por fila de la tabla Delta, ordenada, con el linaje hasta el raw.
+    precios = leer_csv(salida / "lake/clean/prices.csv")
+    assert len(precios) == 240 == calidad["outputs"]["clean_csv_rows"]
+    assert list(precios[0]) == list(etl.COLUMNAS_CLEAN_CSV)
+    assert [(p["ticker"], p["date"]) for p in precios] == sorted((p["ticker"], p["date"]) for p in precios)
+    assert precios[0]["download_id"] == "20260401T000000Z" and precios[0]["source_file"] == "AAA.json"
+    assert precios[0]["row_index"] == "0" and precios[0]["date"] == dias[0].isoformat()
 
     # Reproceso idempotente: mismos recuentos y una sola fotografía. clean no tiene diferencias:
     # no hay commit (sigue en la versión 0); features sustituye su fotografía (versión 1).
@@ -303,6 +310,7 @@ def test_bloqueo_escribe_quality_y_no_publica(spark, requiere_escritura_spark, t
     assert calidad["result"] == "blocked" and calidad["stop_reasons"][0]["code"] == "raw_sha_mismatch"
     assert "raw ha cambiado" in calidad["stop_reasons"][0]["detail"]
     assert not (salida / "lake/curated/features.csv").exists()
+    assert not (salida / "lake/clean/prices.csv").exists()
     assert not (salida / "lake/clean/prices").exists()
 
 
@@ -327,7 +335,7 @@ def test_run_rechazos_van_a_cuarentena_y_clean_lleva_marcas(spark, requiere_delt
     assert clean.select("download_id", "ticker", "row_index").distinct().count() == clean.count()
 
 
-# ------------------- Fallada controlada con los fixtures de calidad (T4.3) -------------------
+# ------------------- Fallada controlada con los fixtures de calidad -------------------
 # No se escribe nada con Spark (se bloquea antes): se ejecutan también en Windows sin winutils.
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures"

@@ -37,7 +37,7 @@ lake/
 │   ├── news/              source=finnhub|marketaux/
 │   ├── earnings/          (sin partición)
 │   ├── geo_events/        date_added=AAAA-MM-DD/
-│   └── prices.csv         referencia antigua de prepare.py (ticker, date, close); no la usa el ETL
+│   └── prices.csv         vista ligera de clean/prices que exporta el ETL (cierre, moneda y linaje al raw)
 ├── quarantine/
 │   └── prices/            download_id=<run>/
 └── curated/
@@ -218,7 +218,7 @@ Las tablas de eventos usan el mismo esquema de linaje con `download_id` (= `run`
 | Contenido raw de Alpha Vantage, Finnhub, Marketaux y GDELT | No | Las condiciones de Finnhub (y, por prudencia, Alpha Vantage y Marketaux) no permiten redistribuir sus datos; GDELT ocupa ~44 MB por semana. Se regenera con `fuentes.py` (las URL están en los manifiestos). |
 | `lake/clean/**` (Parquet/Delta), `lake/quarantine/**`, `lake/curated/features/`, `lake/curated/event_features/` | No | Son derivados: se regeneran con `docker compose run --rm etl` y `docker compose run --rm eventos`. Versionar binarios que cambian en cada ejecución solo engordaría el historial. |
 | `lake/curated/features.csv` | **Sí** | Es la entrada del publicador y del despliegue: la API y `publish.py` no necesitan Spark. |
-| `lake/clean/prices.csv` | Sí | Salida de referencia de `prepare.py` (Python puro, solo `close`), que usan los tests. No es la tabla clean del ETL. |
+| `lake/clean/prices.csv` | Sí | Vista ligera de `clean/prices` que el ETL exporta en cada ejecución desde la versión releída de la tabla Delta: `ticker, date, close, adj_close, currency` y el linaje `download_id, source_file, row_index` (posición exacta en el JSON raw). Sirve para seguir una fila del raw al clean sin Spark. |
 | `reports/*.json` | Sí | Evidencias de cada ejecución (calidad, validación de fuentes, esta comparativa). |
 | `.work/` | No | Carpeta de trabajo temporal (benchmark, extracción de ZIP, caché Ivy de Spark). |
 | `.env` | **Nunca** | Claves de API y de R2. En Git solo está `.env.example` con los **nombres** de las variables. |

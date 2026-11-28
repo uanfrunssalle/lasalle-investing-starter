@@ -1,4 +1,4 @@
-"""Regla de selección del Top 3 (decisión D5, 28/11/2026, basada en el backtest).
+"""Regla de selección del Top 3 (decisión del 28/11/2026, basada en el backtest).
 
 * 1W: regla R6 del backtest (scripts/backtest.py, docs/backtest.md). Primero los valores que han
   caído >= 10 % en las últimas 5 sesiones (los más caídos antes: rebote); el resto, por

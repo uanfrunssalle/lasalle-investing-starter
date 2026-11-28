@@ -1,0 +1,100 @@
+{
+  "snapshot_date": "2026-11-27",
+  "features_csv": "lake/curated/features.csv",
+  "publicado_generated_at": "2026-11-28T16:25:48.389359+00:00",
+  "horizontes": {
+    "1W": {
+      "regla_comun": [
+        {
+          "ticker": "RHM.DE",
+          "score": 0.1296
+        },
+        {
+          "ticker": "PLTR",
+          "score": 0.1088
+        },
+        {
+          "ticker": "SAP.DE",
+          "score": 0.0597
+        }
+      ],
+      "regla_publicada": [
+        {
+          "ticker": "AMD",
+          "score": 10.1322
+        },
+        {
+          "ticker": "NVDA",
+          "score": 0.4106
+        },
+        {
+          "ticker": "RHM.DE",
+          "score": 0.3436
+        }
+      ],
+      "cambia": true
+    },
+    "1M": {
+      "regla_comun": [
+        {
+          "ticker": "SAN.MC",
+          "score": 0.0713
+        },
+        {
+          "ticker": "NOVO-B.CO",
+          "score": 0.0489
+        },
+        {
+          "ticker": "ITX.MC",
+          "score": 0.0401
+        }
+      ],
+      "regla_publicada": [
+        {
+          "ticker": "SAN.MC",
+          "score": 0.0713
+        },
+        {
+          "ticker": "NOVO-B.CO",
+          "score": 0.0489
+        },
+        {
+          "ticker": "ITX.MC",
+          "score": 0.0401
+        }
+      ],
+      "cambia": false
+    },
+    "3M": {
+      "regla_comun": [
+        {
+          "ticker": "TSLA",
+          "score": 0.1089
+        },
+        {
+          "ticker": "AAPL",
+          "score": 0.0998
+        },
+        {
+          "ticker": "SAP.DE",
+          "score": 0.0482
+        }
+      ],
+      "regla_publicada": [
+        {
+          "ticker": "TSLA",
+          "score": 0.1089
+        },
+        {
+          "ticker": "AAPL",
+          "score": 0.0998
+        },
+        {
+          "ticker": "SAP.DE",
+          "score": 0.0482
+        }
+      ],
+      "cambia": false
+    }
+  }
+}

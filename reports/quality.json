@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "engine": "pyspark",
-  "run_started_at": "2026-11-28T16:23:54.657980+00:00",
+  "run_started_at": "2026-11-28T19:02:01.183298+00:00",
   "max_lag_days": 5,
   "min_sessions": 61,
   "lake_uri": "lake",
@@ -122,18 +122,18 @@
         "numTargetRowsUpdated": 19394
       },
       "this_run": {
-        "rows_upserted": 19413,
+        "rows_upserted": 0,
         "rows_deleted": 0,
-        "committed": true
+        "committed": false
       }
     },
     "features": {
-      "version": 7,
+      "version": 8,
       "operation": "WRITE",
       "metrics": {
         "numFiles": 1,
         "numOutputRows": 13,
-        "numRemovedFiles": 0
+        "numRemovedFiles": 1
       }
     }
   },
@@ -142,11 +142,13 @@
     "clean_path": "lake/clean/prices",
     "quarantine_path": "lake/quarantine/prices",
     "features_path": "lake/curated/features",
+    "clean_csv": "lake/clean/prices.csv",
+    "clean_csv_rows": 19413,
     "features_csv": "lake/curated/features.csv",
     "features_csv_sha256": "39a7d7e97fd9314b80121647af59cf0619d035f5891a523a9d255850a3ca59b5"
   },
   "quality_engine": "pyspark",
-  "checked_at": "2026-11-28T16:24:16.281512+00:00",
+  "checked_at": "2026-11-28T19:02:20.938178+00:00",
   "run_date": "2026-11-28",
   "thresholds": {
     "extreme_move": 0.25,
@@ -639,5 +641,5 @@
   ],
   "stop_reasons": [],
   "result": "warning",
-  "generated_at": "2026-11-28T16:25:15.966662+00:00"
+  "generated_at": "2026-11-28T19:03:09.660145+00:00"
 }

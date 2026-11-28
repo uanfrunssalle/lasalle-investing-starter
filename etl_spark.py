@@ -67,6 +67,8 @@ UMBRAL_REVISION = 1e-9        # diferencia relativa a partir de la cual un valor
 COLUMNAS_CONTRATO = ("ticker", "snapshot_date", "observations",
                      "return_5", "return_20", "return_60", "volatility_20")
 COLUMNAS_CSV = COLUMNAS_CONTRATO + ("last_session_date", "last_close", "currency")
+# lake/clean/prices.csv: vista ligera de clean/prices con el linaje hasta el raw.
+COLUMNAS_CLEAN_CSV = ("ticker", "date", "close", "adj_close", "currency", "download_id", "source_file", "row_index")
 COLUMNAS_CLEAN = ("ticker", "date", "open", "high", "low", "close", "adj_close", "volume",
                   "currency", "exchange", "exchange_timezone", "instrument_type", "date_source",
                   "ts_utc", "source", "download_id", "source_manifest", "source_file", "row_index",
@@ -828,11 +830,25 @@ def escribir(spark, prices, features, filas_f, rechazadas, lake, informe, salida
         salida.append(fila)
     csv_path = salida_local / "curated/features.csv"
     write_csv(csv_path, salida)
+    # Vista ligera de clean para inspeccionarla sin Spark (apartado 4.3 del enunciado: localizar en
+    # clean las filas derivadas de un JSON raw). Sale de la versión de la tabla Delta recién
+    # releída, así que siempre coincide con ella; download_id + source_file + row_index llevan a
+    # la posición exacta en lake/raw/yahoo/<download_id>/<source_file>.
+    precios = [{"ticker": r.ticker, "date": r.date.isoformat(), "close": repr(r.close),
+                "adj_close": repr(r.adj_close) if r.adj_close is not None else "",
+                "currency": r.currency, "download_id": r.download_id, "source_file": r.source_file,
+                "row_index": r.row_index}
+               for r in releido.select(*COLUMNAS_CLEAN_CSV).orderBy("ticker", "date").collect()]
+    write_csv(salida_local / "clean/prices.csv", precios)
+    if len(precios) != n_clean:
+        raise ValueError(f"clean/prices.csv tiene {len(precios)} filas; la tabla Delta, {n_clean}.")
     remoto = es_remoto(lake)
     informe["outputs"] = {"table_format": "delta",
                           "clean_path": clean_path if remoto else "lake/clean/prices",
                           "quarantine_path": ruta_lake(lake, "quarantine/prices") if remoto else "lake/quarantine/prices",
                           "features_path": features_path if remoto else "lake/curated/features",
+                          "clean_csv": "lake/clean/prices.csv",
+                          "clean_csv_rows": len(precios),
                           "features_csv": "lake/curated/features.csv",
                           "features_csv_sha256": hashlib.sha256(csv_path.read_bytes()).hexdigest()}
 

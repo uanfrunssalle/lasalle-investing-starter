@@ -1,6 +1,6 @@
 # Estudio de patrones: qué ha precedido a un +10 % (2021-2026)
 
-**Pregunta.** ¿Hay situaciones sencillas y observables (un conflicto armado, una caída de la tecnología, una caída o subida fuerte de una acción, la semana de resultados o un mercado bajista) tras las cuales una acción llegue al **+10 % al vencimiento** más a menudo de lo normal? ¿Conviene añadir instrumentos de defensa, energía u oro al universo (D10)?
+**Pregunta.** ¿Hay situaciones sencillas y observables (un conflicto armado, una caída de la tecnología, una caída o subida fuerte de una acción, la semana de resultados o un mercado bajista) tras las cuales una acción llegue al **+10 % al vencimiento** más a menudo de lo normal? ¿Conviene añadir instrumentos de defensa, energía u oro al universo?
 
 **Respuesta corta.**
 
@@ -9,7 +9,7 @@
   - **rebote a 1 semana** tras una caída fuerte de la acción (12-15 % de casos con +10 %, frente a un 5 % base);
   - **momentum a 1 mes** tras una subida fuerte en 5 sesiones (30 % frente a 20 %).
 - Gran parte de estas mejoras es **más volatilidad, no una dirección**: tras esas situaciones también sube la frecuencia de −10 %.
-- Todo es descriptivo, con reglas simples y sin modelos. Hay que validarlo en el backtest antes de usarlo (T5.5).
+- Todo es descriptivo, con reglas simples y sin modelos. Hay que validarlo en el backtest antes de usarlo ([backtest.md](backtest.md)).
 
 ## Cómo se reproduce
 
@@ -215,7 +215,7 @@ Aproximación por precios para todo el universo: las condiciones "caída o subid
 5. **Calendario:** los europeos se miden en sus sesiones y su moneda, y el relativo frente a SPY no corrige el tipo de cambio.
 6. Faltan las fechas de resultados de los 5 valores de EE. UU. (cuota de Alpha Vantage).
 
-## Reglas que vale la pena probar en el backtest (T5.5)
+## Reglas que vale la pena probar en el backtest
 
 Son reglas simples, sin modelos. Cada una debe compararse con la selección actual de la `v1`, **calibrada en 2021-2024 y validada en 2025-2026**:
 
@@ -227,7 +227,7 @@ Son reglas simples, sin modelos. Cada una debe compararse con la selección actu
 
 No se recomienda ninguna regla basada en conflictos armados.
 
-## Recomendación para D10 (decide Umbert)
+## Recomendación sobre el universo
 
 **No añadir, por ahora, LMT, NOC, RTX, ITA, XLE, XOM ni GLD al universo.**
 

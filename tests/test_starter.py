@@ -84,7 +84,7 @@ def test_bundled_snapshot_and_api_are_ready_without_download():
 
 
 def test_estrategia_publicada_r6_en_1w_y_comun_en_1m_3m():
-    """D5: la regla publicada es R6 en 1W y conserva la regla común en 1M y 3M."""
+    """La regla publicada es R6 en 1W y conserva la regla común en 1M y 3M."""
     import strategy
     import strategy_candidata
     filas = [

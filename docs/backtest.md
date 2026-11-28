@@ -1,4 +1,4 @@
-# Backtest de la regla de selección (D5)
+# Backtest de la regla de selección
 
 **Pregunta.** ¿La regla común de `strategy.py` (R0) es la mejor opción *sencilla* para que el Top 3 llegue al **+10 % al vencimiento**, o hay una regla simple que acierte más **en años que no se han usado para elegirla**?
 
@@ -6,7 +6,7 @@
 
 - **1M y 3M: mantener R0.** Premiar la volatilidad (R3) mejora algo dentro de la muestra (+4,0 y +3,3 puntos), pero fuera de muestra la mejora es pequeña (+2,5 y +1,2) y no se distingue del azar (z = 0,6 y 0,2).
 - **1W: la regla R6 (rebote + volatilidad) mejora a R0 en los dos periodos**: 8,0 % frente a 5,1 % en 2021-2024 y **11,2 % frente a 6,5 % en 2025-2026** (z = 3,3). La mejora se repite en 5 de los 6 años y en las 9 variantes de su rejilla. No llega al umbral fijado de antemano (+5 puntos en los dos periodos) porque a 1W la base es de solo un 4-5 %.
-- **Recomendación para D5:** cambiar **solo el horizonte 1W** a R6 y dejar 1M y 3M con R0 (fichero `strategy_candidata.py`). No necesita columnas nuevas. Con el criterio estricto fijado antes de ver los resultados, la respuesta sería mantener R0 en los tres horizontes. Decide Umbert.
+- **Recomendación:** cambiar **solo el horizonte 1W** a R6 y dejar 1M y 3M con R0 (fichero `strategy_candidata.py`). No necesita columnas nuevas. Con el criterio estricto fijado antes de ver los resultados, la respuesta sería mantener R0 en los tres horizontes. La decisión final está al final de este documento.
 - Todo son reglas simples con 1 o 2 parámetros, sin modelos ni entrenamiento.
 
 ## Cómo se reproduce
@@ -204,7 +204,7 @@ La candidata solo cambia 1W y lo hace hacia valores tecnológicos que acaban de 
 7. **Comparaciones múltiples.** 7 reglas, 22 variantes y 3 horizontes. Algunas mejoras de train son azar (VOL3 a 1M es un ejemplo). Por eso la decisión se toma con el test, que solo se mira una vez.
 8. **No es una garantía.** Un backtest dice qué habría pasado con estas reglas en 2021-2026; no predice el campeonato.
 
-## Recomendación para D5 (decide Umbert)
+## Recomendación
 
 - **1M y 3M: mantener R0.** Ninguna alternativa mejora con claridad fuera de muestra.
 - **1W: cambiar a R6 (rebote ≥ 10 % en 5 sesiones primero; el resto, `return_5 + 2 · volatility_20 · √5`).** Es la única mejora que aparece en train y en test, en 5 de 6 años y en todas las variantes. Solo usa columnas que ya existen, así que el cambio sería copiar la función de `strategy_candidata.py` a `strategy.py` (con su test) y documentarlo en el README. No hace falta tocar el ETL.

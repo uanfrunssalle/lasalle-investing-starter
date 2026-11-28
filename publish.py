@@ -18,7 +18,7 @@ from strategy import score
 
 RESULTADOS_PUBLICABLES = ("ok", "warning")
 RESULTADOS_BLOQUEANTES = ("blocked", "error")
-# Formato anterior a T4.2 (prepare.py y la primera versión de etl_spark.py): sin campo "result".
+# Formato anterior (prepare.py y la primera versión de etl_spark.py): sin campo "result".
 MOTORES_HEREDADOS = ("python-reference", "pyspark")
 CAMPOS_HEREDADOS = ("engine", "read", "clean", "rejected_null_close", "snapshot_date", "source_manifest")
 

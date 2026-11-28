@@ -171,6 +171,7 @@ jobs:
           path: |
             reports/quality.json
             reports/selection.json
+            lake/clean/prices.csv
             lake/curated/features.csv
             artifacts/predictions.json
             lake/raw/yahoo/*/manifest.json
@@ -184,7 +185,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- "$CARPETA" lake/curated/features.csv reports/quality.json reports/selection.json artifacts/predictions.json
+          git add -- "$CARPETA" lake/clean/prices.csv lake/curated/features.csv reports/quality.json reports/selection.json artifacts/predictions.json
           if git diff --cached --quiet; then
             echo "::error::No hay cambios que publicar."
             exit 1
