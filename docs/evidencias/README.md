@@ -25,6 +25,7 @@ Cada evidencia lleva la fecha en el nombre. Se guardan las respuestas reales obt
 | 2026-11-27 | `2026-11-27_r2/recuperacion_etl.txt` + `quality_recuperacion.json` | El ETL sobre el raw restaurado (67 s) regenera clean, curated, la cuarentena y `features.csv`: mismos recuentos y `features.csv` con el mismo SHA-256 (`67abc4d0…48ad3`). Recuperación completa ≈ 77 s. |
 | 2026-11-27 | `2026-11-27_r2/huella_lake_local.json` / `huella_lake_r2.json` / `huella_lake_recuperacion.json` | `scripts/huella_lake.py` sobre el lake del repo, sobre el lake del bucket (`--lake s3a://…`: raw, clean, cuarentena y features leídos de R2) y sobre el lake recuperado: las tres huellas son **idénticas** (382 valores; raw de 312 ficheros que coinciden con sus manifiestos, clean 19.394 filas y 0 duplicados, contenido de clean `359a8793…40ff`). |
 | 2026-11-27 | `2026-11-27_r2/resumen.json` | Resumen de la ampliación: ubicación, escritura, lectura desde el ETL y recuperación, con tiempos, SHA-256 y `todo_correcto: true`. Instrucciones en [`docs/recuperacion.md`](../recuperacion.md). |
+| 2026-11-28 | `2026-11-28_estrategia/antes_despues.json` | Decisión D5 (cambio de regla documentado): con los mismos datos (`features.csv`, corte 2026-11-25) y el mismo universo, Top 3 con la regla común frente a la regla adoptada. Solo cambia 1W (PLTR, NOVO-B.CO, AAPL → AMD, ASML.AS, NVDA); 1M y 3M quedan igual. Justificación en `docs/backtest.md`. No se publica. |
 
 Comprobaciones previas del 2026-11-19: `uv sync --locked --python 3.11` correcto y `uv run pytest -q` → 6 passed.
 

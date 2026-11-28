@@ -211,3 +211,7 @@ La candidata solo cambia 1W y lo hace hacia valores tecnológicos que acaban de 
 - **Si se prefiere el criterio estricto** fijado de antemano (+5 puntos en los dos periodos), se mantiene R0 en los tres horizontes: a 1W la mejora es de +2,9 puntos en train y +4,8 en test.
 
 `strategy.py`, `publish.py` y `artifacts/` no se han modificado.
+
+## Decisión tomada (28/11/2026)
+
+Se adopta la recomendación: **R6 en 1W** y la **regla común en 1M y 3M**. `strategy.py` contiene la regla publicada (`score`) y conserva la anterior (`score_comun`). Antes/después con los mismos datos: `docs/evidencias/2026-11-28_estrategia/antes_despues.json`.

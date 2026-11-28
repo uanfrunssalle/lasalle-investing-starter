@@ -1,4 +1,4 @@
-"""Regla candidata del backtest (D5). NO se usa al publicar: publish.py sigue con strategy.py.
+"""Regla R6 del backtest (D5). ADOPTADA el 28/11/2026 en strategy.py (1W); se conserva para los tests del backtest.
 
 Misma firma que strategy.score(row, horizon) y solo usa columnas que ya tiene features.csv
 (return_5 y volatility_20), así que adoptarla consistiría en copiar esta función a strategy.py.
@@ -13,7 +13,7 @@ Resultados y advertencias en docs/backtest.md.
 """
 import math
 
-from strategy import score as score_comun
+from strategy import score_comun
 
 UMBRAL_REBOTE = 0.10
 PESO_VOLATILIDAD = 2.0

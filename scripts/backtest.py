@@ -39,7 +39,7 @@ for _ruta in (REPO, REPO / "scripts"):
     if str(_ruta) not in sys.path:
         sys.path.insert(0, str(_ruta))
 
-from strategy import score as score_comun  # noqa: E402
+from strategy import score_comun  # noqa: E402  (regla común R0, conservada en strategy.py)
 
 # (horizonte, días naturales hasta el vencimiento, sesiones de la señal de strategy.py)
 HORIZONTES = (("1W", 7, 5), ("1M", 28, 20), ("3M", 91, 60))

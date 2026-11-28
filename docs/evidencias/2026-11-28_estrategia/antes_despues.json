@@ -1,0 +1,54 @@
+{
+  "datos": "lake/curated/features.csv",
+  "snapshot_date": "2026-11-25",
+  "universo": [
+    "NVDA",
+    "AMD",
+    "TSLA",
+    "PLTR",
+    "AAPL",
+    "SMH",
+    "QQQ",
+    "SAP.DE",
+    "ASML.AS",
+    "RHM.DE",
+    "SAN.MC",
+    "ITX.MC",
+    "NOVO-B.CO"
+  ],
+  "antes_regla_comun": {
+    "1W": [
+      "PLTR",
+      "NOVO-B.CO",
+      "AAPL"
+    ],
+    "1M": [
+      "NOVO-B.CO",
+      "AAPL",
+      "ITX.MC"
+    ],
+    "3M": [
+      "AAPL",
+      "TSLA",
+      "SAP.DE"
+    ]
+  },
+  "despues_regla_D5": {
+    "1W": [
+      "AMD",
+      "ASML.AS",
+      "NVDA"
+    ],
+    "1M": [
+      "NOVO-B.CO",
+      "AAPL",
+      "ITX.MC"
+    ],
+    "3M": [
+      "AAPL",
+      "TSLA",
+      "SAP.DE"
+    ]
+  },
+  "nota": "Mismos datos y mismo universo; solo cambia la regla en 1W. No se publica: artifacts/ no se modifica."
+}

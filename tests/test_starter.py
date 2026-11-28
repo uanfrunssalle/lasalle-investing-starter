@@ -81,3 +81,19 @@ def test_bundled_snapshot_and_api_are_ready_without_download():
     assert nulls >= 0
     payload = validate_payload(json.loads((ROOT / "artifacts/predictions.json").read_text()))
     assert len(payload["predictions"]) == 9
+
+
+def test_estrategia_publicada_r6_en_1w_y_comun_en_1m_3m():
+    """D5: la regla publicada es R6 en 1W y conserva la regla común en 1M y 3M."""
+    import strategy
+    import strategy_candidata
+    filas = [
+        {"return_5": -0.15, "return_20": -0.2, "return_60": 0.1, "volatility_20": 0.03},
+        {"return_5": 0.02, "return_20": 0.05, "return_60": 0.2, "volatility_20": 0.05},
+    ]
+    for f in filas:
+        assert strategy.score(f, "1W") == strategy_candidata.score(f, "1W")
+        for h in ("1M", "3M"):
+            assert strategy.score(f, h) == strategy.score_comun(f, h)
+    # Un valor que ha caído >= 10 % en 5 sesiones va por delante en 1W (rebote).
+    assert strategy.score(filas[0], "1W") > strategy.score(filas[1], "1W")
