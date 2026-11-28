@@ -1,0 +1,13 @@
+﻿Prueba del README en un clon limpio (28/11/2026, Windows 11 + Docker Desktop)
+Carpeta temporal nueva, siguiendo solo la "Guía rápida" del README (commit c96f497).
+
+Paso 1  git clone https://github.com/uanfrunssalle/lasalle-investing-starter.git
+        uv sync --locked --python 3.11                 -> correcto, .venv creado
+Paso 2  uv run pytest -q                               -> 148 passed, 17 skipped (Windows sin winutils)
+Paso 3  uv run uvicorn app:app                         -> /api/predictions: {"student":"Umbert Anfruns", ...}
+Paso 4  uv run python download.py --start 2021-01-01   -> Raw conservado en ...\lake\raw\yahoo\20261128T181100571221Z
+        docker compose run --rm etl                    -> código 0; quality.json: result=warning, snapshot_date=2026-11-27
+                                                          (primera ejecución: descarga de Delta Lake en .work/ivy)
+        uv run python publish.py                       -> Publicadas 9 selecciones para Umbert Anfruns; 13 acciones candidatas.
+
+Las 9 selecciones del clon coinciden con las publicadas en la API (mismo corte 2026-11-27): True
