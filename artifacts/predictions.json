@@ -1,6 +1,6 @@
 {
   "student": "Umbert Anfruns",
-  "generated_at": "2026-11-28T16:25:48.389359+00:00",
+  "generated_at": "2026-12-05T08:44:51.101664+00:00",
   "predictions": [
     {
       "ticker": "AMD",
@@ -13,12 +13,12 @@
       "rank": 2
     },
     {
-      "ticker": "RHM.DE",
+      "ticker": "SMH",
       "horizon": "1W",
       "rank": 3
     },
     {
-      "ticker": "SAN.MC",
+      "ticker": "TSLA",
       "horizon": "1M",
       "rank": 1
     },
@@ -28,7 +28,7 @@
       "rank": 2
     },
     {
-      "ticker": "ITX.MC",
+      "ticker": "PLTR",
       "horizon": "1M",
       "rank": 3
     },
@@ -38,12 +38,12 @@
       "rank": 1
     },
     {
-      "ticker": "AAPL",
+      "ticker": "ITX.MC",
       "horizon": "3M",
       "rank": 2
     },
     {
-      "ticker": "SAP.DE",
+      "ticker": "AAPL",
       "horizon": "3M",
       "rank": 3
     }
