@@ -1,9 +1,9 @@
 {
   "student": "Umbert Anfruns",
-  "generated_at": "2026-12-12T09:16:06.733582+00:00",
+  "generated_at": "2026-12-19T08:31:49.009924+00:00",
   "predictions": [
     {
-      "ticker": "TSLA",
+      "ticker": "AMD",
       "horizon": "1W",
       "rank": 1
     },
@@ -13,17 +13,17 @@
       "rank": 2
     },
     {
-      "ticker": "AMD",
+      "ticker": "SMH",
       "horizon": "1W",
       "rank": 3
     },
     {
-      "ticker": "RHM.DE",
+      "ticker": "PLTR",
       "horizon": "1M",
       "rank": 1
     },
     {
-      "ticker": "PLTR",
+      "ticker": "RHM.DE",
       "horizon": "1M",
       "rank": 2
     },
